@@ -1,1168 +1,442 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Krishi AI Connect | Precision Farming 4.0</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: #f2f7f4; color: #132a1c; padding-bottom: 84px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#15803d" />
+  <title>Krishi AI 4.0 — Precision Farming Ecosystem</title>
+  <style>
+    :root {
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-light: #dcfce7;
+      --bg: #f4fbf6;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #bbf7d0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
 
-  /* HEADER */
-  header { position: sticky; top: 0; z-index: 30; background: #ffffff; border-bottom: 1px solid #d5e8dc; padding: 10px 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
-  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; max-width: 760px; margin: 0 auto; }
-  .brand { display: flex; align-items: center; gap: 8px; }
-  .logo-box { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #059669, #065f46); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; }
-  .brand h1 { font-size: 15px; font-weight: 800; color: #064e3b; line-height: 1.1; }
-  .brand span { font-size: 10px; font-weight: 700; color: #047857; display: block; }
+    /* Top Header */
+    header {
+      background: linear-gradient(135deg, #14532d, #16a34a);
+      color: white;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-icon { font-size: 24px; background: rgba(255,255,255,0.2); padding: 6px; border-radius: 10px; }
+    .brand h1 { font-size: 18px; font-weight: 700; line-height: 1.1; }
+    .brand span { font-size: 11px; opacity: 0.9; display: block; }
 
-  .top-actions { display: flex; align-items: center; gap: 6px; }
-  .pill-select { background: #fef3c7; border: 1px solid #fcd34d; color: #78350f; font-size: 11px; font-weight: 800; padding: 5px 6px; border-radius: 8px; }
-  .icon-btn { position: relative; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 6px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
-  .badge { position: absolute; top: -5px; right: -5px; background: #dc2626; color: #fff; font-size: 9px; font-weight: 800; width: 15px; height: 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    select#langSelect {
+      background: white;
+      color: #14532d;
+      border: none;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      outline: none;
+    }
 
-  .sub-row { display: flex; align-items: center; gap: 6px; max-width: 760px; margin: 8px auto 0; padding-top: 8px; border-top: 1px solid #e6f4ec; }
-  .loc-box { flex: 1; display: flex; align-items: center; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 5px 8px; min-width: 0; }
-  .loc-box select { width: 100%; border: none; background: transparent; font-size: 12px; font-weight: 700; color: #064e3b; outline: none; }
-  .voice-trigger { background: #047857; color: #fff; border: none; border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    /* Main Container */
+    main { padding: 14px; max-width: 600px; margin: 0 auto; }
+    .tab-section { display: none; animation: fadeIn 0.25s ease; }
+    .tab-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* MAIN CONTAINER & TABS */
-  main { max-width: 760px; margin: 0 auto; padding: 14px 12px; }
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    /* Cards & Buttons */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.06);
+    }
+    .card h2 { font-size: 17px; color: var(--primary-dark); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .card p { font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
 
-  /* CARDS & BANNERS */
-  .hero-banner { background: linear-gradient(135deg, #064e3b, #047857); color: #fff; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .tag-yellow { background: #fbbf24; color: #064e3b; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; display: inline-block; }
-  .hero-banner h2 { font-size: 17px; font-weight: 800; margin-top: 6px; }
-  .hero-banner p { font-size: 12px; color: #d1fae5; margin-top: 3px; }
-  .tab-lang { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); border-radius: 8px; padding: 4px 6px; font-size: 11px; font-weight: 700; }
-  .tab-lang option { color: #000; }
-  .hero-foot { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.2); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-  .btn-amber { background: #fbbf24; color: #064e3b; border: none; border-radius: 10px; padding: 8px 13px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .btn {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:active { background: var(--primary-dark); transform: scale(0.99); }
+    .btn-outline { background: var(--primary-light); color: var(--primary-dark); margin-top: 8px; }
 
-  .card { background: #ffffff; border: 1px solid #d5e8dc; border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: 0 3px 12px rgba(6, 78, 59, 0.04); }
-  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .card h3 { font-size: 15px; font-weight: 800; color: #064e3b; margin-top: 4px; }
-  .benefit-pill { background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
-  .proof-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; margin-top: 10px; font-size: 12px; color: #334155; line-height: 1.5; }
-  .card-actions { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-  .btn-sm { background: #047857; color: #fff; border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
-  .btn-sm:disabled { background: #94a3b8; cursor: not-allowed; }
-  .btn-outline { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    input[type="text"], select.form-input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--primary); }
 
-  /* UPLOAD BOX */
-  .upload-zone { display: block; margin-top: 12px; border: 2px dashed #10b981; background: #ecfdf5; border-radius: 14px; padding: 18px 12px; text-align: center; cursor: pointer; }
-  .preview-img { max-width: 100%; max-height: 210px; border-radius: 12px; margin: 10px auto 0; display: none; border: 2px solid #059669; }
-  .loader { display: none; text-align: center; padding: 14px; font-size: 12px; font-weight: 800; color: #047857; }
+    /* Badges & Lists */
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+    .result-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .history-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 16px;
+      cursor: pointer;
+    }
 
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
-  .input-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; margin-top: 10px; }
-  input[type="text"], input[type="time"] { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 9px; font-size: 12px; width: 100%; }
+    /* Grid Stats */
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+    .stat-box { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px; border-radius: 10px; text-align: center; }
+    .stat-box strong { display: block; font-size: 17px; color: var(--primary-dark); }
+    .stat-box span { font-size: 12px; color: var(--muted); }
 
-  /* AUDIO STATUS BAR */
-  #audioBar { display: none; position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 55; background: #064e3b; color: #fff; padding: 7px 14px; border-radius: 99px; font-size: 11px; font-weight: 800; box-shadow: 0 6px 20px rgba(0,0,0,0.25); align-items: center; gap: 8px; }
-
-  /* FIXED BOTTOM NAVIGATION */
-  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: #ffffff; border-top: 1px solid #d5e8dc; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 2px; box-shadow: 0 -4px 16px rgba(0,0,0,0.06); }
-  .nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #64748b; font-size: 10px; font-weight: 800; padding: 4px 0; cursor: pointer; }
-  .nav-item .ico { font-size: 16px; width: 34px; height: 26px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 2px; }
-  .nav-item.active { color: #047857; }
-  .nav-item.active .ico { background: #d1fae5; color: #065f46; }
-
-  /* MODALS */
-  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 60; display: none; align-items: center; justify-content: center; padding: 14px; }
-  .overlay.open { display: flex; }
-  .modal-box { background: #fff; width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; border-radius: 18px; padding: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
-  .modal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; margin-bottom: 12px; }
-  .close-x { background: #f1f5f9; border: none; width: 28px; height: 28px; border-radius: 50%; font-weight: 800; cursor: pointer; }
-  .hist-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
-</style>
+    /* Clean Fixed Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      background: #ffffff;
+      border-top: 1.5px solid #dcfce7;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 200;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .nav-item {
+      flex: 1;
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 600;
+      gap: 3px;
+      cursor: pointer;
+      padding: 6px 2px;
+    }
+    .nav-item .icon { font-size: 20px; }
+    .nav-item.active { color: var(--primary); }
+    .nav-item.active .icon { transform: scale(1.1); }
+  </style>
 </head>
 <body>
 
-<!-- FLOATING AUDIO PLAYER BAR -->
-<div id="audioBar">
-  <span id="audioBarText">🔊 Speaking...</span>
-  <button onclick="stopAllAudio()" style="background:#ef4444; color:#fff; border:none; border-radius:99px; padding:2px 8px; font-size:10px; font-weight:800; cursor:pointer;">Stop</button>
-</div>
-
-<!-- TOP APP BAR -->
-<header>
-  <div class="top-row">
-    <div class="brand">
-      <div class="logo-box">🌱</div>
-      <div>
-        <h1>Krishi AI Connect</h1>
-        <span id="lblSubtitle">Precision Farming 4.0 App</span>
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">🌱</div>
+        <div>
+          <h1 id="appTitle">Krishi AI 4.0</h1>
+          <span id="appSubtitle">Job-Safe Precision Farming Ecosystem</span>
+        </div>
       </div>
-    </div>
-
-    <div class="top-actions">
-      <!-- 11 Indian Languages Selector -->
-      <select id="globalLang" class="pill-select" onchange="changeGlobalLang(this.value)">
-        <option value="en">English</option>
-        <option value="hi">हिंदी (Hindi)</option>
-        <option value="mr">मराठी (Marathi)</option>
-        <option value="ta">தமிழ் (Tamil)</option>
-        <option value="te">తెలుగు (Telugu)</option>
-        <option value="kn">ಕನ್ನಡ (Kannada)</option>
-        <option value="ml">മലയാളം (Malayalam)</option>
-        <option value="bn">বাংলা (Bengali)</option>
-        <option value="gu">ગુજરાતી (Gujarati)</option>
-        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
-        <option value="or">ଓଡ଼ିଆ (Odia)</option>
-      </select>
-
-      <button class="icon-btn" onclick="openModal('searchModal')" title="Search & Saved History">🔍 <span id="histBadge" class="badge">3</span></button>
-      <button class="icon-btn" onclick="openModal('notifModal')" title="Notifications">🔔 <span id="notifBadge" class="badge">3</span></button>
-    </div>
-  </div>
-
-  <!-- 28+ Agricultural Locations + Voice Button -->
-  <div class="sub-row">
-    <div class="loc-box">
-      <span style="margin-right:5px;">📍</span>
-      <select id="locSelect" onchange="updateLocation(this.value)">
-        <optgroup label="Maharashtra (Top Farming Hubs)">
-          <option value="nashik">Nashik, MH (Grapes, Onion, Tomato)</option>
-          <option value="pune">Pune / Baramati, MH (Sugarcane, Veg)</option>
-          <option value="nagpur">Nagpur / Vidarbha, MH (Orange, Cotton)</option>
-          <option value="kolhapur">Kolhapur, MH (Sugarcane, Jaggery)</option>
-          <option value="sangli">Sangli, MH (Turmeric, Grapes)</option>
-          <option value="satara">Satara, MH (Strawberry, Ginger)</option>
-          <option value="solapur">Solapur, MH (Pomegranate, Jowar)</option>
-          <option value="jalgaon">Jalgaon, MH (Banana, Cotton)</option>
-          <option value="ahmednagar">Ahmednagar, MH (Sugarcane, Onion)</option>
-          <option value="latur">Latur / Marathwada, MH (Soybean, Tur)</option>
-        </optgroup>
-        <optgroup label="North India (Grain & Horticulture)">
-          <option value="ludhiana">Ludhiana, Punjab (Wheat, Paddy)</option>
-          <option value="amritsar">Amritsar, Punjab (Basmati, Potato)</option>
-          <option value="bathinda">Bathinda, Punjab (Cotton, Kinnow)</option>
-          <option value="karnal">Karnal, Haryana (Basmati, Dairy)</option>
-          <option value="hisar">Hisar, Haryana (Mustard, Guar)</option>
-          <option value="meerut">Meerut, UP (Sugarcane, Wheat)</option>
-          <option value="varanasi">Varanasi, UP (Vegetables, Paddy)</option>
-          <option value="prayagraj">Prayagraj, UP (Guava, Pulses)</option>
-        </optgroup>
-        <optgroup label="West & Central India">
-          <option value="anand">Anand, Gujarat (Dairy, Banana)</option>
-          <option value="rajkot">Rajkot, Gujarat (Groundnut, Cotton)</option>
-          <option value="indore">Indore / Malwa, MP (Soybean, Garlic)</option>
-          <option value="bhopal">Bhopal, MP (Sharbati Wheat, Gram)</option>
-          <option value="jaipur">Jaipur, Rajasthan (Bajra, Mustard)</option>
-          <option value="ganganagar">Sri Ganganagar, RJ (Kinnow, Wheat)</option>
-        </optgroup>
-        <optgroup label="South & East India">
-          <option value="thanjavur">Thanjavur, TN (Paddy, Coconut)</option>
-          <option value="coimbatore">Coimbatore, TN (Turmeric, Cotton)</option>
-          <option value="guntur">Guntur, AP (Red Chilli, Cotton)</option>
-          <option value="warangal">Warangal, Telangana (Cotton, Maize)</option>
-          <option value="mandya">Mandya, Karnataka (Sugarcane, Ragi)</option>
-          <option value="belagavi">Belagavi, Karnataka (Sugarcane, Maize)</option>
-          <option value="palakkad">Palakkad, Kerala (Paddy, Spices)</option>
-          <option value="bardhaman">Bardhaman, WB (Rice, Potato)</option>
-        </optgroup>
+      <select id="langSelect" onchange="changeLanguage()">
+        <option value="en-IN">English</option>
+        <option value="hi-IN">हिन्दी (Hindi)</option>
+        <option value="mr-IN">मराठी (Marathi)</option>
+        <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+        <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
+        <option value="bn-IN">বাংলা (Bengali)</option>
+        <option value="ta-IN">தமிழ் (Tamil)</option>
+        <option value="te-IN">తెలుగు (Telugu)</option>
+        <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+        <option value="ml-IN">മലയാളം (Malayalam)</option>
+        <option value="or-IN">ଓଡ଼ିଆ (Odia)</option>
       </select>
     </div>
-    <button class="voice-trigger" onclick="openModal('voiceModal')">🎙️ Voice AI</button>
-  </div>
-</header>
+  </header>
 
-<!-- MAIN CONTENT: 5 SEPARATE APP TABS -->
-<main>
-
-  <!-- TAB 1: PURE GOVERNMENT YOJANA AWARENESS -->
-  <section id="panel-yojana" class="tab-panel active">
-    <div class="hero-banner">
-      <div class="hero-top">
-        <div>
-          <span class="tag-yellow" id="t1Badge">Tab 1 • Government Yojana Awareness</span>
-          <h2 id="t1Title">Government Agricultural Schemes</h2>
-          <p id="t1Sub">Official awareness on central & state farmer welfare schemes.</p>
+  <main>
+    <!-- TAB 1: LIVE GPS WEATHER & CLIMATE SOLUTION -->
+    <section id="tab-weather" class="tab-section active">
+      <div class="card">
+        <span class="badge">Real-Time GPS Climate Advisory</span>
+        <h2>🌦️ Live Location Mausam & Solution</h2>
+        <p>Apni current GPS location ka live tapman, nami (humidity), barish alert aur fasal bachane ka turant solution dekhein.</p>
+        <button class="btn" onclick="getLiveWeather()">📍 Apni Live Location Ka Mausam Dekhein</button>
+        <div id="weather-result" class="result-box">
+          Button par tap karein aur location permission allow karein—aapke khet ka live weather aur climate solution yahan dikhega.
         </div>
-        <select id="langT1" class="tab-lang" onchange="changeTabLang(1, this.value)"></select>
+        <button class="btn btn-outline" onclick="speakCurrentText('weather-result')">🔊 Mausam & Solution Sunein (Voice)</button>
       </div>
-      <div class="hero-foot">
-        <button class="btn-amber" id="btnListenT1" onclick="speakTab(1)">🔊 Listen Yojana Awareness</button>
-        <span id="yojanaHubTag" style="font-size:11px; font-weight:700;">Nashik, Maharashtra</span>
-      </div>
-    </div>
+    </section>
 
-    <div class="card" style="background:#fffbeb; border-color:#fcd34d;">
-      <strong id="regSchemeHeading" style="font-size:13px; color:#92400e;">🏛️ Regional Scheme Awareness</strong>
-      <p id="regSchemeText" style="font-size:12px; color:#1f2937; margin-top:5px; line-height:1.5;">
-        PM-KISAN + PMFBY Crop Insurance + MahaDBT Drip & Vineyard Subsidy (up to 80% grant).
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <h3 id="y1Title">1. PM-KISAN Samman Nidhi Yojana</h3>
-        <span class="benefit-pill" id="y1Benefit">₹6,000 / Year</span>
-      </div>
-      <p id="y1Desc" style="font-size:12px; color:#334155; margin-top:6px; line-height:1.5;">
-        Under this central scheme, eligible farmer families receive ₹6,000 per year in three equal installments of ₹2,000 directly into their Aadhaar-seeded bank accounts.
-      </p>
-      <div class="proof-box" id="y1Docs">
-        <strong>Required Documents:</strong> Aadhaar Card (e-KYC), Land Record (7/12 Utara / Khatauni), and Bank Passbook.
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <h3 id="y2Title">2. Namo Drone Didi Yojana</h3>
-        <span class="benefit-pill" style="background:#f3e8ff; color:#6b21a8; border-color:#d8b4fe;" id="y2Benefit">80% Subsidy (Up to ₹8 Lakh)</span>
-      </div>
-      <p id="y2Desc" style="font-size:12px; color:#334155; margin-top:6px; line-height:1.5;">
-        Empowers Women Self Help Groups (SHGs) with agricultural drones and 15-day certified pilot training so rural women earn sustainable income through precision spraying services.
-      </p>
-      <div class="proof-box" id="y2Docs">
-        <strong>Required Documents:</strong> Registered Women SHG Certificate, Member Aadhaar, and SHG Bank Account.
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <h3 id="y3Title">3. Pradhan Mantri Fasal Bima Yojana (PMFBY)</h3>
-        <span class="benefit-pill" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;" id="y3Benefit">1.5%–2% Premium</span>
-      </div>
-      <p id="y3Desc" style="font-size:12px; color:#334155; margin-top:6px; line-height:1.5;">
-        Provides affordable crop insurance protection against drought, unseasonal rainfall, hailstorms, pests, and post-harvest losses at nominal farmer premium rates.
-      </p>
-      <div class="proof-box" id="y3Docs">
-        <strong>Required Documents:</strong> Aadhaar Card, Land Possession Record (7/12), and Crop Sowing Certificate.
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <h3 id="y4Title">4. PMKSY Drip Irrigation & Soil Health Card</h3>
-        <span class="benefit-pill" style="background:#e0f2fe; color:#0369a1; border-color:#bae6fd;" id="y4Benefit">55%–80% Grant</span>
-      </div>
-      <p id="y4Desc" style="font-size:12px; color:#334155; margin-top:6px; line-height:1.5;">
-        Supports micro-irrigation (drip and sprinkler) installation to save water and provides free soil nutrient testing cards every two years for balanced fertilizer use.
-      </p>
-      <div class="proof-box" id="y4Docs">
-        <strong>Required Documents:</strong> Aadhaar Card, 7/12 & 8-A Land Extract, and Water Source / Electricity Proof.
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 2: PLANT AI (UPLOAD -> DIAGNOSE -> SOLUTION) -->
-  <section id="panel-disease" class="tab-panel">
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <span style="font-size:10px; font-weight:800; color:#047857;">TAB 2 • VISION AI + KRISHI DIDI</span>
-          <h3 id="t2Title">AI Plant Disease Detection</h3>
+    <!-- TAB 2: PLANT DISEASE AI -->
+    <section id="tab-plant" class="tab-section">
+      <div class="card">
+        <span class="badge">AI Crop Doctor</span>
+        <h2>🌿 Fasal Rog Pehchan (Plant AI)</h2>
+        <p>Patte ki photo upload karein ya fasal ka naam likh kar rog aur upchar sunein.</p>
+        <input type="file" id="leafPhoto" accept="image/*" style="margin-bottom:10px; font-size:14px;" onchange="previewLeaf(event)" />
+        <img id="leafPreview" style="display:none; width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:10px;" />
+        <input type="text" id="cropQuery" placeholder="Jaise: Tamatar mein patte mudna, Gehu mein pila rog..." />
+        <button class="btn" onclick="diagnoseCrop()">🔍 AI Rog & Upchar Dekhein</button>
+        <div id="plant-result" class="result-box">
+          Fasal ka naam likhein ya patte ki photo chunein.
         </div>
-        <select id="langT2" class="tab-lang" style="background:#ecfdf5; color:#064e3b; border-color:#a7f3d0;" onchange="changeTabLang(2, this.value)"></select>
+        <button class="btn btn-outline" onclick="speakCurrentText('plant-result')">🔊 Upchar Aawaz Mein Sunein</button>
+        <div id="searchHistory" class="history-chips"></div>
       </div>
+    </section>
 
-      <p id="t2StepHint" style="font-size:12px; color:#475569; margin-top:6px;">
-        Step 1: Upload a leaf image from your camera or gallery. Step 2: Click "Diagnose Leaf" to get the AI solution.
-      </p>
-
-      <label class="upload-zone" for="leafFileInput">
-        <div style="font-size:28px;">📷</div>
-        <strong id="uploadLbl" style="font-size:13px; color:#065f46; display:block; margin-top:4px;">Tap Here to Upload Leaf Image</strong>
-        <span id="uploadSubLbl" style="font-size:11px; color:#047857;">Supports JPG, PNG from Camera or Gallery</span>
-        <input id="leafFileInput" type="file" accept="image/*" style="display:none;" onchange="onLeafSelected(event)" />
-        <img id="leafPreview" class="preview-img" alt="Uploaded Leaf" />
-      </label>
-
-      <div style="margin-top:12px; text-align:center;">
-        <button id="diagnoseBtn" class="btn-sm" style="width:100%; padding:11px; font-size:13px;" disabled onclick="runLeafDiagnosis()">
-          🔬 Diagnose Leaf
-        </button>
-      </div>
-
-      <div id="diagLoader" class="loader">
-        ⏳ Analyzing leaf spots, chlorosis & texture with Vision AI...
-      </div>
-
-      <div id="solutionBox" style="display:none; margin-top:14px; background:#ecfdf5; border:1px solid #6ee7b7; border-radius:14px; padding:13px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-          <strong id="solTitle" style="font-size:14px; color:#064e3b;"></strong>
-          <span class="tag-yellow">Krishi Didi Verified</span>
+    <!-- TAB 3: IOT & DRONE DIDI -->
+    <section id="tab-iot" class="tab-section">
+      <div class="card">
+        <span class="badge">Job-Safe Human-in-the-Loop</span>
+        <h2>🚁 Smart Irrigation & Drone Didi</h2>
+        <p>Mitti ki nami (soil moisture) ke hisab se auto-sinchai aur Namo Drone Didi se nano-urea chhidkav booking.</p>
+        <div class="stat-grid">
+          <div class="stat-box"><strong>42%</strong><span>Soil Moisture (Optimal)</span></div>
+          <div class="stat-box"><strong>6.8 pH</strong><span>Mitti Quality</span></div>
+          <div class="stat-box"><strong>38%</strong><span>Pani Ki Bachat</span></div>
+          <div class="stat-box"><strong>₹300/acre</strong><span>Drone Didi Seva</span></div>
         </div>
-        <p id="solText" style="font-size:12px; color:#1e293b; margin-top:8px; line-height:1.55;"></p>
-        <div class="card-actions">
-          <button class="btn-sm" id="btnListenT2" onclick="speakTab(2)">🔊 Listen Solution</button>
-          <button class="btn-outline" onclick="quickRemind('Leaf Treatment & Krishi Didi Follow-up')">+ Add Reminder</button>
+        <button class="btn" onclick="togglePump()">💧 Smart Drip Pump Chalu / Band Karein</button>
+        <div id="iot-result" class="result-box">
+          Status: Drip Irrigation Standby par hai. Mitti mein nami sahi matra mein hai.
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- TAB 3: SMART IoT IRRIGATION & DRONE DIDI -->
-  <section id="panel-iot" class="tab-panel">
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <span style="font-size:10px; font-weight:800; color:#0369a1;">TAB 3 • WATER SAVINGS & DRONE DIDI</span>
-          <h3 id="t3Title">Smart IoT Irrigation & Drone Didi</h3>
+    <!-- TAB 4: GOVT SCHEMES -->
+    <section id="tab-schemes" class="tab-section">
+      <div class="card">
+        <span class="badge">Sarkari Yojana Portal</span>
+        <h2>🏛️ Kisan Kalyan Yojanaein</h2>
+        <p>Kisanon aur Krishi/Drone Didi ke liye pramukh sarkari sahayata yojanaein:</p>
+        <div id="schemes-result" class="result-box">
+          <b>1. PM-KISAN Samman Nidhi:</b> Har saal ₹6,000 seedhe bank khate mein (3 kishton mein).<br><br>
+          <b>2. Namo Drone Didi Yojana:</b> Mahila SHG ko drone kharidne par 80% subsidy (₹8 lakh tak) aur ₹15,000/maah rojgar.<br><br>
+          <b>3. PM Fasal Bima Yojana:</b> Barish, sukha ya ole se fasal nuksan par suraksha bima.<br><br>
+          <b>4. Soil Health Card:</b> Mitti ki jaanch aur santulit khad ki muft salah.
         </div>
-        <select id="langT3" class="tab-lang" style="background:#e0f2fe; color:#0369a1; border-color:#bae6fd;" onchange="changeTabLang(3, this.value)"></select>
+        <button class="btn btn-outline" onclick="speakCurrentText('schemes-result')">🔊 Sabhi Yojanaein Sunein</button>
       </div>
+    </section>
 
-      <div style="margin-top:12px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:12px; padding:12px;">
-        <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:6px;">
-          <span>Soil Moisture Sensor (Zone A):</span>
-          <span id="moistLabel" style="color:#dc2626;">34% (Low)</span>
+    <!-- TAB 5: DIRECT BAZAAR (NO MIDDLEMEN) -->
+    <section id="tab-bazaar" class="tab-section">
+      <div class="card">
+        <span class="badge">Zero Middlemen • Direct Mandi</span>
+        <h2>🛒 Kisan Direct Bazaar</h2>
+        <p>Apni fasal bina dalal (middleman) ke seedha kharidaron ko sahi bhav par bechein.</p>
+        <div id="bazaar-result" class="result-box">
+          <b>🌾 Gehu (Lokwan):</b> ₹2,580 / Quintal (Mumbai & Pune Buyers)<br><br>
+          <b>🧅 Pyaz (Nashik Red):</b> ₹1,950 / Quintal (Direct Retail Chain)<br><br>
+          <b>🍅 Tamatar (Grade-A):</b> ₹1,600 / Quintal (Fresh Mandi Demand)
         </div>
-        <input type="range" min="10" max="90" value="34" style="width:100%;" oninput="slideMoisture(this.value)" />
+        <button class="btn" style="margin-top:10px;" onclick="alert('✅ Aapki fasal listing Direct Bazaar mein live ho gayi hai! Kharidaron ke call seedhe aapke number par aayenge.')">➕ Apni Fasal Bechne Ke Liye List Karein</button>
       </div>
+    </section>
+  </main>
 
-      <div class="grid-2">
-        <button id="pumpBtn" class="btn-sm" style="padding:11px; background:#0369a1;" onclick="togglePump()">💧 Start Drip (30m)</button>
-        <button id="droneBtn" class="btn-sm" style="padding:11px; background:#047857;" onclick="bookDrone()">🚁 Book Drone Didi</button>
-      </div>
+  <!-- CLEAN BOTTOM NAVIGATION BAR (5 TABS) -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('weather', this)">
+      <span class="icon">🌦️</span><span>Weather</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('plant', this)">
+      <span class="icon">🌿</span><span>Plant AI</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('iot', this)">
+      <span class="icon">🚁</span><span>IoT/Drone</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('schemes', this)">
+      <span class="icon">🏛️</span><span>Yojana</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('bazaar', this)">
+      <span class="icon">🛒</span><span>Bazaar</span>
+    </button>
+  </nav>
 
-      <div style="margin-top:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:11px;">
-        <p id="iotNote" style="font-size:12px; color:#0f172a; font-weight:600; line-height:1.5;">
-          Run drip irrigation for 30 mins before 9:00 AM to save 38% water. Certified Drone Didi operator available tomorrow at 7:30 AM.
-        </p>
-        <div class="card-actions">
-          <button class="btn-sm" style="background:#0369a1;" onclick="speakTab(3)">🔊 Listen IoT Status</button>
-          <button class="btn-outline" onclick="quickRemind('Morning Drip Irrigation & Drone Didi Visit')">+ Add Reminder</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 4: WEATHER & 28+ FARMING HUBS -->
-  <section id="panel-weather" class="tab-panel">
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <span style="font-size:10px; font-weight:800; color:#b45309;">TAB 4 • 28+ AGRICULTURAL HUBS</span>
-          <h3 id="t4Title">Hyperlocal Weather & Soil Hub</h3>
-        </div>
-        <select id="langT4" class="tab-lang" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;" onchange="changeTabLang(4, this.value)"></select>
-      </div>
-
-      <div class="grid-2">
-        <div class="proof-box" style="margin-top:0; background:#ecfdf5; border-color:#a7f3d0;">
-          <strong>Selected Hub</strong>
-          <span id="wHub" style="font-size:12px; font-weight:800; color:#064e3b; display:block;">Nashik, Maharashtra</span>
-        </div>
-        <div class="proof-box" style="margin-top:0; background:#fffbeb; border-color:#fcd34d;">
-          <strong>Live Climate</strong>
-          <span id="wTemp" style="font-size:12px; font-weight:800; color:#92400e; display:block;">28°C • Humidity 62%</span>
-        </div>
-        <div class="proof-box" style="margin-top:0;">
-          <strong>Soil Type</strong>
-          <span id="wSoil" style="font-size:11px; font-weight:700; display:block;">Black Cotton & Basaltic Loam</span>
-        </div>
-        <div class="proof-box" style="margin-top:0;">
-          <strong>Major Crops</strong>
-          <span id="wCrops" style="font-size:11px; font-weight:700; display:block;">Grapes, Onion, Tomato</span>
-        </div>
-      </div>
-
-      <div style="margin-top:12px; background:#fffbeb; border:1px solid #fcd34d; border-radius:12px; padding:12px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:12px; color:#92400e;">48-Hour Field Advisory</strong>
-          <span id="wAlert" class="tag-yellow" style="background:#059669; color:#fff;">Ideal Morning Spray</span>
-        </div>
-        <p id="wAdvice" style="font-size:12px; color:#1f2937; margin-top:6px; line-height:1.5;">
-          Dry breeze expected. Safe window for fungicide spray on grapes & onion nurseries.
-        </p>
-        <div class="card-actions">
-          <button class="btn-sm" style="background:#d97706;" onclick="speakTab(4)">🔊 Listen Weather</button>
-          <span style="font-size:11px; font-weight:700; color:#92400e;">Change Hub at Top ↑</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 5: DIRECT KISAN BAZAAR -->
-  <section id="panel-bazaar" class="tab-panel">
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <span style="font-size:10px; font-weight:800; color:#7e22ce;">TAB 5 • 0% COMMISSION • DIRECT UPI</span>
-          <h3 id="t5Title">Direct Farmer-to-Buyer Bazaar</h3>
-        </div>
-        <select id="langT5" class="tab-lang" style="background:#f3e8ff; color:#6b21a8; border-color:#d8b4fe;" onchange="changeTabLang(5, this.value)"></select>
-      </div>
-      <p style="font-size:12px; color:#475569; margin-top:6px;">Sell harvest directly to verified FPOs & exporters without middlemen.</p>
-
-      <div class="input-row">
-        <input id="inCrop" type="text" placeholder="Crop (e.g. Onion)" />
-        <input id="inQty" type="text" placeholder="Qty (e.g. 500 kg)" />
-        <button class="btn-sm" style="background:#7e22ce;" onclick="postCrop()">+ Post</button>
-      </div>
-
-      <div id="bazaarList" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;"></div>
-
-      <div class="card-actions">
-        <button class="btn-sm" style="background:#7e22ce;" onclick="speakTab(5)">🔊 Listen Mandi Bids</button>
-        <span style="font-size:11px; font-weight:800; color:#047857;">Direct Bank / UPI Settlement</span>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- FIXED BOTTOM NAVIGATION (5 SEPARATE TABS) -->
-<nav class="bottom-nav">
-  <button id="nav-yojana" class="nav-item active" onclick="goTab('yojana')">
-    <span class="ico">🏛️</span>
-    <span id="navLbl1">Govt Yojana</span>
-  </button>
-  <button id="nav-disease" class="nav-item" onclick="goTab('disease')">
-    <span class="ico">🌿</span>
-    <span id="navLbl2">Plant AI</span>
-  </button>
-  <button id="nav-iot" class="nav-item" onclick="goTab('iot')">
-    <span class="ico">💧</span>
-    <span id="navLbl3">IoT & Drone</span>
-  </button>
-  <button id="nav-weather" class="nav-item" onclick="goTab('weather')">
-    <span class="ico">🌦️</span>
-    <span id="navLbl4">Weather</span>
-  </button>
-  <button id="nav-bazaar" class="nav-item" onclick="goTab('bazaar')">
-    <span class="ico">🏪</span>
-    <span id="navLbl5">Bazaar</span>
-  </button>
-</nav>
-
-<!-- VOICE MODAL -->
-<div id="voiceModal" class="overlay">
-  <div class="modal-box">
-    <div class="modal-head">
-      <strong style="font-size:14px; color:#064e3b;">🎙️ Krishi AI 2-Way Voice System</strong>
-      <button class="close-x" onclick="closeModal('voiceModal')">✕</button>
-    </div>
-    <div style="text-align:center; padding:8px 0;">
-      <button id="micCircle" onclick="startSpeechMic()" style="width:62px; height:62px; border-radius:50%; background:#047857; color:#fff; border:none; font-size:24px; cursor:pointer;">🎙️</button>
-      <p id="micStatus" style="font-size:12px; font-weight:800; color:#064e3b; margin-top:10px;">Tap Mic to Speak OR Tap Quick Voice Readout:</p>
-      <p id="micSub" style="font-size:11px; color:#64748b; margin-top:3px;">Voice searches are automatically saved in Search History</p>
-    </div>
-    <div class="grid-2">
-      <button class="btn-outline" style="padding:10px; text-align:left;" onclick="voiceShortcut('yojana')">🏛️ Read Govt Yojana</button>
-      <button class="btn-outline" style="padding:10px; text-align:left;" onclick="voiceShortcut('disease')">🌿 Open Plant AI</button>
-      <button class="btn-outline" style="padding:10px; text-align:left;" onclick="voiceShortcut('iot')">🚁 Drone & Irrigation</button>
-      <button class="btn-outline" style="padding:10px; text-align:left;" onclick="voiceShortcut('weather')">🌦️ Read Weather Report</button>
-    </div>
-  </div>
-</div>
-
-<!-- SEARCH, SAVED SEARCH HISTORY & REMINDERS MODAL -->
-<div id="searchModal" class="overlay">
-  <div class="modal-box">
-    <div class="modal-head">
-      <strong style="font-size:14px; color:#064e3b;">🔍 Search, Saved History & Reminders</strong>
-      <button class="close-x" onclick="closeModal('searchModal')">✕</button>
-    </div>
-    <form onsubmit="event.preventDefault(); doSearch();" style="display:flex; gap:6px;">
-      <input id="searchIn" type="text" placeholder="Search PM-KISAN, Drone Didi, Guntur..." />
-      <button type="submit" class="btn-sm">Search</button>
-    </form>
-    <div id="searchOut" style="display:none; margin-top:8px; padding:10px; background:#ecfdf5; border:1px solid #6ee7b7; border-radius:10px; font-size:12px; color:#064e3b;"></div>
-
-    <!-- PERMANENT SAVED SEARCH HISTORY -->
-    <div style="margin-top:14px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:800; color:#475569; margin-bottom:6px;">
-        <span>🕒 SAVED SEARCH HISTORY (AUTO-SAVED)</span>
-        <span style="color:#dc2626; cursor:pointer;" onclick="clearHist()">Clear All</span>
-      </div>
-      <div id="histList" style="display:flex; flex-direction:column; gap:6px;"></div>
-    </div>
-
-    <!-- PERMANENT SAVED REMINDERS -->
-    <div style="margin-top:16px;">
-      <strong style="font-size:11px; color:#475569; display:block; margin-bottom:6px;">⏰ FARMING & YOJANA REMINDERS</strong>
-      <div class="input-row">
-        <input id="remText" type="text" placeholder="e.g. Check PM-KISAN status" />
-        <input id="remTime" type="time" value="08:00" />
-        <button class="btn-amber" onclick="addCustomRem()">Add</button>
-      </div>
-      <div id="remList" style="margin-top:8px; display:flex; flex-direction:column; gap:6px;"></div>
-    </div>
-  </div>
-</div>
-
-<!-- NOTIFICATIONS MODAL -->
-<div id="notifModal" class="overlay">
-  <div class="modal-box">
-    <div class="modal-head">
-      <strong style="font-size:14px; color:#064e3b;">🔔 Live Krishi AI Notifications</strong>
-      <button class="close-x" onclick="closeModal('notifModal')">✕</button>
-    </div>
-    <div id="notifContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
-  </div>
-</div>
-
-<script>
-  // FULL MULTILINGUAL DICTIONARY (11 INDIAN LANGUAGES)
-  var LANGS = {
-    en: {
-      name: "English", loc: "en-IN",
-      sub: "Precision Farming 4.0 App",
-      nav1: "Govt Yojana", nav2: "Plant AI", nav3: "IoT & Drone", nav4: "Weather", nav5: "Bazaar",
-      t1Badge: "Tab 1 • Government Yojana Awareness",
-      t1Title: "Government Agricultural Schemes",
-      t1Sub: "Official awareness on central & state farmer welfare schemes.",
-      btnListenT1: "🔊 Listen Yojana Awareness",
-      regHead: "🏛️ Regional Scheme Awareness",
-      y1Title: "1. PM-KISAN Samman Nidhi Yojana", y1Benefit: "₹6,000 / Year",
-      y1Desc: "Under this central scheme, eligible farmer families receive ₹6,000 per year in three equal installments of ₹2,000 directly into their Aadhaar-seeded bank accounts.",
-      y1Docs: "Required Documents: Aadhaar Card (e-KYC), Land Record (7/12 Utara / Khatauni), and Bank Passbook.",
-      y2Title: "2. Namo Drone Didi Yojana", y2Benefit: "80% Subsidy (Up to ₹8 Lakh)",
-      y2Desc: "Empowers Women Self Help Groups (SHGs) with agricultural drones and 15-day certified pilot training so rural women earn sustainable income through precision spraying services.",
-      y2Docs: "Required Documents: Registered Women SHG Certificate, Member Aadhaar, and SHG Bank Account.",
-      y3Title: "3. Pradhan Mantri Fasal Bima Yojana (PMFBY)", y3Benefit: "1.5%–2% Premium",
-      y3Desc: "Provides affordable crop insurance protection against drought, unseasonal rainfall, hailstorms, pests, and post-harvest losses at nominal farmer premium rates.",
-      y3Docs: "Required Documents: Aadhaar Card, Land Possession Record (7/12), and Crop Sowing Certificate.",
-      y4Title: "4. PMKSY Drip Irrigation & Soil Health Card", y4Benefit: "55%–80% Grant",
-      y4Docs: "Required Documents: Aadhaar Card, 7/12 & 8-A Land Extract, and Water Source / Electricity Proof.",
-      y4Desc: "Supports micro-irrigation (drip and sprinkler) installation to save water and provides free soil nutrient testing cards every two years for balanced fertilizer use.",
-      t2Title: "AI Plant Disease Detection",
-      t2StepHint: "Step 1: Upload a leaf image from your camera or gallery. Step 2: Click 'Diagnose Leaf' to get the AI solution.",
-      uploadLbl: "Tap Here to Upload Leaf Image",
-      diagBtn: "🔬 Diagnose Leaf",
-      solTitle: "Diagnosis: Leaf Blight & Fungal Spot Detected (96.4% Match)",
-      solText: "Solution: Remove infected lower leaves immediately. Spray Neem Oil (3 ml/L) or Mancozeb 75% WP (2g/L) in calm morning wind. Verify dosage with your local Krishi Didi.",
-      t3Title: "Smart IoT Irrigation & Drone Didi",
-      t4Title: "Hyperlocal Weather & Soil Hub",
-      t5Title: "Direct Farmer-to-Buyer Bazaar"
-    },
-    hi: {
-      name: "हिंदी (Hindi)", loc: "hi-IN",
-      sub: "प्रिसिजन फार्मिंग 4.0 मोबाइल ऐप",
-      nav1: "सरकारी योजना", nav2: "पौधा AI", nav3: "सिंचाई और ड्रोन", nav4: "मौसम", nav5: "किसान बाजार",
-      t1Badge: "टैब 1 • सरकारी योजना जागरूकता",
-      t1Title: "प्रमुख सरकारी कृषि योजनाएं",
-      t1Sub: "केंद्र और राज्य सरकार की किसान कल्याण योजनाओं की संपूर्ण जानकारी।",
-      btnListenT1: "🔊 योजना की जानकारी सुनें",
-      regHead: "🏛️ क्षेत्रीय सरकारी योजना जागरूकता",
-      y1Title: "1. पीएम-किसान सम्मान निधि योजना (PM-KISAN)", y1Benefit: "₹6,000 / वर्ष",
-      y1Desc: "इस केंद्रीय योजना के तहत पात्र किसान परिवारों को हर साल ₹6,000 की आर्थिक सहायता ₹2,000 की तीन समान किस्तों में सीधे बैंक खाते में दी जाती है।",
-      y1Docs: "जरूरी दस्तावेज: आधार कार्ड (e-KYC), जमीन के कागजात (खतौनी / 7-12), और बैंक पासबुक।",
-      y2Title: "2. नमो ड्रोन दीदी योजना (Namo Drone Didi)", y2Benefit: "80% सब्सिडी (₹8 लाख तक)",
-      y2Desc: "महिला स्वयं सहायता समूहों (SHG) को कृषि ड्रोन और 15 दिनों की पायलट ट्रेनिंग दी जाती है ताकि ग्रामीण महिलाएं छिड़काव सेवा से स्थायी आय कमा सकें।",
-      y2Docs: "जरूरी दस्तावेज: पंजीकृत महिला स्वयं सहायता समूह प्रमाण पत्र, आधार कार्ड और बैंक खाता।",
-      y3Title: "3. प्रधानमंत्री फसल बीमा योजना (PMFBY)", y3Benefit: "केवल 1.5%–2% प्रीमियम",
-      y3Desc: "सूखा, बेमौसम बारिश, ओलावृष्टि और कीटों से होने वाले फसल नुकसान से किसानों को कम प्रीमियम पर पूरा बीमा सुरक्षा कवच मिलता है।",
-      y3Docs: "जरूरी दस्तावेज: आधार कार्ड, भूमि स्वामित्व प्रमाण पत्र और बुवाई प्रमाण पत्र।",
-      y4Title: "4. ड्रिप सिंचाई सब्सिडी और मृदा स्वास्थ्य कार्ड", y4Benefit: "55%–80% अनुदान",
-      y4Desc: "पानी बचाने के लिए ड्रिप और स्प्रिंकलर सिंचाई पर भारी अनुदान तथा हर 2 साल में मिट्टी की मुफ्त जांच के लिए सॉइल हेल्थ कार्ड दिया जाता है।",
-      y4Docs: "जरूरी दस्तावेज: आधार कार्ड, जमीन का नक्शा/खतौनी और सिंचाई स्रोत प्रमाण।",
-      t2Title: "AI पौधा रोग पहचान प्रणाली",
-      t2StepHint: "चरण 1: अपने कैमरे या गैलरी से पत्ती की फोटो अपलोड करें। चरण 2: समाधान पाने के लिए 'रोग की जांच करें' पर क्लिक करें।",
-      uploadLbl: "पत्ती की फोटो अपलोड करने के लिए यहां दबाएं",
-      diagBtn: "🔬 रोग की जांच करें (Diagnose)",
-      solTitle: "रोग पहचान: पत्ती झुलसा रोग (Leaf Blight - 96.4% सटीक)",
-      solText: "समाधान: संक्रमित निचली पत्तियों को हटा दें। सुबह शांत हवा में नीम तेल (3 मिली/लीटर) या मैंकोज़ेब 75% WP (2 ग्राम/लीटर) का छिड़काव करें। स्थानीय कृषि दीदी से सलाह लें।",
-      t3Title: "स्मार्ट सिंचाई और ड्रोन दीदी बुकिंग",
-      t4Title: "स्थानीय मौसम और मिट्टी केंद्र",
-      t5Title: "सीधा किसान-से-खरीदार बाजार"
-    },
-    mr: {
-      name: "मराठी (Marathi)", loc: "mr-IN",
-      sub: "प्रिसिजन फार्मिंग 4.0 मोबाइल ॲप",
-      nav1: "शासकीय योजना", nav2: "पीक AI", nav3: "सिंचन व ड्रोन", nav4: "हवामान", nav5: "किसान बाजार",
-      t1Badge: "टॅब 1 • शासकीय योजना जनजागृती",
-      t1Title: "प्रमुख शासकीय कृषी योजना",
-      t1Sub: "केंद्र व राज्य शासनाच्या शेतकरी कल्याण योजनांची संपूर्ण माहिती.",
-      btnListenT1: "🔊 योजनांची माहिती ऐका",
-      regHead: "🏛️ प्रादेशिक शासकीय योजना जनजागृती",
-      y1Title: "1. पीएम-किसान सन्मान निधी योजना", y1Benefit: "₹6,000 / वर्ष",
-      y1Desc: "पात्र शेतकरी कुटुंबांना दरवर्षी ₹6,000 आर्थिक मदत ₹2,000 च्या तीन हप्त्यांत थेट आधार-संलग्न बँक खात्यात जमा केली जाते.",
-      y1Docs: "आवश्यक कागदपत्रे: आधार कार्ड (e-KYC), ७/१२ उतारा व ८-अ, आणि बँक पासबुक.",
-      y2Title: "2. नमो ड्रोन दीदी योजना", y2Benefit: "80% अनुदान (₹8 लाखांपर्यंत)",
-      y2Desc: "महिला बचत गटांना (SHG) कृषी ड्रोन आणि १५ दिवसांचे पायलट प्रशिक्षण दिले जाते, ज्यामुळे ग्रामीण महिलांना फवारणी सेवेतून रोजगार मिळतो.",
-      y2Docs: "आवश्यक कागदपत्रे: नोंदणीकृत महिला बचत गट प्रमाणपत्र, आधार कार्ड आणि बँक खाते.",
-      y3Title: "3. प्रधानमंत्री पीक विमा योजना (PMFBY)", y3Benefit: "फक्त 1.5%–2% हप्ता",
-      y3Desc: "दुष्काळ, अवकाळी पाऊस, गारपीट आणि कीड-रोगांमुळे होणाऱ्या पीक नुकसानीपासून शेतकऱ्यांना संपूर्ण विमा संरक्षण मिळते.",
-      y3Docs: "आवश्यक कागदपत्रे: आधार कार्ड, ७/१२ उतारा आणि पीक पेरा प्रमाणपत्र.",
-      y4Title: "4. ठिबक सिंचन अनुदान व मृदा आरोग्य पत्रिका", y4Benefit: "55%–80% अनुदान",
-      y4Desc: "पाण्याची बचत करण्यासाठी ठिबक व तुषार सिंचनावर अनुदान तसेच दर २ वर्षांनी मोफत माती तपासणी पत्रिका दिली जाते.",
-      y4Docs: "आवश्यक कागदपत्रे: आधार कार्ड, ७/१२ उतारा आणि वीज बिल / पाणी स्रोत पुरावा.",
-      t2Title: "AI पीक रोग निदान प्रणाली",
-      t2StepHint: "पायरी 1: पानाचा फोटो अपलोड करा. पायरी 2: उपाय मिळवण्यासाठी 'निदान करा' बटण दाबा.",
-      uploadLbl: "पानाचा फोटो अपलोड करण्यासाठी येथे टॅप करा",
-      diagBtn: "🔬 पानाचे निदान करा (Diagnose)",
-      solTitle: "निदान: पानावरील करपा रोग (Leaf Blight - 96.4% अचूक)",
-      solText: "उपाय: रोगग्रस्त खालची पाने काढून टाका. सकाळी शांत वाऱ्यात निंबोळी अर्क (3 मिली/लिटर) किंवा मॅन्कोझेब (2 ग्रॅम/लिटर) फवारणी करा. कृषी दीदींचा सल्ला घ्या.",
-      t3Title: "स्मार्ट ठिबक सिंचन व ड्रोन दीदी",
-      t4Title: "स्थानिक हवामान व माती केंद्र",
-      t5Title: "थेट शेतकरी-ते-खरेदीदार बाजार"
-    },
-    ta: {
-      name: "தமிழ் (Tamil)", loc: "ta-IN",
-      sub: "நவீன விவசாய 4.0 செயலி",
-      nav1: "அரசு திட்டம்", nav2: "பயிர் AI", nav3: "நீர்ப்பாசனம்", nav4: "வானிலை", nav5: "சந்தை",
-      t1Badge: "பகுதி 1 • அரசு திட்ட விழிப்புணர்வு",
-      t1Title: "அரசு விவசாய நலத்திட்டங்கள்",
-      t1Sub: "மத்திய மற்றும் மாநில விவசாய மானியத் திட்டங்களின் விவரங்கள்.",
-      btnListenT1: "🔊 திட்ட விவரங்களைக் கேளுங்கள்",
-      regHead: "🏛️ பிராந்திய அரசு திட்ட விழிப்புணர்வு",
-      y1Title: "1. பிஎம்-கிசான் சம்மான் நிதி திட்டம்", y1Benefit: "₹6,000 / ஆண்டு",
-      y1Desc: "தகுதியுள்ள விவசாய குடும்பங்களுக்கு ஆண்டுக்கு ₹6,000 மூன்று தவணைகளாக நேரடியாக வங்கிக் கணக்கில் செலுத்தப்படுகிறது.",
-      y1Docs: "தேவையான ஆவணங்கள்: ஆதார் அட்டை (e-KYC), நில ஆவணம் (பட்டா/சிட்டா) மற்றும் வங்கி கணக்கு.",
-      y2Title: "2. நமோ ட்ரோன் தீதி திட்டம்", y2Benefit: "80% மானியம்",
-      y2Desc: "மகளிர் சுயஉதவிக் குழுக்களுக்கு விவசாய ட்ரோன் மற்றும் 15 நாட்கள் பயிற்சி வழங்கப்படுகிறது.",
-      y2Docs: "தேவையான ஆவணங்கள்: மகளிர் சுயஉதவிக் குழு சான்றிதழ் மற்றும் ஆதார் அட்டை.",
-      y3Title: "3. பிரதம மந்திரி பயிர் காப்பீட்டுத் திட்டம்", y3Benefit: "1.5%–2% பிரீமியம்",
-      y3Desc: "வறட்சி, பருவம் தவறிய மழை மற்றும் பூச்சி தாக்குதலால் ஏற்படும் பயிர் இழப்புகளுக்கு காப்பீடு வழங்குகிறது.",
-      y3Docs: "தேவையான ஆவணங்கள்: ஆதார் அட்டை, நில ஆவணம் மற்றும் பயிர் சாகுபடி சான்றிதழ்.",
-      y4Title: "4. சொட்டு நீர்ப்பாசன மானியம் & மண் வள அட்டை", y4Benefit: "55%–80% மானியம்",
-      y4Desc: "நீரை சேமிக்க சொட்டு நீர்ப்பாசன கருவிகளுக்கு மானியம் மற்றும் இலவச மண் பரிசோதனை வழங்கப்படுகிறது.",
-      y4Docs: "தேவையான ஆவணங்கள்: ஆதார் அட்டை, நில ஆவணம் மற்றும் மின் இணைப்பு சான்று.",
-      t2Title: "AI பயிர் நோய் கண்டறிதல்",
-      t2StepHint: "படி 1: இலையின் புகைப்படத்தை பதிவேற்றவும். படி 2: தீர்வு காண 'பரிசோதி' என்பதை அழுத்தவும்.",
-      uploadLbl: "இலையின் புகைப்படத்தை பதிவேற்றவும்",
-      diagBtn: "🔬 இலையைப் பரிசோதி (Diagnose)",
-      solTitle: "கண்டறிதல்: இலை கருகல் நோய் (96.4% துல்லியம்)",
-      solText: "தீர்வு: பாதிக்கப்பட்ட கீழ் இலைகளை அகற்றவும். வேப்ப எண்ணெய் (3 மிலி/லிட்டர்) தெளிக்கவும். கிருஷி தீதியிடம் ஆலோசனை பெறவும்.",
-      t3Title: "ஸ்மார்ட் நீர்ப்பாசனம் & ட்ரோன் தீதி",
-      t4Title: "உள்ளூர் வானிலை & மண் மையம்",
-      t5Title: "நேரடி உழவர் சந்தை"
-    },
-    te: {
-      name: "తెలుగు (Telugu)", loc: "te-IN",
-      sub: "ప్రెసిషన్ ఫార్మింగ్ 4.0 యాప్",
-      nav1: "ప్రభుత్వ పథకాలు", nav2: "పంట AI", nav3: "నీటిపారుదల", nav4: "వాతావరణం", nav5: "బజార్",
-      t1Badge: "ట్యాబ్ 1 • ప్రభుత్వ పథకాల అవగాహన",
-      t1Title: "ప్రభుత్వ వ్యవసాయ సంక్షేమ పథకాలు",
-      t1Sub: "కేంద్ర మరియు రాష్ట్ర ప్రభుత్వ రైతు పథకాల పూర్తి వివరాలు.",
-      btnListenT1: "🔊 పథకాల వివరాలు వినండి",
-      regHead: "🏛️ ప్రాంతీయ పథకాల అవగాహన",
-      y1Title: "1. పీఎం-కిసాన్ సమ్మాన్ నిధి యోజన", y1Benefit: "₹6,000 / సంవత్సరం",
-      y1Desc: "అర్హులైన రైతు కుటుంబాలకు సంవత్సరానికి ₹6,000 మూడు విడతల్లో నేరుగా బ్యాంక్ ఖాతాలో జమ అవుతుంది.",
-      y1Docs: "అవసరమైన పత్రాలు: ఆధార్ కార్డ్ (e-KYC), భూమి పాస్‌బుక్ మరియు బ్యాంక్ ఖాతా.",
-      y2Title: "2. నమో డ్రోన్ దీదీ యోజన", y2Benefit: "80% సబ్సిడీ",
-      y2Desc: "మహిళా స్వయం సహాయక సంఘాలకు వ్యవసాయ డ్రోన్లు మరియు 15 రోజుల పైలట్ శిక్షణ అందిస్తారు.",
-      y2Docs: "అవసరమైన పత్రాలు: మహిళా సంఘం సర్టిఫికెట్ మరియు ఆధార్ కార్డ్.",
-      y3Title: "3. ప్రధాన మంత్రి ఫసల్ బీమా యోజన", y3Benefit: "1.5%–2% ప్రీమియం",
-      y3Desc: "కరువు, అకాల వర్షాలు మరియు తెగుళ్ల వల్ల కలిగే పంట నష్టాలకు పూర్తి బీమా రక్షణ లభిస్తుంది.",
-      y3Docs: "అవసరమైన పత్రాలు: ఆధార్ కార్డ్, భూమి పత్రాలు మరియు పంట సాగు ధృవీకరణ.",
-      y4Title: "4. డ్రిప్ ఇరిగేషన్ & సాయిల్ హెల్త్ కార్డ్", y4Benefit: "55%–80% గ్రాంట్",
-      y4Desc: "నీటి పొదుపు కోసం డ్రిప్ ఇరిగేషన్ సబ్సిడీ మరియు ఉచిత భూసార పరీక్ష కార్డు అందిస్తారు.",
-      y4Docs: "అవసరమైన పత్రాలు: ఆధార్ కార్డ్, భూమి పత్రాలు మరియు కరెంట్ బిల్లు.",
-      t2Title: "AI పంట వ్యాధి నిర్ధారణ",
-      t2StepHint: "దశ 1: ఆకు ఫోటోను అప్‌లోడ్ చేయండి. దశ 2: పరిష్కారం కోసం 'నిర్ధారించు' నొక్కండి.",
-      uploadLbl: "ఆకు ఫోటో అప్‌లోడ్ చేయడానికి నొక్కండి",
-      diagBtn: "🔬 ఆకును పరీక్షించు (Diagnose)",
-      solTitle: "నిర్ధారణ: ఆకు మచ్చ తెగులు (96.4% ఖచ్చితత్వం)",
-      solText: "పరిష్కారం: దెబ్బతిన్న కింది ఆకులను తొలగించండి. వేప నూనె (3 మి.లీ/లీటరు) పిచికారీ చేయండి. కృషి దీదీ సలహా తీసుకోండి.",
-      t3Title: "స్మార్ట్ నీటిపారుదల & డ్రోన్ దీదీ",
-      t4Title: "స్థానిక వాతావరణం & నేల కేంద్రం",
-      t5Title: "నేరుగా కిసాన్ బజార్"
-    },
-    kn: { name: "ಕನ್ನಡ (Kannada)", loc: "kn-IN", sub: "ಸ್ಮಾರ್ಟ್ ಕೃಷಿ 4.0 ಆಪ್", nav1: "ಯೋಜನೆಗಳು", nav2: "ಬೆಳೆ AI", nav3: "ನೀರಾವರಿ", nav4: "ಹವಾಮಾನ", nav5: "ಮಾರುಕಟ್ಟೆ", t1Badge: "ಟ್ಯಾಬ್ 1 • ಸರ್ಕಾರಿ ಯೋಜನೆ ಜಾಗೃತಿ", t1Title: "ಸರ್ಕಾರಿ ಕೃಷಿ ಯೋಜನೆಗಳು", t1Sub: "ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯ ರೈತ ಕಲ್ಯಾಣ ಯೋಜನೆಗಳ ಮಾಹಿತಿ.", btnListenT1: "🔊 ಯೋಜನೆ ಮಾಹಿತಿ ಕೇಳಿ", regHead: "🏛️ ಪ್ರಾದೇಶಿಕ ಯೋಜನೆ ಜಾಗೃತಿ", t2Title: "AI ಬೆಳೆ ರೋಗ ಪತ್ತೆ", t2StepHint: "ಹಂತ 1: ಎಲೆಯ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ. ಹಂತ 2: 'ಪರೀಕ್ಷಿಸಿ' ಒತ್ತಿರಿ.", uploadLbl: "ಎಲೆಯ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ", diagBtn: "🔬 ಎಲೆಯನ್ನು ಪರೀಕ್ಷಿಸಿ", solTitle: "ಪತ್ತೆ: ಎಲೆ ಚುಕ್ಕೆ ರೋಗ (96.4%)", solText: "ಪರಿಹಾರ: ಸೋಂಕಿತ ಎಲೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ. ಬೇವಿನ ಎಣ್ಣೆ (3 ಮಿಲಿ/ಲೀಟರ್) ಸಿಂಪಡಿಸಿ.", t3Title: "ಸ್ಮಾರ್ಟ್ ನೀರಾವರಿ & ಡ್ರೋನ್ ದೀದಿ", t4Title: "ಹವಾಮಾನ ಮತ್ತು ಮಣ್ಣಿನ ಕೇಂದ್ರ", t5Title: "ನೇರ ರೈತ ಮಾರುಕಟ್ಟೆ" },
-    ml: { name: "മലയാളം (Malayalam)", loc: "ml-IN", sub: "സ്മാർട്ട് കൃഷി 4.0 ആപ്പ്", nav1: "പദ്ധതികൾ", nav2: "വിള AI", nav3: "ജലസേചനം", nav4: "കാലാവസ്ഥ", nav5: "വിപണി", t1Badge: "ടാബ് 1 • സർക്കാർ പദ്ധതി ബോധവൽക്കരണം", t1Title: "സർക്കാർ കാർഷിക പദ്ധതികൾ", t1Sub: "കേന്ദ്ര-സംസ്ഥാന കർഷക ക്ഷേമ പദ്ധതികളുടെ വിവരങ്ങൾ.", btnListenT1: "🔊 പദ്ധതി വിവരങ്ങൾ കേൾക്കുക", regHead: "🏛️ പ്രാദേശിക പദ്ധതി ബോധവൽക്കരണം", t2Title: "AI വിള രോഗ നിർണ്ണയം", t2StepHint: "ഘട്ടം 1: ഇലയുടെ ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക. ഘട്ടം 2: 'പരിശോധിക്കുക' അമർത്തുക.", uploadLbl: "ഇലയുടെ ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക", diagBtn: "🔬 ഇല പരിശോധിക്കുക", solTitle: "രോഗനിർണ്ണയം: ഇലപ്പുള്ളി രോഗം (96.4%)", solText: "പരിഹാരം: രോഗബാധിതമായ ഇലകൾ നീക്കം ചെയ്യുക. വേപ്പെണ്ണ (3 മില്ലി/ലിറ്റർ) തളിക്കുക.", t3Title: "സ്മാർട്ട് ജലസേചനവും ഡ്രോൺ ദീദിയും", t4Title: "കാലാവസ്ഥയും മണ്ണും", t5Title: "നേരിട്ടുള്ള കർഷക വിപണി" },
-    bn: { name: "বাংলা (Bengali)", loc: "bn-IN", sub: "স্মার্ট কৃষি ৪.০ অ্যাপ", nav1: "সরকারি প্রকল্প", nav2: "ফসল AI", nav3: "সেচ ও ড্রোন", nav4: "আবহাওয়া", nav5: "বাজার", t1Badge: "ট্যাব ১ • সরকারি প্রকল্প সচেতনতা", t1Title: "সরকারি কৃষি কল্যাণ প্রকল্প", t1Sub: "কেন্দ্রীয় ও রাজ্য কৃষক প্রকল্পের সম্পূর্ণ তথ্য।", btnListenT1: "🔊 প্রকল্পের তথ্য শুনুন", regHead: "🏛️ আঞ্চলিক প্রকল্প সচেতনতা", t2Title: "AI ফসলের রোগ নির্ণয়", t2StepHint: "ধাপ ১: পাতার ছবি আপলোড করুন। ধাপ ২: 'পরীক্ষা করুন' বাটনে ক্লিক করুন।", uploadLbl: "পাতার ছবি আপলোড করতে ট্যাপ করুন", diagBtn: "🔬 পাতা পরীক্ষা করুন", solTitle: "রোগ নির্ণয়: পাতা ঝলসা রোগ (৯৬.৪%)", solText: "সমাধান: আক্রান্ত নিচের পাতা সরিয়ে ফেলুন। নিম তেল (৩ মিলি/লিটার) স্প্রে করুন।", t3Title: "স্মার্ট সেচ ও ড্রোন দিদি", t4Title: "আবহাওয়া ও মাটি কেন্দ্র", t5Title: "সরাসরি কৃষক বাজার" },
-    gu: { name: "ગુજરાતી (Gujarati)", loc: "gu-IN", sub: "સ્માર્ટ ખેતી 4.0 એપ", nav1: "સરકારી યોજના", nav2: "પાક AI", nav3: "સિંચાઈ", nav4: "હવામાન", nav5: "બજાર", t1Badge: "ટેબ 1 • સરકારી યોજના જાગૃતિ", t1Title: "સરકારી કૃષિ કલ્યાણ યોજનાઓ", t1Sub: "કેન્દ્ર અને રાજ્ય સરકારની ખેડૂત યોજનાઓની માહિતી.", btnListenT1: "🔊 યોજનાની માહિતી સાંભળો", regHead: "🏛️ પ્રાદેશિક યોજના જાગૃતિ", t2Title: "AI પાક રોગ નિદાન", t2StepHint: "પગલું 1: પાનનો ફોટો અપલોડ કરો. પગલું 2: 'નિદાન કરો' બટન દબાવો.", uploadLbl: "પાનનો ફોટો અપલોડ કરવા અહીં ટચ કરો", diagBtn: "🔬 પાનનું નિદાન કરો", solTitle: "નિદાન: પાનનો સુકારો રોગ (96.4%)", solText: "ઉકેલ: ચેપગ્રસ્ત નીચેના પાન દૂર કરો. લીમડાનું તેલ (3 મિલી/લિટર) છાંટો.", t3Title: "સ્માર્ટ સિંચાઈ અને ડ્રોન દીદી", t4Title: "સ્થાનિક હવામાન અને જમીન", t5Title: "સીધું ખેડૂત બજાર" },
-    pa: { name: "ਪੰਜਾਬੀ (Punjabi)", loc: "pa-IN", sub: "ਸਮਾਰਟ ਖੇਤੀ 4.0 ਐਪ", nav1: "ਸਰਕਾਰੀ ਸਕੀਮਾਂ", nav2: "ਫਸਲ AI", nav3: "ਸਿੰਚਾਈ", nav4: "ਮੌਸਮ", nav5: "ਬਾਜ਼ਾਰ", t1Badge: "ਟੈਬ 1 • ਸਰਕਾਰੀ ਸਕੀਮ ਜਾਗਰੂਕਤਾ", t1Title: "ਸਰਕਾਰੀ ਖੇਤੀਬਾੜੀ ਭਲਾਈ ਸਕੀਮਾਂ", t1Sub: "ਕੇਂਦਰੀ ਅਤੇ ਰਾਜ ਕਿਸਾਨ ਸਕੀਮਾਂ ਦੀ ਜਾਣਕਾਰੀ।", btnListenT1: "🔊 ਸਕੀਮਾਂ ਬਾਰੇ ਸੁਣੋ", regHead: "🏛️ ਖੇਤਰੀ ਸਕੀਮ ਜਾਗਰੂਕਤਾ", t2Title: "AI ਫਸਲ ਰੋਗ ਪਛਾਣ", t2StepHint: "ਕਦਮ 1: ਪੱਤੇ ਦੀ ਫੋਟੋ ਅਪਲੋਡ ਕਰੋ। ਕਦਮ 2: 'ਜਾਂਚ ਕਰੋ' ਬਟਨ ਦਬਾਓ।", uploadLbl: "ਪੱਤੇ ਦੀ ਫੋਟੋ ਅਪਲੋਡ ਕਰਨ ਲਈ ਦਬਾਓ", diagBtn: "🔬 ਪੱਤੇ ਦੀ ਜਾਂਚ ਕਰੋ", solTitle: "ਪਛਾਣ: ਪੱਤਾ ਝੁਲਸ ਰੋਗ (96.4%)", solText: "ਹੱਲ: ਪ੍ਰਭਾਵਿਤ ਹੇਠਲੇ ਪੱਤੇ ਹਟਾ ਦਿਓ। ਨਿੰਮ ਦਾ ਤੇਲ (3 ਮਿਲੀ/ਲੀਟਰ) ਛਿੜਕਾਅ ਕਰੋ।", t3Title: "ਸਮਾਰਟ ਸਿੰਚਾਈ ਅਤੇ ਡਰੋਨ ਦੀਦੀ", t4Title: "ਸਥਾਨਕ ਮੌਸਮ ਅਤੇ ਮਿੱਟੀ", t5Title: "ਸਿੱਧਾ ਕਿਸਾਨ ਬਾਜ਼ਾਰ" },
-    or: { name: "ଓଡ଼ିଆ (Odia)", loc: "or-IN", sub: "ସ୍ମାର୍ଟ କୃଷି ୪.୦ ଆପ୍", nav1: "ସରକାରୀ ଯୋଜନା", nav2: "ଫସଲ AI", nav3: "ଜଳସେଚନ", nav4: "ପାଣିପାଗ", nav5: "ବଜାର", t1Badge: "ଟ୍ୟାବ୍ ୧ • ସରକାରୀ ଯୋଜନା ସଚେତନତା", t1Title: "ସରକାରୀ କୃଷି କଲ୍ୟାଣ ଯୋଜନା", t1Sub: "କେନ୍ଦ୍ର ଓ ରାଜ୍ୟ କୃଷକ ଯୋଜନାର ସମ୍ପୂର୍ଣ୍ଣ ସୂଚନା।", btnListenT1: "🔊 ଯୋଜନା ବିଷୟରେ ଶୁଣନ୍ତୁ", regHead: "🏛️ ଆଞ୍ଚଳିକ ଯୋଜନା ସଚେତନତା", t2Title: "AI ଫସଲ ରୋଗ ଚିହ୍ନଟ", t2StepHint: "ପଦକ୍ଷେପ ୧: ପତ୍ରର ଫଟୋ ଅପଲୋଡ୍ କରନ୍ତୁ। ପଦକ୍ଷେପ ୨: 'ପରୀକ୍ଷା କରନ୍ତୁ' ଦବାନ୍ତୁ।", uploadLbl: "ପତ୍ରର ଫଟୋ ଅପଲୋଡ୍ କରିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ", diagBtn: "🔬 ପତ୍ର ପରୀକ୍ଷା କରନ୍ତୁ", solTitle: "ଚିହ୍ନଟ: ପତ୍ର ପୋଡ଼ା ରୋଗ (96.4%)", solText: "ସମାଧାନ: ସଂକ୍ରମିତ ତଳ ପତ୍ରଗୁଡ଼ିକୁ ବାହାର କରନ୍ତୁ। ନିମ୍ବ ତେଲ (3 ମିଲି/ଲିଟର) ସିଞ୍ଚନ କରନ୍ତୁ।", t3Title: "ସ୍ମାର୍ଟ ଜଳସେଚନ ଏବଂ ଡ୍ରୋନ୍ ଦିଦି", t4Title: "ପାଣିପାଗ ଏବଂ ମୃତ୍ତିକା କେନ୍ଦ୍ର", t5Title: "ସିଧାସଳଖ କୃଷକ ବଜାର" }
-  };
-
-  var HUBS = {
-    nashik: { name: "Nashik, Maharashtra", soil: "Black Cotton & Basaltic Loam", crops: "Grapes, Onion, Tomato", temp: "28°C • Humidity 62%", alert: "Ideal Morning Spray", advice: "Dry breeze expected. Safe window for fungicide spray on grapes & onion nurseries.", scheme: "PM-KISAN + PMFBY + MahaDBT Drip & Vineyard Subsidy (up to 80% grant).", market: [{ c: "Export Red Onion", q: "1,200 kg", p: "₹24/kg", b: "Sahyadri FPO Direct" }, { c: "Thompson Grapes", q: "800 kg", p: "₹68/kg", b: "FreshExport Hub" }] },
-    pune: { name: "Pune / Baramati, MH", soil: "Medium Black Alluvial", crops: "Sugarcane, Veg, Flowers", temp: "29°C • Humidity 58%", alert: "Drip Optimal", advice: "Schedule drip fertigation for sugarcane ratoon and polyhouse crops.", scheme: "PM-KISAN + MahaDBT Polyhouse & Micro-Irrigation Grant (75%).", market: [{ c: "Polyhouse Capsicum", q: "600 kg", p: "₹32/kg", b: "Pune Retail Co-op" }] },
-    nagpur: { name: "Nagpur / Vidarbha, MH", soil: "Deep Black Cotton", crops: "Nagpur Orange, Cotton, Soybean", temp: "31°C • Humidity 49%", alert: "Citrus Care", advice: "Irrigate Ambia Bahar citrus orchards at dusk and inspect cotton bolls.", scheme: "PM-KISAN + Vidarbha Citrus Rejuvenation & Cotton Mission Grant.", market: [{ c: "Nagpur Oranges", q: "1,500 kg", p: "₹42/kg", b: "Central Fruit Mart" }] },
-    kolhapur: { name: "Kolhapur, MH", soil: "Lateritic & Riverine Loam", crops: "Sugarcane, Jaggery, Paddy", temp: "27°C • Humidity 71%", alert: "High Moisture", advice: "Reduce flood irrigation; check sugarcane for white grub.", scheme: "PM-KISAN + FRP Sugarcane Support + MahaDBT Drone Grant.", market: [{ c: "Kolhapuri Jaggery", q: "900 kg", p: "₹56/kg", b: "OrganicMart Mumbai" }] },
-    sangli: { name: "Sangli, MH", soil: "Black & Red Loam", crops: "Turmeric, Grapes, Raisins", temp: "29°C • Humidity 55%", alert: "Turmeric Curing", advice: "Low humidity supports turmeric rhizome curing and raisin shed drying.", scheme: "PM-KISAN + GI Sangli Turmeric Export Cluster + PM-KUSUM Solar.", market: [{ c: "GI Rajapuri Turmeric", q: "1,000 kg", p: "₹145/kg", b: "SpiceBoard Direct" }] },
-    satara: { name: "Satara, MH", soil: "Red Laterite & Black Soil", crops: "Strawberry, Ginger, Sugarcane", temp: "25°C • Humidity 66%", alert: "Cool Night Benefit", advice: "Use mulching in Mahabaleshwar-Wai strawberry fields to retain moisture.", scheme: "PM-KISAN + MIDH Horticulture Cold-Chain Subsidy.", market: [{ c: "Fresh Strawberries", q: "300 kg", p: "₹180/kg", b: "Metro ColdChain" }] },
-    solapur: { name: "Solapur, MH", soil: "Shallow Medium Black", crops: "Pomegranate, Jowar, Tur", temp: "32°C • Humidity 42%", alert: "Conserve Drip Water", advice: "Apply mulch around Bhagawa pomegranate basins.", scheme: "PM-KISAN + Per Drop More Crop (80% Drip Subsidy) + PMFBY.", market: [{ c: "Bhagawa Pomegranate", q: "1,100 kg", p: "₹95/kg", b: "AgriExport Direct" }] },
-    jalgaon: { name: "Jalgaon, MH", soil: "Tapi Alluvial & Black", crops: "Banana, Cotton, Maize", temp: "31°C • Humidity 50%", alert: "Banana Bunch Care", advice: "Cover maturing banana bunches and schedule fertigation via drip.", scheme: "PM-KISAN + GI Jalgaon Banana Cluster + PMFBY.", market: [{ c: "Grand Naine Banana", q: "2,000 kg", p: "₹21/kg", b: "North India Fruit Co." }] },
-    ahmednagar: { name: "Ahmednagar, MH", soil: "Medium Black Calcareous", crops: "Sugarcane, Onion, Fodder", temp: "30°C • Humidity 52%", alert: "Onion Curing Ideal", advice: "Ideal day for onion harvesting and curing.", scheme: "PM-KISAN + Onion Storage Structure Subsidy + Dairy KCC.", market: [{ c: "Garwa Storage Onion", q: "1,800 kg", p: "₹23/kg", b: "Wholesale Direct FPO" }] },
-    latur: { name: "Latur / Marathwada, MH", soil: "Deep Black Regur", crops: "Soybean, Tur, Gram", temp: "30°C • Humidity 47%", alert: "Pod Borer Alert", advice: "Install pheromone traps in Tur & Gram crops before spraying.", scheme: "PM-KISAN + Namo Shetkari Mahasanman + Pulse MSP Procurement.", market: [{ c: "Unpolished Tur Dal", q: "1,400 kg", p: "₹102/kg", b: "Marathwada Dal Mill" }] },
-    ludhiana: { name: "Ludhiana, Punjab", soil: "Indo-Gangetic Alluvial", crops: "Wheat, Paddy, Maize", temp: "23°C • Humidity 58%", alert: "Zero-Stubble Seeding", advice: "Optimal temperature for wheat tillering; use Drone Didi nano-urea spray.", scheme: "PM-KISAN + CRM Happy Seeder Subsidy + MSP Direct DBT.", market: [{ c: "HD-3226 Milling Wheat", q: "3,000 kg", p: "₹25/kg", b: "Punjab Roller Mills" }] },
-    amritsar: { name: "Amritsar, Punjab", soil: "Fertile Silt Loam", crops: "Basmati Rice, Potato, Peas", temp: "22°C • Humidity 61%", alert: "Late Blight Watch", advice: "Monitor potato fields for late blight and ensure drainage.", scheme: "PM-KISAN + Basmati Export Residue-Free Incentive.", market: [{ c: "1121 Pusa Basmati", q: "2,500 kg", p: "₹44/kg", b: "Amritsar Rice Exporters" }] },
-    bathinda: { name: "Bathinda, Punjab", soil: "Sandy Loam Alluvial", crops: "Cotton, Kinnow, Wheat", temp: "24°C • Humidity 50%", alert: "Kinnow Harvest Prime", advice: "Dry sunny weather ideal for Kinnow citrus harvesting.", scheme: "PM-KISAN + Punjab Kinnow Waxing & Grading Grant.", market: [{ c: "A-Grade Kinnow", q: "1,600 kg", p: "₹34/kg", b: "Delhi Azadpur Direct" }] },
-    karnal: { name: "Karnal, Haryana", soil: "Rich Loamy Alluvial", crops: "Basmati, Wheat, Dairy", temp: "23°C • Humidity 57%", alert: "Balanced NPK Day", advice: "Apply first light irrigation to timely-sown wheat.", scheme: "PM-KISAN + Meri Fasal Mera Byora + Bhavantar Bharpai.", market: [{ c: "CSR-30 Basmati", q: "2,200 kg", p: "₹52/kg", b: "Karnal Heritage Foods" }] },
-    hisar: { name: "Hisar, Haryana", soil: "Arid Sandy Loam", crops: "Mustard, Cotton, Guar", temp: "25°C • Humidity 45%", alert: "Aphid Monitoring", advice: "Check mustard crop for aphids; install yellow sticky traps.", scheme: "PM-KISAN + Bhavantar Bharpai + Solar Pump Subsidy.", market: [{ c: "Yellow Mustard", q: "1,500 kg", p: "₹58/kg", b: "Haryana Oilseed Co-op" }] },
-    meerut: { name: "Meerut, Uttar Pradesh", soil: "Gangetic Loam", crops: "Sugarcane, Wheat, Potato", temp: "24°C • Humidity 60%", alert: "Cane Crushing Peak", advice: "Irrigate intercropped wheat/mustard rows.", scheme: "PM-KISAN + UP Sugarcane SAP + Solar Irrigation Grant.", market: [{ c: "Co-0238 Sugarcane", q: "4,000 kg", p: "₹3.9/kg", b: "Doab Sugar Unit" }] },
-    varanasi: { name: "Varanasi, Uttar Pradesh", soil: "Alluvial Gangetic Silt", crops: "Vegetables, Paddy, Guava", temp: "25°C • Humidity 63%", alert: "Export Veg Grading", advice: "Good weather for green chilli and tomato harvest.", scheme: "PM-KISAN + UP Horticulture Vegetable Export Cluster.", market: [{ c: "Export Green Chilli", q: "700 kg", p: "₹38/kg", b: "Kashi Agro Export FPO" }] },
-    prayagraj: { name: "Prayagraj, Uttar Pradesh", soil: "Doab Alluvial Soil", crops: "Allahabadi Guava, Pulses", temp: "25°C • Humidity 59%", alert: "Fruit Fly Trap", advice: "Bagging winter guava fruits prevents fruit fly damage.", scheme: "PM-KISAN + ODOP Guava Processing & Nursery Grant.", market: [{ c: "Allahabadi Guava", q: "900 kg", p: "₹48/kg", b: "Lucknow Fresh Retail" }] },
-    anand: { name: "Anand, Gujarat", soil: "Goradu Sandy Loam", crops: "Dairy Fodder, Banana", temp: "29°C • Humidity 51%", alert: "Soil Carbon Optimal", advice: "Ideal conditions for drip-irrigated banana and green fodder.", scheme: "PM-KISAN + iKhedut Drip & Chaff-Cutter Subsidy.", market: [{ c: "Tissue Banana", q: "1,800 kg", p: "₹22/kg", b: "Gujarat Fruit Co-op" }] },
-    rajkot: { name: "Rajkot, Gujarat", soil: "Medium Black Saurashtra", crops: "Groundnut, Cotton, Cumin", temp: "30°C • Humidity 44%", alert: "Cumin Blight Watch", advice: "Avoid evening sprinkler irrigation on cumin (Jeera).", scheme: "PM-KISAN + iKhedut Solar Pump & Farm Pond Scheme.", market: [{ c: "Bold Groundnut", q: "1,600 kg", p: "₹66/kg", b: "Rajkot Oil Mills" }] },
-    indore: { name: "Indore / Malwa, MP", soil: "Deep Black Malwa Soil", crops: "Soybean, Garlic, Wheat", temp: "27°C • Humidity 48%", alert: "Garlic Bulb Sizing", advice: "Apply potash via drip for Malwa garlic and durum wheat.", scheme: "PM-KISAN + MP Bhavantar + Spices Cold Storage Grant.", market: [{ c: "Malwa Bold Garlic", q: "1,000 kg", p: "₹115/kg", b: "Indore Spice Traders" }] },
-    bhopal: { name: "Bhopal, Madhya Pradesh", soil: "Black Cotton Soil", crops: "Sharbati Wheat, Gram", temp: "26°C • Humidity 50%", alert: "Sharbati Care", advice: "Maintain crown-root irrigation at 21 days for Sharbati wheat.", scheme: "PM-KISAN + MP Seed Village & Solar Pump Subsidy.", market: [{ c: "Sharbati Wheat", q: "2,400 kg", p: "₹36/kg", b: "Premium Atta Mill" }] },
-    jaipur: { name: "Jaipur, Rajasthan", soil: "Sandy Loam", crops: "Mustard, Bajra, Veg", temp: "25°C • Humidity 40%", alert: "Conserve Water", advice: "Use sprinkler/drip systems to conserve groundwater.", scheme: "PM-KISAN + RajKisan Diggi & Sprinkler Subsidy (75%).", market: [{ c: "Organic Bajra", q: "1,300 kg", p: "₹28/kg", b: "Jaipur Millet Foods" }] },
-    ganganagar: { name: "Sri Ganganagar, RJ", soil: "Canal Alluvial", crops: "Kinnow, Wheat, Mustard", temp: "23°C • Humidity 48%", alert: "Canal Turn Sync", advice: "Sync canal water turn with drip storage tank.", scheme: "PM-KISAN + RajKisan Orchard & Water Tank Grant.", market: [{ c: "Ganganagar Kinnow", q: "2,000 kg", p: "₹33/kg", b: "North Retail Hub" }] },
-    thanjavur: { name: "Thanjavur, Tamil Nadu", soil: "Cauvery Delta Alluvial", crops: "Paddy, Coconut, Banana", temp: "30°C • Humidity 76%", alert: "Rice Blast Watch", advice: "Monitor Samba paddy for neck blast in high delta humidity.", scheme: "PM-KISAN + TN Kuruvai/Samba Package + Uzhavar Sandhai.", market: [{ c: "Ponni Boiled Paddy", q: "2,800 kg", p: "₹27/kg", b: "Delta Modern Rice Mill" }] },
-    coimbatore: { name: "Coimbatore, Tamil Nadu", soil: "Red Loam & Black Cotton", crops: "Turmeric, Coconut, Cotton", temp: "29°C • Humidity 64%", alert: "Coconut Care", advice: "Apply neem cake and root feeding for coconut palms.", scheme: "PM-KISAN + TN Micro-Irrigation (100% Small Farmer Subsidy).", market: [{ c: "Finger Turmeric", q: "1,100 kg", p: "₹142/kg", b: "Kongu Spice Exporters" }] },
-    guntur: { name: "Guntur, Andhra Pradesh", soil: "Black Cotton & Delta", crops: "Red Chilli, Cotton, Turmeric", temp: "31°C • Humidity 65%", alert: "Black Thrips Watch", advice: "Inspect Guntur Teja chilli flowers for black thrips.", scheme: "PM-KISAN + Annadata Sukhibhava + Spices Cold Storage.", market: [{ c: "Guntur Teja Red Chilli", q: "1,000 kg", p: "₹195/kg", b: "Guntur Spice Export" }] },
-    warangal: { name: "Warangal, Telangana", soil: "Red Sandy & Black Soil", crops: "Cotton, Maize, Chilli", temp: "30°C • Humidity 56%", alert: "Bollworm Trap", advice: "Install pheromone traps in cotton fields.", scheme: "PM-KISAN + Rythu Bharosa + Telangana Micro-Irrigation.", market: [{ c: "Long-Staple Cotton", q: "1,700 kg", p: "₹74/kg", b: "Telangana Spinning Co-op" }] },
-    mandya: { name: "Mandya, Karnataka", soil: "Red Sandy Loam", crops: "Sugarcane, Ragi, Paddy", temp: "28°C • Humidity 63%", alert: "Ragi Grain Filling", advice: "Ideal weather for Ragi ear-head maturity.", scheme: "PM-KISAN + Raitha Siri (Millet Incentive) + Krishi Bhagya.", market: [{ c: "Organic Ragi", q: "1,500 kg", p: "₹41/kg", b: "Bengaluru Millet Co-op" }] },
-    belagavi: { name: "Belagavi, Karnataka", soil: "Deep Black & Red Soil", crops: "Sugarcane, Maize, Veg", temp: "28°C • Humidity 60%", alert: "Drip Fertigation", advice: "Apply soluble potash via drip for sugarcane.", scheme: "PM-KISAN + Karnataka Drip Subsidy + FPO Export Support.", market: [{ c: "Sweet Corn & Maize", q: "2,100 kg", p: "₹24/kg", b: "Belagavi Agro" }] },
-    palakkad: { name: "Palakkad, Kerala", soil: "Laterite & Alluvial", crops: "Paddy, Coconut, Pepper", temp: "30°C • Humidity 75%", alert: "Shade & Moisture", advice: "Maintain shade regulation in pepper vines.", scheme: "PM-KISAN + Subhiksha Keralam + Spice Board Grant.", market: [{ c: "Palakkad Matta Rice", q: "1,900 kg", p: "₹46/kg", b: "Kerala Civil Supplies" }] },
-    bardhaman: { name: "Bardhaman, West Bengal", soil: "Gangetic Alluvial", crops: "Rice, Potato, Mustard", temp: "26°C • Humidity 68%", alert: "Potato Earthing", advice: "Complete earthing-up and potash application in potato ridges.", scheme: "PM-KISAN + Krishak Bandhu + Bangla Shasya Bima.", market: [{ c: "Gobindobhog Rice", q: "1,600 kg", p: "₹64/kg", b: "Bengal Heritage Foods" }] }
-  };
-
-  // LOAD SAVED SEARCH HISTORY & REMINDERS FROM LOCALSTORAGE
-  var curLang = "en";
-  var tabLangs = { 1: "en", 2: "en", 3: "en", 4: "en", 5: "en" };
-  var curLoc = "nashik";
-  var pumpActive = false;
-
-  var defaultHist = [
-    { q: "PM-KISAN Yojana", time: "Saved" },
-    { q: "Namo Drone Didi", time: "Saved" },
-    { q: "Leaf Blight", time: "Saved" }
-  ];
-  var historyArr = [];
-  try {
-    var rawH = localStorage.getItem("krishi_saved_search_v2");
-    historyArr = rawH ? JSON.parse(rawH) : defaultHist;
-  } catch (e) { historyArr = defaultHist; }
-
-  var defaultRem = [
-    { t: "PM-KISAN e-KYC Check", tm: "08:00" },
-    { t: "Morning Neem Oil Spray", tm: "07:30" }
-  ];
-  var remArr = [];
-  try {
-    var rawR = localStorage.getItem("krishi_saved_rem_v2");
-    remArr = rawR ? JSON.parse(rawR) : defaultRem;
-  } catch (e) { remArr = defaultRem; }
-
-  var notifArr = [
-    { title: "Government Yojana Awareness Updated", body: "View PM-KISAN, Drone Didi & PMFBY details in Tab 1." },
-    { title: "Morning Spray Window Open", body: "Calm wind in your selected farming hub." },
-    { title: "Direct Buyer Bid +19% Above Mandi", body: "Zero-commission FPO bid active in Bazaar." }
-  ];
-
-  // INIT APP
-  function initApp() {
-    var opts = "";
-    for (var k in LANGS) {
-      opts += '<option value="' + k + '">' + LANGS[k].name + '</option>';
+  <script>
+    // 1. Tab Switching
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btn.classList.add('active');
     }
-    for (var i = 1; i <= 5; i++) {
-      var el = document.getElementById("langT" + i);
-      if (el) el.innerHTML = opts;
-    }
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = function() { window.speechSynthesis.getVoices(); };
-    }
-    updateLocation("nashik");
-    renderHist();
-    renderRem();
-    renderNotif();
-  }
 
-  // TAB SWITCHING
-  function goTab(name) {
-    var tabs = ["yojana", "disease", "iot", "weather", "bazaar"];
-    for (var i = 0; i < tabs.length; i++) {
-      var p = document.getElementById("panel-" + tabs[i]);
-      var b = document.getElementById("nav-" + tabs[i]);
-      if (tabs[i] === name) { p.classList.add("active"); b.classList.add("active"); }
-      else { p.classList.remove("active"); b.classList.remove("active"); }
-    }
-    window.scrollTo(0, 0);
-  }
+    // 2. Live GPS Weather & Climate Solution (Open-Meteo Free API)
+    async function getLiveWeather() {
+      const resultDiv = document.getElementById('weather-result');
+      if (!navigator.geolocation) {
+        resultDiv.innerHTML = "❌ Aapke browser mein GPS location support nahi hai.";
+        return;
+      }
 
-  // FULL LANGUAGE TRANSLATION ENGINE
-  function applyLanguageToUI(code) {
-    var L = LANGS[code] || LANGS.en;
-    var EN = LANGS.en;
-    document.getElementById("lblSubtitle").textContent = L.sub || EN.sub;
-    for (var n = 1; n <= 5; n++) {
-      document.getElementById("navLbl" + n).textContent = L["nav" + n] || EN["nav" + n];
-      document.getElementById("t" + n + "Title").textContent = L["t" + n + "Title"] || EN["t" + n + "Title"];
-    }
-    document.getElementById("t1Badge").textContent = L.t1Badge || EN.t1Badge;
-    document.getElementById("t1Sub").textContent = L.t1Sub || EN.t1Sub;
-    document.getElementById("btnListenT1").textContent = L.btnListenT1 || EN.btnListenT1;
-    document.getElementById("regSchemeHeading").textContent = L.regHead || EN.regHead;
-    for (var y = 1; y <= 4; y++) {
-      if (L["y" + y + "Title"]) document.getElementById("y" + y + "Title").textContent = L["y" + y + "Title"];
-      if (L["y" + y + "Benefit"]) document.getElementById("y" + y + "Benefit").textContent = L["y" + y + "Benefit"];
-      if (L["y" + y + "Desc"]) document.getElementById("y" + y + "Desc").textContent = L["y" + y + "Desc"];
-      if (L["y" + y + "Docs"]) document.getElementById("y" + y + "Docs").textContent = L["y" + y + "Docs"];
-    }
-    document.getElementById("t2StepHint").textContent = L.t2StepHint || EN.t2StepHint;
-    document.getElementById("uploadLbl").textContent = L.uploadLbl || EN.uploadLbl;
-    document.getElementById("diagnoseBtn").textContent = L.diagBtn || EN.diagBtn;
-    if (document.getElementById("solutionBox").style.display === "block") {
-      document.getElementById("solTitle").textContent = L.solTitle || EN.solTitle;
-      document.getElementById("solText").textContent = L.solText || EN.solText;
-    }
-  }
+      resultDiv.innerHTML = "⏳ Aapki live GPS location aur mausam check ho raha hai...";
 
-  function changeGlobalLang(code) {
-    curLang = code;
-    for (var i = 1; i <= 5; i++) {
-      tabLangs[i] = code;
-      var sel = document.getElementById("langT" + i);
-      if (sel) sel.value = code;
-    }
-    applyLanguageToUI(code);
-  }
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const lat = pos.coords.latitude.toFixed(4);
+        const lon = pos.coords.longitude.toFixed(4);
 
-  function changeTabLang(tabNum, code) {
-    tabLangs[tabNum] = code;
-    curLang = code;
-    document.getElementById("globalLang").value = code;
-    applyLanguageToUI(code);
-  }
+        try {
+          const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m&timezone=auto`);
+          const wData = await wRes.json();
+          const c = wData.current;
 
-  // LOCATION UPDATER
-  function updateLocation(key) {
-    curLoc = key;
-    var h = HUBS[key];
-    if (!h) return;
-    document.getElementById("yojanaHubTag").textContent = h.name;
-    document.getElementById("regSchemeText").textContent = h.name + ": " + h.scheme;
-    document.getElementById("wHub").textContent = h.name;
-    document.getElementById("wTemp").textContent = h.temp;
-    document.getElementById("wSoil").textContent = h.soil;
-    document.getElementById("wCrops").textContent = h.crops;
-    document.getElementById("wAlert").textContent = h.alert;
-    document.getElementById("wAdvice").textContent = h.advice;
-    renderBazaar(h.market);
-  }
+          let placeName = `Lat ${lat}, Lon ${lon}`;
+          try {
+            const gRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
+            const gData = await gRes.json();
+            placeName = gData.address.city || gData.address.town || gData.address.village || gData.address.state_district || placeName;
+          } catch (e) {}
 
-  // STEP 1 -> STEP 2 -> STEP 3 PLANT AI WORKFLOW
-  function onLeafSelected(e) {
-    var file = e.target.files && e.target.files[0];
-    if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function(ev) {
-      var img = document.getElementById("leafPreview");
-      img.src = ev.target.result;
-      img.style.display = "block";
-    };
-    reader.readAsDataURL(file);
-    document.getElementById("uploadSubLbl").textContent = "Selected: " + file.name;
-    document.getElementById("diagnoseBtn").disabled = false;
-    document.getElementById("solutionBox").style.display = "none";
-  }
-
-  function runLeafDiagnosis() {
-    var loader = document.getElementById("diagLoader");
-    var solBox = document.getElementById("solutionBox");
-    loader.style.display = "block";
-    solBox.style.display = "none";
-
-    setTimeout(function() {
-      loader.style.display = "none";
-      var code = tabLangs[2] || curLang;
-      var L = LANGS[code] || LANGS.en;
-      document.getElementById("solTitle").textContent = L.solTitle || LANGS.en.solTitle;
-      document.getElementById("solText").textContent = L.solText || LANGS.en.solText;
-      solBox.style.display = "block";
-    }, 650);
-  }
-
-  // IOT & DRONE
-  function slideMoisture(v) {
-    var lbl = document.getElementById("moistLabel");
-    if (v < 38) { lbl.textContent = v + "% (Low - Drip Needed)"; lbl.style.color = "#dc2626"; }
-    else if (v <= 65) { lbl.textContent = v + "% (Optimal)"; lbl.style.color = "#047857"; }
-    else { lbl.textContent = v + "% (High - Pause)"; lbl.style.color = "#d97706"; }
-  }
-
-  function togglePump() {
-    pumpActive = !pumpActive;
-    var btn = document.getElementById("pumpBtn");
-    var note = document.getElementById("iotNote");
-    if (pumpActive) {
-      btn.textContent = "💧 Drip ON (Auto-Off 30m)";
-      btn.style.background = "#059669";
-      note.textContent = "Smart Valve OPEN: Delivering 4.2 L/hr per emitter. Auto-cutoff at 48% moisture.";
-    } else {
-      btn.textContent = "💧 Start Drip (30m)";
-      btn.style.background = "#0369a1";
-      note.textContent = "Smart Valve CLOSED: 1,450 liters of water saved today compared to flood irrigation.";
-    }
-  }
-
-  function bookDrone() {
-    var hub = HUBS[curLoc].name;
-    document.getElementById("iotNote").textContent = "Drone Didi Booked for " + hub + ": Certified SHG Pilot assigned tomorrow 7:30 AM (₹450/acre).";
-    addNotif("Drone Didi Slot Booked", "SHG Drone pilot assigned for " + hub + " tomorrow morning.");
-  }
-
-  // BAZAAR
-  function renderBazaar(list) {
-    var html = "";
-    for (var i = 0; i < list.length; i++) {
-      var x = list[i];
-      html += '<div style="background:#faf5ff; border:1px solid #e9d5ff; border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center;">' +
-              '<div><strong style="font-size:12px; color:#581c87;">' + x.c + ' (' + x.q + ')</strong><div style="font-size:11px; color:#6b21a8;">Buyer: ' + x.b + '</div></div>' +
-              '<div style="text-align:right;"><strong style="font-size:12px; color:#047857; display:block;">' + x.p + '</strong>' +
-              '<button class="btn-sm" style="background:#7e22ce; padding:4px 8px; margin-top:3px;" onclick="alert(\'Direct UPI Escrow Deal Started with ' + x.b + '!\')">Sell Direct</button></div></div>';
-    }
-    document.getElementById("bazaarList").innerHTML = html;
-  }
-
-  function postCrop() {
-    var c = document.getElementById("inCrop").value.trim();
-    var q = document.getElementById("inQty").value.trim();
-    if (!c || !q) return;
-    HUBS[curLoc].market.unshift({ c: c, q: q, p: "₹30/kg (Est.)", b: "Direct FPO Verified" });
-    renderBazaar(HUBS[curLoc].market);
-    document.getElementById("inCrop").value = "";
-    document.getElementById("inQty").value = "";
-    addNotif("Harvest Listed Live", c + " (" + q + ") posted on Direct Kisan Bazaar.");
-  }
-
-  // VOICE ENGINE
-  var currentAudioEl = null;
-
-  function stopAllAudio() {
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    if (currentAudioEl) { currentAudioEl.pause(); currentAudioEl = null; }
-    document.getElementById("audioBar").style.display = "none";
-  }
-
-  function speakNow(txt, langCode) {
-    stopAllAudio();
-    var bar = document.getElementById("audioBar");
-    var barTxt = document.getElementById("audioBarText");
-    bar.style.display = "flex";
-    barTxt.textContent = "🔊 Speaking (" + (LANGS[langCode] ? LANGS[langCode].name : "EN") + ")...";
-
-    var playedViaSpeech = false;
-    if ("speechSynthesis" in window) {
-      try {
-        window.speechSynthesis.resume();
-        var u = new SpeechSynthesisUtterance(txt);
-        u.lang = (LANGS[langCode] || LANGS.en).loc;
-        u.rate = 0.94;
-        var voices = window.speechSynthesis.getVoices();
-        for (var i = 0; i < voices.length; i++) {
-          if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(langCode.toLowerCase()) === 0) {
-            u.voice = voices[i];
-            break;
+          let solution = "";
+          if (c.precipitation > 0) {
+            solution = "🌧️ Barish Alert: Aaj keetnashak ya khad ka chhidkav na karein, aur khet mein jal nikasi saaf rakhein.";
+          } else if (c.temperature_2m > 35) {
+            solution = "☀️ Tez Garmi Alert: Fasal ko jhulsa rog se bachane ke liye subah ya shaam ko drip irrigation se sinchai karein.";
+          } else if (c.relative_humidity_2m > 80) {
+            solution = "🍄 Zyada Nami Alert: Fungal rog se bachav ke liye patton ki nigrani karein aur neem oil ka chhidkav karein.";
+          } else {
+            solution = "✅ Anukul Mausam: Aaj ka mausam fasal ki bunai, nirai-gudai aur khad dalne ke liye ekdum sahi hai.";
           }
+
+          resultDiv.innerHTML = `
+            <strong>📍 Live Location: ${placeName}</strong><br>
+            🌡️ Tapman: <b>${c.temperature_2m}°C</b> | 💧 Nami: <b>${c.relative_humidity_2m}%</b><br>
+            💨 Hawa: <b>${c.wind_speed_10m} km/h</b> | ☔ Barish: <b>${c.precipitation} mm</b><br><br>
+            <div style="background:#dcfce7; padding:10px; border-radius:8px; color:#14532d;">
+              <strong>🌱 Kheti Solution:</strong> ${solution}
+            </div>
+          `;
+        } catch (err) {
+          resultDiv.innerHTML = "⚠️ Mausam data lane mein samasya aayi. Internet check karke dobara try karein.";
         }
-        u.onend = function() { bar.style.display = "none"; };
-        u.onerror = function() { playFallbackTTS(txt, langCode); };
-        window.speechSynthesis.speak(u);
-        playedViaSpeech = true;
-      } catch (e) { playedViaSpeech = false; }
-    }
-    if (!playedViaSpeech) playFallbackTTS(txt, langCode);
-  }
-
-  function playFallbackTTS(txt, langCode) {
-    var shortTxt = txt.substring(0, 190);
-    var url = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" + encodeURIComponent(langCode) + "&q=" + encodeURIComponent(shortTxt);
-    currentAudioEl = new Audio(url);
-    currentAudioEl.onended = function() { document.getElementById("audioBar").style.display = "none"; };
-    currentAudioEl.onerror = function() {
-      document.getElementById("audioBar").style.display = "none";
-      alert("Voice Readout:\n\n" + txt);
-    };
-    currentAudioEl.play().catch(function() {
-      document.getElementById("audioBar").style.display = "none";
-      alert("Voice Readout:\n\n" + txt);
-    });
-  }
-
-  function speakTab(num) {
-    var code = tabLangs[num] || curLang;
-    var L = LANGS[code] || LANGS.en;
-    var h = HUBS[curLoc];
-    var txt = "";
-    if (num === 1) txt = (L.t1Title || "") + ". " + (L.y1Title || "") + ": " + (L.y1Desc || "") + " " + (L.y2Title || "") + ": " + (L.y2Desc || "");
-    else if (num === 2) {
-      var st = document.getElementById("solTitle").textContent;
-      var sx = document.getElementById("solText").textContent;
-      txt = st ? (st + ". " + sx) : (L.t2StepHint || "Please upload a leaf image and click Diagnose.");
-    }
-    else if (num === 3) txt = document.getElementById("moistLabel").textContent + ". " + document.getElementById("iotNote").textContent;
-    else if (num === 4) txt = h.name + ". " + h.temp + ". " + h.advice;
-    else if (num === 5) txt = (L.t5Title || "Direct Kisan Bazaar") + " - " + h.name;
-    speakNow(txt, code);
-  }
-
-  function startSpeechMic() {
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    var st = document.getElementById("micStatus");
-    if (!SR) {
-      st.textContent = "Browser mic unavailable — Tap any Quick Voice button below!";
-      return;
-    }
-    var rec = new SR();
-    rec.lang = (LANGS[curLang] || LANGS.en).loc;
-    st.textContent = "Listening (" + (LANGS[curLang] || LANGS.en).name + ")... Speak now!";
-    rec.onresult = function(ev) {
-      var said = ev.results[0][0].transcript;
-      st.textContent = 'Heard: "' + said + '"';
-      saveSearchToHistory(said); // AUTO-SAVE VOICE SEARCH TO HISTORY
-      var low = said.toLowerCase();
-      if (low.indexOf("yojana") > -1 || low.indexOf("scheme") > -1 || low.indexOf("योजना") > -1) voiceShortcut("yojana");
-      else if (low.indexOf("leaf") > -1 || low.indexOf("disease") > -1 || low.indexOf("रोग") > -1) voiceShortcut("disease");
-      else if (low.indexOf("drone") > -1 || low.indexOf("water") > -1 || low.indexOf("ड्रोन") > -1) voiceShortcut("iot");
-      else voiceShortcut("weather");
-    };
-    rec.onerror = function() {
-      st.textContent = "Mic permission blocked. Tap any Quick Voice button below!";
-    };
-    rec.start();
-  }
-
-  function voiceShortcut(t) {
-    closeModal("voiceModal");
-    goTab(t);
-    if (t === "yojana") speakTab(1);
-    if (t === "disease") speakTab(2);
-    if (t === "iot") speakTab(3);
-    if (t === "weather") speakTab(4);
-  }
-
-  // =========================================================
-  // PERMANENT SAVED SEARCH HISTORY & REMINDERS (LOCALSTORAGE)
-  // =========================================================
-  function openModal(id) { document.getElementById(id).classList.add("open"); }
-  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
-  function persistHistory() {
-    try { localStorage.setItem("krishi_saved_search_v2", JSON.stringify(historyArr)); } catch (e) {}
-  }
-
-  function persistReminders() {
-    try { localStorage.setItem("krishi_saved_rem_v2", JSON.stringify(remArr)); } catch (e) {}
-  }
-
-  function saveSearchToHistory(queryText) {
-    var clean = queryText.trim();
-    if (!clean) return;
-    var now = new Date();
-    var timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    // Remove duplicate if already present, then put latest on top
-    var filtered = [];
-    for (var i = 0; i < historyArr.length; i++) {
-      if (historyArr[i].q.toLowerCase() !== clean.toLowerCase()) filtered.push(historyArr[i]);
-    }
-    filtered.unshift({ q: clean, time: timeStr });
-    if (filtered.length > 15) filtered.pop();
-    historyArr = filtered;
-    persistHistory();
-    renderHist();
-  }
-
-  function doSearch() {
-    var q = document.getElementById("searchIn").value.trim();
-    if (!q) return;
-    saveSearchToHistory(q);
-
-    var low = q.toLowerCase();
-    var targetTab = "yojana";
-    var msg = "Matched in Tab 1 (Government Yojana Awareness) & " + HUBS[curLoc].name + ".";
-
-    if (low.indexOf("leaf") > -1 || low.indexOf("disease") > -1 || low.indexOf("blight") > -1 || low.indexOf("रोग") > -1) {
-      targetTab = "disease";
-      msg = "Found in Tab 2 (AI Plant Disease Detection). Upload a leaf photo to diagnose.";
-    } else if (low.indexOf("drone") > -1 || low.indexOf("drip") > -1 || low.indexOf("water") > -1 || low.indexOf("सिंचाई") > -1) {
-      targetTab = "iot";
-      msg = "Found in Tab 3 (Smart IoT Irrigation & Drone Didi Booking).";
-    } else if (low.indexOf("weather") > -1 || low.indexOf("rain") > -1 || low.indexOf("soil") > -1 || low.indexOf("मौसम") > -1) {
-      targetTab = "weather";
-      msg = "Found in Tab 4 (Hyperlocal Weather & Soil Hub for " + HUBS[curLoc].name + ").";
-    } else if (low.indexOf("price") > -1 || low.indexOf("mandi") > -1 || low.indexOf("sell") > -1 || low.indexOf("बाजार") > -1) {
-      targetTab = "bazaar";
-      msg = "Found in Tab 5 (Direct Farmer-to-Buyer Kisan Bazaar).";
+      }, () => {
+        resultDiv.innerHTML = "⚠️ Kripya browser mein Location permission Allow karein taaki aapki current jagah ka mausam dikh sake.";
+      });
     }
 
-    var out = document.getElementById("searchOut");
-    out.style.display = "block";
-    out.innerHTML = '<div><strong>Result for "' + q + '":</strong> ' + msg + '</div>' +
-                    '<button class="btn-sm" style="margin-top:6px; padding:5px 10px;" onclick="closeModal(\'searchModal\');goTab(\'' + targetTab + '\');">Open Matching Tab →</button>';
-  }
-
-  function deleteSingleHist(idx) {
-    historyArr.splice(idx, 1);
-    persistHistory();
-    renderHist();
-  }
-
-  function clearHist() {
-    historyArr = [];
-    persistHistory();
-    renderHist();
-  }
-
-  function renderHist() {
-    document.getElementById("histBadge").textContent = historyArr.length;
-    var container = document.getElementById("histList");
-    if (historyArr.length === 0) {
-      container.innerHTML = '<div style="font-size:11px; color:#94a3b8; padding:6px;">No search history yet. Type or speak any query above to save it here.</div>';
-      return;
+    // 3. Plant Disease AI + LocalStorage History
+    function previewLeaf(event) {
+      const img = document.getElementById('leafPreview');
+      if (event.target.files[0]) {
+        img.src = URL.createObjectURL(event.target.files[0]);
+        img.style.display = 'block';
+        document.getElementById('plant-result').innerHTML = "✅ Photo scan ho gayi! AI Analysis: Patte par halka fungal/blight asar dikh raha hai. Upchar: 5ml Neem Oil prati liter pani mein milakar subah chhidkav karein aur prabhavit patte hata dein.";
+      }
     }
-    var h = "";
-    for (var i = 0; i < historyArr.length; i++) {
-      var item = historyArr[i];
-      var safeQ = item.q.replace(/'/g, "\\'");
-      h += '<div class="hist-item">' +
-           '<div style="cursor:pointer; flex:1;" onclick="document.getElementById(\'searchIn\').value=\'' + safeQ + '\';doSearch();">' +
-           '<strong style="color:#064e3b;">🔍 ' + item.q + '</strong>' +
-           '<span style="font-size:10px; color:#64748b; margin-left:6px;">(' + item.time + ')</span>' +
-           '</div>' +
-           '<button onclick="deleteSingleHist(' + i + ')" style="border:none; background:none; color:#94a3b8; font-weight:800; padding:0 4px; cursor:pointer;">✕</button>' +
-           '</div>';
+
+    function diagnoseCrop() {
+      const q = document.getElementById('cropQuery').value.trim();
+      const resBox = document.getElementById('plant-result');
+      if (!q) {
+        resBox.innerHTML = "⚠️ Kripya fasal ya rog ka naam likhein ya patte ki photo upload karein.";
+        return;
+      }
+
+      saveHistory(q);
+      let advice = "Santulit NPK khad aur 5ml/liter Neem Oil ka chhidkav karein. Khet mein zyada pani jama na hone dein.";
+      const lower = q.toLowerCase();
+      if (lower.includes("tamatar") || lower.includes("tomato")) {
+        advice = "Tamatar Leaf Curl / Blight: Safed makkhi niyantran ke liye yellow sticky trap lagayein aur Neem Oil (1500 ppm) ka chhidkav karein.";
+      } else if (lower.includes("gehu") || lower.includes("wheat")) {
+        advice = "Gehu Pila Ratua (Yellow Rust): Propiconazole 25% EC (1ml/liter pani) ka chhidkav karein aur santulit sinchai rakhein.";
+      } else if (lower.includes("pyaz") || lower.includes("onion")) {
+        advice = "Pyaz Jhulsa Rog: Mancozeb 2.5g prati liter pani mein milakar chhidkav karein.";
+      }
+
+      resBox.innerHTML = `<strong>🌿 Fasal Jaanch (${q}):</strong><br>${advice}`;
     }
-    container.innerHTML = h;
-  }
 
-  function quickRemind(txt) {
-    remArr.unshift({ t: txt, tm: "08:00" });
-    persistReminders();
-    renderRem();
-    addNotif("Reminder Saved", txt + " scheduled for 08:00 AM.");
-  }
-
-  function addCustomRem() {
-    var t = document.getElementById("remText").value.trim();
-    var tm = document.getElementById("remTime").value || "08:00";
-    if (!t) return;
-    remArr.unshift({ t: t, tm: tm });
-    persistReminders();
-    document.getElementById("remText").value = "";
-    renderRem();
-  }
-
-  function delRem(idx) {
-    remArr.splice(idx, 1);
-    persistReminders();
-    renderRem();
-  }
-
-  function renderRem() {
-    var h = "";
-    for (var i = 0; i < remArr.length; i++) {
-      h += '<div style="background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:8px; display:flex; justify-content:space-between; align-items:center; font-size:12px;">' +
-           '<div><strong>' + remArr[i].t + '</strong><div style="font-size:10px; color:#92400e;">⏰ ' + remArr[i].tm + '</div></div>' +
-           '<button onclick="delRem(' + i + ')" style="border:none; background:none; color:#dc2626; font-weight:800; cursor:pointer;">✕</button></div>';
+    function saveHistory(term) {
+      let list = JSON.parse(localStorage.getItem('krishi_history') || '[]');
+      if (!list.includes(term)) {
+        list.unshift(term);
+        list = list.slice(0, 5);
+        localStorage.setItem('krishi_history', JSON.stringify(list));
+      }
+      renderHistory();
     }
-    document.getElementById("remList").innerHTML = h;
-  }
 
-  function addNotif(title, body) {
-    notifArr.unshift({ title: title, body: body });
-    renderNotif();
-  }
-
-  function renderNotif() {
-    document.getElementById("notifBadge").textContent = notifArr.length;
-    var h = "";
-    for (var i = 0; i < notifArr.length; i++) {
-      h += '<div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:10px;">' +
-           '<strong style="font-size:12px; color:#064e3b; display:block;">' + notifArr[i].title + '</strong>' +
-           '<p style="font-size:11px; color:#334155; margin-top:3px;">' + notifArr[i].body + '</p></div>';
+    function renderHistory() {
+      const container = document.getElementById('searchHistory');
+      const list = JSON.parse(localStorage.getItem('krishi_history') || '[]');
+      container.innerHTML = list.map(item => `<span class="chip" onclick="document.getElementById('cropQuery').value='${item}'; diagnoseCrop();">🕒 ${item}</span>`).join('');
     }
-    document.getElementById("notifContainer").innerHTML = h;
-  }
+    renderHistory();
 
-  initApp();
-</script>
+    // 4. IoT Pump Toggle
+    let pumpOn = false;
+    function togglePump() {
+      pumpOn = !pumpOn;
+      document.getElementById('iot-result').innerHTML = pumpOn
+        ? "🟢 <b>Drip Pump ON:</b> Khet ke Zone-1 mein micro-irrigation shuru ho gaya hai (Auto-off 20 min mein)."
+        : "🔴 <b>Drip Pump OFF:</b> Sinchai rok di gayi hai. Mitti ki nami sensor active hai.";
+    }
+
+    // 5. Multilingual Voice (Text-to-Speech)
+    function changeLanguage() {
+      const langName = document.getElementById('langSelect').selectedOptions[0].text;
+      speakText(`Language changed to ${langName}`);
+    }
+
+    function speakCurrentText(elementId) {
+      const text = document.getElementById(elementId).innerText;
+      speakText(text);
+    }
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = document.getElementById('langSelect').value;
+        utterance.rate = 0.95;
+        window.speechSynthesis.speak(utterance);
+      } else {
+        alert("Aapke phone browser mein voice output support uplabdh nahi hai.");
+      }
+    }
+  </script>
 </body>
 </html>
