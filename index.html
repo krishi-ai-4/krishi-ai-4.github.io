@@ -15,7 +15,7 @@
     .header {
       background: linear-gradient(135deg, #1b7a3d, #23964b);
       color: #fff;
-      padding: 16px;
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -25,16 +25,16 @@
     .brand { display: flex; align-items: center; gap: 10px; }
     .logo-box {
       background: rgba(255,255,255,0.2);
-      width: 44px; height: 44px; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center; font-size: 24px;
+      width: 42px; height: 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
     }
-    .brand h1 { font-size: 18px; font-weight: 700; }
+    .brand h1 { font-size: 17px; font-weight: 700; }
     .brand p { font-size: 11px; opacity: 0.92; line-height: 1.3; }
     
     .lang-select {
       background: #fff; color: #111827; border: none;
-      padding: 9px 12px; border-radius: 10px;
-      font-size: 13px; font-weight: 600; max-width: 165px;
+      padding: 8px 10px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 600; max-width: 155px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
 
@@ -53,8 +53,20 @@
     .card h2 { font-size: 17px; color: #0f172a; margin-bottom: 6px; }
     .card p.desc { font-size: 13px; color: #475569; line-height: 1.45; margin-bottom: 12px; }
 
+    /* Scheme Cards */
+    .scheme-item {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #1b7a3d;
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .scheme-item h3 { font-size: 14.5px; color: #14532d; margin-bottom: 4px; }
+    .scheme-item p { font-size: 12.5px; color: #334155; line-height: 1.45; }
+    .scheme-tag {
+      display: inline-block; background: #fef3c7; color: #92400e;
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-top: 5px;
+    }
+
     /* Inputs & Buttons */
-    input[type="file"], input[type="text"], input[type="number"], select.field {
+    input[type="file"], input[type="text"], input[type="number"], input[type="date"], select.field {
       width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1;
       border-radius: 12px; font-size: 14px; margin-bottom: 10px; background: #fff;
     }
@@ -86,37 +98,37 @@
       margin-bottom: 10px; display: none; object-fit: cover;
     }
 
-    /* History */
+    /* History & Alerts */
     .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .btn-clear {
       background: #fee2e2; color: #b91c1c; border: none;
       padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
     }
     .history-item {
-      display: flex; gap: 10px; align-items: center; padding: 8px;
+      display: flex; gap: 10px; align-items: center; padding: 9px;
       border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 8px; background: #f8fafc;
     }
     .history-item img { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; }
-    .history-info { font-size: 12px; }
+    .history-info { font-size: 12.5px; line-height: 1.4; }
 
     /* Tabs */
     .tab-section { display: none; }
     .tab-section.active { display: block; }
 
-    /* Bottom Nav */
+    /* Bottom Nav - 6 Tabs */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: #fff; border-top: 1px solid #e2e8f0;
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 8px 4px; z-index: 999;
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      padding: 7px 2px; z-index: 999;
     }
     .nav-btn {
       background: none; border: none; display: flex; flex-direction: column;
-      align-items: center; gap: 3px; font-size: 11px; font-weight: 600;
-      color: #64748b; cursor: pointer;
+      align-items: center; gap: 2px; font-size: 10px; font-weight: 600;
+      color: #64748b; cursor: pointer; text-align: center;
     }
     .nav-btn.active { color: #1b7a3d; }
-    .nav-btn span.icon { font-size: 18px; }
+    .nav-btn span.icon { font-size: 17px; }
   </style>
 </head>
 <body>
@@ -152,8 +164,51 @@
 
   <div class="container">
 
-    <!-- MODULE 1: DISEASE AI -->
-    <div id="tab1" class="tab-section active">
+    <!-- TAB 1: VALID GOVERNMENT SCHEMES AWARENESS -->
+    <div id="tabSchemes" class="tab-section active">
+      <div class="card">
+        <span class="badge">Farmer Welfare • Valid Govt Schemes</span>
+        <h2>🏛️ Valid Government Schemes Awareness</h2>
+        <p class="desc">Verified central & state agricultural schemes for farmers, Women SHGs (Drone Didi), and rural youth.</p>
+
+        <div id="schemesListBox">
+          <div class="scheme-item">
+            <h3>1. Namo Drone Didi Scheme</h3>
+            <p>Provides drones to Women Self-Help Groups (SHGs) for rental spraying services, creating rural green jobs without displacing farm workers.</p>
+            <span class="scheme-tag">80% Subsidy (up to ₹8 Lakh)</span>
+          </div>
+
+          <div class="scheme-item">
+            <h3>2. PM-KISAN Samman Nidhi</h3>
+            <p>Direct income support to landholding farmer families in 3 equal installments every year via DBT.</p>
+            <span class="scheme-tag">₹6,000 / Year Direct Transfer</span>
+          </div>
+
+          <div class="scheme-item">
+            <h3>3. Pradhan Mantri Fasal Bima Yojana (PMFBY)</h3>
+            <p>Comprehensive crop insurance against unseasonal rain, drought, hailstorm, and pest outbreaks.</p>
+            <span class="scheme-tag">Only 1.5% – 2% Farmer Premium</span>
+          </div>
+
+          <div class="scheme-item">
+            <h3>4. SMAM (Sub-Mission on Agricultural Mechanization)</h3>
+            <p>Financial assistance for individual farmers and FPOs to purchase Kisan Drones and precision sprayers.</p>
+            <span class="scheme-tag">40% to 50% Financial Subsidy</span>
+          </div>
+
+          <div class="scheme-item">
+            <h3>5. Soil Health Card & PM-KUSUM Solar</h3>
+            <p>Free soil nutrient testing every 2 years plus subsidized solar water pumps for zero-electricity-bill irrigation.</p>
+            <span class="scheme-tag">Up to 60% Solar Pump Subsidy</span>
+          </div>
+        </div>
+
+        <button class="btn-listen" onclick="speakText('schemesListBox')">🔊 Listen to All Schemes</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: MODULE 1 - AI CROP DOCTOR -->
+    <div id="tab1" class="tab-section">
       <div class="card">
         <span class="badge">Module 1 • AI Crop Doctor</span>
         <h2>🌿 Multilingual Crop Disease Detector</h2>
@@ -172,18 +227,9 @@
 
         <button class="btn-listen" onclick="speakText('diseaseResult')">🔊 Listen</button>
       </div>
-
-      <!-- Saved History -->
-      <div class="card">
-        <div class="history-header">
-          <h2 style="margin:0;">📸 Saved Leaf Scan History</h2>
-          <button class="btn-clear" onclick="clearHistory()">Clear</button>
-        </div>
-        <div id="historyList"></div>
-      </div>
     </div>
 
-    <!-- MODULE 2: DRONE & WATER -->
+    <!-- TAB 3: MODULE 2 - DRONE & WATER -->
     <div id="tab2" class="tab-section">
       <div class="card">
         <span class="badge">Module 2 • Smart Resource Optimizer</span>
@@ -210,19 +256,17 @@
       </div>
     </div>
 
-    <!-- MODULE 3: LIVE LOCATION, MULTIPLE STATES & VILLAGES, WEATHER & GOVT SCHEMES -->
+    <!-- TAB 4: MODULE 3 - LIVE GPS + MULTIPLE FARMING STATES & HUBS -->
     <div id="tab3" class="tab-section">
       <div class="card">
-        <span class="badge">Module 3 • Hyperlocal Climate & Subsidies</span>
-        <h2>⛅ Live Location, Weather & Govt Yojana</h2>
-        <p class="desc">Use Live GPS or select your State & Farming Village/District for localized weather alerts and crop subsidies.</p>
+        <span class="badge">Module 3 • Live GPS & Farming Hubs</span>
+        <h2>⛅ Live Location & Farming Hub Weather</h2>
+        <p class="desc">Detect your exact live GPS locality or select from 15+ Farming States and 90+ Major Agricultural Hubs & Villages.</p>
 
-        <!-- Live GPS Location Button -->
         <button class="btn-gps" onclick="getLiveLocation()">📍 Detect My Live Farm Location (GPS)</button>
 
-        <!-- State Selector -->
         <select id="stateSelect" class="field" onchange="updateVillages()">
-          <option value="">-- Select Farming State --</option>
+          <option value="">-- Select Farming State (15 States) --</option>
           <option value="Maharashtra">Maharashtra</option>
           <option value="Gujarat">Gujarat</option>
           <option value="Punjab">Punjab</option>
@@ -233,27 +277,30 @@
           <option value="Tamil Nadu">Tamil Nadu</option>
           <option value="Haryana">Haryana</option>
           <option value="West Bengal">West Bengal</option>
+          <option value="Andhra Pradesh">Andhra Pradesh</option>
+          <option value="Telangana">Telangana</option>
+          <option value="Bihar">Bihar</option>
+          <option value="Kerala">Kerala</option>
+          <option value="Odisha">Odisha</option>
         </select>
 
-        <!-- Farming Village / District Selector -->
-        <select id="villageSelect" class="field">
-          <option value="">-- Select Farming Village / Hub --</option>
+        <select id="villageSelect" class="field" onchange="selectVillageWeather()">
+          <option value="">-- Select Farming Village / Agri Hub --</option>
         </select>
 
-        <!-- Custom Village / District Input -->
-        <input type="text" id="cityInput" placeholder="Or type any Village / Taluka / District..." />
+        <input type="text" id="cityInput" placeholder="Detected GPS Location or type any Village / City..." />
 
-        <button class="btn-primary" onclick="checkWeatherAndGovt()">🌦️ Get Weather & Govt Schemes</button>
+        <button class="btn-primary" onclick="fetchWeatherByName()">🌦️ Get Live Weather & Crop Advisory</button>
 
         <div id="weatherResult" class="result-box">
-          Tap Live GPS or choose your State & Farming Village to view hyperlocal weather alerts and PM-Kisan / Drone Didi schemes.
+          Tap "Detect My Live Farm Location" or choose any State & Farming Hub above for real-time temperature, humidity, and spray advisory.
         </div>
 
         <button class="btn-listen" onclick="speakText('weatherResult')">🔊 Listen</button>
       </div>
     </div>
 
-    <!-- MODULE 4: MARKETPLACE -->
+    <!-- TAB 5: MODULE 4 - MARKETPLACE -->
     <div id="tab4" class="tab-section">
       <div class="card">
         <span class="badge">Module 4 • Direct Farmer-to-Buyer</span>
@@ -265,31 +312,63 @@
         <button class="btn-primary" onclick="addMarketListing()">➕ Publish Crop Listing</button>
 
         <div id="marketResult" class="result-box">
-          Direct Mandi & Buyer active listings will appear below.
+          Direct Mandi & Buyer active listings appear below.
         </div>
         <div id="marketList"></div>
       </div>
     </div>
 
+    <!-- TAB 6: HISTORY, REMINDERS & NOTIFICATIONS -->
+    <div id="tabHistory" class="tab-section">
+      <div class="card">
+        <span class="badge">Smart Farm Alerts</span>
+        <h2>🔔 Spray & Irrigation Reminders</h2>
+        <p class="desc">Set reminders for organic spray, irrigation, or fertilizer schedules.</p>
+
+        <input type="text" id="reminderText" placeholder="e.g., Neem Oil Spray on Tomato crop" />
+        <input type="date" id="reminderDate" />
+        <button class="btn-primary" onclick="addReminder()">⏰ Save Reminder Alert</button>
+
+        <div id="reminderList"></div>
+      </div>
+
+      <div class="card">
+        <div class="history-header">
+          <h2 style="margin:0;">📸 Photo Upload & Scan History</h2>
+          <button class="btn-clear" onclick="clearHistory()">Clear</button>
+        </div>
+        <p class="desc">All your previously uploaded leaf scans and AI diagnoses are saved here.</p>
+        <div id="historyList"></div>
+      </div>
+    </div>
+
   </div>
 
-  <!-- Bottom Navigation -->
+  <!-- Bottom Navigation (6 Tabs) -->
   <div class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('tab1', this)">
+    <button class="nav-btn active" onclick="switchTab('tabSchemes', this)">
+      <span class="icon">🏛️</span>
+      <span>Schemes</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('tab1', this)">
       <span class="icon">🌿</span>
-      <span>1. Disease AI</span>
+      <span>Disease AI</span>
     </button>
     <button class="nav-btn" onclick="switchTab('tab2', this)">
       <span class="icon">🚁</span>
-      <span>2. Drone & Water</span>
+      <span>Drone</span>
     </button>
     <button class="nav-btn" onclick="switchTab('tab3', this)">
       <span class="icon">⛅</span>
-      <span>3. Weather & Govt</span>
+      <span>Weather</span>
     </button>
     <button class="nav-btn" onclick="switchTab('tab4', this)">
       <span class="icon">🛒</span>
-      <span>4. Marketplace</span>
+      <span>Market</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('tabHistory', this)">
+      <span class="icon">🔔</span>
+      <span>History</span>
     </button>
   </div>
 
@@ -325,6 +404,7 @@
 
     window.addEventListener('load', () => {
       renderHistory();
+      renderReminders();
       renderMarket();
       const saved = localStorage.getItem('agriLang');
       if (saved) {
@@ -343,112 +423,234 @@
   </script>
   <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
-  <!-- App Logic + Live GPS + Villages + Voice Sync -->
+  <!-- App Logic + Accurate Live GPS + 90+ Farming Hubs + Live Weather -->
   <script>
     let currentImageData = "";
-    let liveCoordsText = "";
 
-    // State -> Farming Villages & Agricultural Hubs Database
+    // Comprehensive Farming States -> Multiple Villages & Agri Hubs Database
     const stateVillages = {
       "Maharashtra": [
-        "Lasalgaon (Nashik - Onion Hub)",
-        "Baramati (Pune - Sugarcane & Agri-Tech)",
-        "Ratnagiri / Devgad (Alphonso Mango)",
-        "Jalgaon (Banana Farming Belt)",
-        "Wardha / Yavatmal (Cotton Belt)",
-        "Sangli (Turmeric & Grapes)"
+        { name: "Lasalgaon, Nashik (Asia's Biggest Onion Hub)", lat: 20.1436, lon: 74.2396 },
+        { name: "Baramati, Pune (Sugarcane & Precision Agri Hub)", lat: 18.1516, lon: 74.5777 },
+        { name: "Devgad / Ratnagiri (Alphonso Mango Belt)", lat: 16.3765, lon: 73.3792 },
+        { name: "Raver / Jalgaon (Banana Farming Capital)", lat: 21.2469, lon: 76.0315 },
+        { name: "Yavatmal / Wardha (Vidarbha Cotton Belt)", lat: 20.3888, lon: 78.1204 },
+        { name: "Tasgaon / Sangli (Grapes, Raisin & Turmeric Hub)", lat: 17.0333, lon: 74.6000 },
+        { name: "Niphad / Pimpalgaon (Wine Grapes & Tomato Hub)", lat: 20.0754, lon: 74.1070 },
+        { name: "Rahuri, Ahmednagar (Agri University & Pomegranate)", lat: 19.3924, lon: 74.6488 },
+        { name: "Karad / Satara (Turmeric, Ginger & Sugarcane)", lat: 17.2891, lon: 74.1817 },
+        { name: "Palghar / Dahanu (Chikoo & Floriculture Belt)", lat: 19.9690, lon: 72.7310 }
       ],
       "Gujarat": [
-        "Anand (Milk & Tobacco / Vegetable Hub)",
-        "Unjha (Mehsana - Cumin/Jeera Hub)",
-        "Gondal (Rajkot - Groundnut & Cotton)",
-        "Junagadh (Kesar Mango & Groundnut)",
-        "Bardoli (Surat - Sugarcane & Paddy)",
-        "Palanpur (Banaskantha - Potato Hub)"
+        { name: "Anand / Kheda (Dairy, Tobacco & Vegetable Hub)", lat: 22.5645, lon: 72.9289 },
+        { name: "Unjha, Mehsana (World's Largest Cumin/Jeera Mandi)", lat: 23.8037, lon: 72.3913 },
+        { name: "Gondal, Rajkot (Groundnut & Cotton Hub)", lat: 21.9619, lon: 70.7923 },
+        { name: "Talala / Junagadh (Gir Kesar Mango & Groundnut)", lat: 21.0531, lon: 70.5335 },
+        { name: "Bardoli, Surat (Sugarcane & Paddy Cooperative Belt)", lat: 21.1255, lon: 73.1122 },
+        { name: "Deesa / Palanpur (Banaskantha Potato Hub)", lat: 24.2585, lon: 72.1907 },
+        { name: "Amreli / Savarkundla (Saurashtra Cotton Belt)", lat: 21.6015, lon: 71.2204 },
+        { name: "Karjan / Vadodara (Banana & Cotton Farming)", lat: 22.0538, lon: 73.1206 }
       ],
       "Punjab": [
-        "Khanna (Ludhiana - Asia's Largest Grain Mandi)",
-        "Abohar (Fazilka - Kinnow Citrus Belt)",
-        "Moga (Wheat & Basmati Paddy)",
-        "Bathinda (Cotton & Wheat Belt)",
-        "Hoshiarpur (Maize & Horticulture)"
+        { name: "Khanna, Ludhiana (Asia's Largest Grain Mandi)", lat: 30.7071, lon: 76.2170 },
+        { name: "Abohar, Fazilka (Kinnow Citrus Fruit Belt)", lat: 30.1469, lon: 74.1995 },
+        { name: "Moga / Jagraon (High-Yield Wheat & Basmati)", lat: 30.8230, lon: 75.1742 },
+        { name: "Bathinda / Mansa (Malwa Cotton & Wheat Belt)", lat: 30.2110, lon: 74.9455 },
+        { name: "Tarn Taran / Amritsar (Basmati Rice Hub)", lat: 31.4519, lon: 74.9278 },
+        { name: "Hoshiarpur (Maize, Potato & Kinnow Hub)", lat: 31.5143, lon: 75.9115 }
       ],
       "Uttar Pradesh": [
-        "Malihabad (Lucknow - Dussehri Mango)",
-        "Muzaffarnagar (Sugarcane Belt)",
-        "Barabanki (Mentha & Potato Hub)",
-        "Varanasi / Ghazipur (Vegetable Export Hub)",
-        "Agra / Mathura (Potato & Mustard)"
+        { name: "Malihabad, Lucknow (Dussehri Mango Belt)", lat: 26.9182, lon: 80.7136 },
+        { name: "Muzaffarnagar / Shamli (Sugarcane & Jaggery Belt)", lat: 29.4727, lon: 77.7085 },
+        { name: "Barabanki (Mentha Oil & Potato Hub)", lat: 26.9268, lon: 81.1834 },
+        { name: "Ghazipur / Varanasi (Vegetable Export Cluster)", lat: 25.5878, lon: 83.5783 },
+        { name: "Hathras / Agra (Potato & Mustard Hub)", lat: 27.5950, lon: 78.0522 },
+        { name: "Kannauj (Rose, Jasmine & Aromatic Crops)", lat: 27.0514, lon: 79.9137 }
       ],
       "Madhya Pradesh": [
-        "Sehore (Sharbati Wheat Hub)",
-        "Mandsaur (Garlic & Soybean)",
-        "Chhindwara (Maize & Orange Belt)",
-        "Ujjain / Dewas (Soybean & Chickpea)"
+        { name: "Sehore (Premium Sharbati Wheat Hub)", lat: 23.2032, lon: 77.0844 },
+        { name: "Mandsaur / Neemuch (Garlic, Opium & Medicinal Crops)", lat: 24.0768, lon: 75.0693 },
+        { name: "Chhindwara (Maize & Satpura Orange Belt)", lat: 22.0574, lon: 78.9382 },
+        { name: "Ujjain / Dewas (Malwa Soybean & Chickpea Hub)", lat: 23.1765, lon: 75.7885 },
+        { name: "Khargone (Nimar White Gold Cotton & Chilli)", lat: 21.8235, lon: 75.6102 }
       ],
       "Rajasthan": [
-        "Sri Ganganagar (Wheat, Mustard & Kinnow)",
-        "Kota / Baran (Coriander & Soybean)",
-        "Nagaur (Methi & Cumin)",
-        "Bikaner (Groundnut & Guar)"
+        { name: "Sri Ganganagar / Hanumangarh (Canal Wheat & Kinnow)", lat: 29.9038, lon: 73.8772 },
+        { name: "Ramganj Mandi, Kota (Coriander / Dhaniya Hub)", lat: 24.6487, lon: 75.9437 },
+        { name: "Nagaur / Merta (Kasuri Methi & Cumin Belt)", lat: 27.2020, lon: 73.7336 },
+        { name: "Lunkaransar, Bikaner (Groundnut & Guar Hub)", lat: 28.4963, lon: 73.7483 },
+        { name: "Alwar / Bharatpur (Mustard / Sarson Belt)", lat: 27.5530, lon: 76.6346 }
       ],
       "Karnataka": [
-        "Mandya (Sugarcane & Paddy)",
-        "Chikkamagaluru (Coffee & Pepper)",
-        "Kolar (Tomato & Silk Hub)",
-        "Raichur (Cotton & Rice)"
+        { name: "Mandya (Cauvery Sugarcane & Paddy Belt)", lat: 12.5218, lon: 76.8951 },
+        { name: "Kolar / Chikkaballapur (Tomato & Silk Hub)", lat: 13.1362, lon: 78.1291 },
+        { name: "Chikkamagaluru / Coorg (Coffee & Black Pepper)", lat: 13.3161, lon: 75.7720 },
+        { name: "Byadgi, Haveri (World-Famous Byadgi Chilli Hub)", lat: 14.6778, lon: 75.4870 },
+        { name: "Raichur / Ballari (Paddy & Cotton Hub)", lat: 16.2120, lon: 77.3439 }
       ],
       "Tamil Nadu": [
-        "Thanjavur (Cauvery Delta Paddy)",
-        "Pollachi (Coimbatore - Coconut Hub)",
-        "Erode (Turmeric Hub)",
-        "Theni (Grapes & Banana)"
+        { name: "Thanjavur / Kumbakonam (Cauvery Delta Rice Bowl)", lat: 10.7870, lon: 79.1378 },
+        { name: "Pollachi, Coimbatore (Coconut & Coir Hub)", lat: 10.6609, lon: 77.0048 },
+        { name: "Erode (GI-Tagged Turmeric Mandi)", lat: 11.3410, lon: 77.7172 },
+        { name: "Cumbum / Theni (Grapes, Banana & Cardamom)", lat: 9.7366, lon: 77.2830 },
+        { name: "Oddanchatram, Dindigul (Vegetable Wholesale Hub)", lat: 10.4833, lon: 77.7500 }
       ],
       "Haryana": [
-        "Karnal (Basmati Rice Research Hub)",
-        "Hisar (Cotton & Mustard)",
-        "Sirsa (Wheat & Citrus)"
+        { name: "Karnal / Taraori (Basmati Rice Research Hub)", lat: 29.6857, lon: 76.9905 },
+        { name: "Hisar / Sirsa (Cotton, Mustard & Citrus Belt)", lat: 29.1492, lon: 75.7217 },
+        { name: "Azadpur / Sonipat Border (Mushroom & Baby Corn)", lat: 28.9931, lon: 77.0151 },
+        { name: "Kurukshetra (Sunflower, Potato & Paddy)", lat: 29.9695, lon: 76.8783 }
       ],
       "West Bengal": [
-        "Bardhaman (Rice Bowl of Bengal)",
-        "Hooghly (Potato & Jute)",
-        "Malda (Fazli Mango & Litchi)"
+        { name: "Bardhaman / Memari (Rice Bowl of Bengal)", lat: 23.2324, lon: 87.8615 },
+        { name: "Tarakeswar, Hooghly (Potato & Jute Belt)", lat: 22.8888, lon: 88.0142 },
+        { name: "English Bazar, Malda (Fazli Mango & Litchi)", lat: 25.0108, lon: 88.1411 },
+        { name: "Kalimpong / Darjeeling (Organic Tea & Ginger)", lat: 27.0594, lon: 88.4695 }
+      ],
+      "Andhra Pradesh": [
+        { name: "Guntur (Asia's Largest Red Chilli Yard)", lat: 16.3067, lon: 80.4365 },
+        { name: "Anantapur (Groundnut & Sweet Orange Hub)", lat: 14.6819, lon: 77.6006 },
+        { name: "East Godavari / Konaseema (Paddy & Coconut)", lat: 16.5787, lon: 82.0061 }
+      ],
+      "Telangana": [
+        { name: "Nizamabad (Turmeric & Maize Hub)", lat: 18.6725, lon: 78.0941 },
+        { name: "Warangal / Khammam (Cotton & Chilli Belt)", lat: 17.9689, lon: 79.5941 }
+      ],
+      "Bihar": [
+        { name: "Muzaffarpur (Shahi Litchi Hub)", lat: 26.1197, lon: 85.3910 },
+        { name: "Purnia / Madhubani (Makhana & Maize Belt)", lat: 25.7771, lon: 87.4753 },
+        { name: "Nalanda (Organic Vegetable & Potato Hub)", lat: 25.1357, lon: 85.4430 }
+      ],
+      "Kerala": [
+        { name: "Idukki / Munnar (Cardamom, Pepper & Tea)", lat: 9.8497, lon: 76.9681 },
+        { name: "Kuttanad, Alappuzha (Below-Sea-Level Paddy)", lat: 9.3551, lon: 76.4041 }
+      ],
+      "Odisha": [
+        { name: "Bargarh (Rice Bowl of Odisha)", lat: 21.3333, lon: 83.6167 },
+        { name: "Kandhamal (Organic GI Turmeric Hub)", lat: 20.1342, lon: 84.0167 }
       ]
     };
 
     function updateVillages() {
       const state = document.getElementById('stateSelect').value;
       const vSelect = document.getElementById('villageSelect');
-      vSelect.innerHTML = `<option value="">-- Select Farming Village / Hub --</option>`;
+      vSelect.innerHTML = `<option value="">-- Select Farming Village / Agri Hub (${state ? stateVillages[state].length + ' Hubs' : ''}) --</option>`;
       if (state && stateVillages[state]) {
-        stateVillages[state].forEach(v => {
+        stateVillages[state].forEach((v, idx) => {
           const opt = document.createElement('option');
-          opt.value = v;
-          opt.textContent = v;
+          opt.value = idx;
+          opt.textContent = v.name;
           vSelect.appendChild(opt);
         });
       }
     }
 
+    function selectVillageWeather() {
+      const state = document.getElementById('stateSelect').value;
+      const idx = document.getElementById('villageSelect').value;
+      if (state && idx !== "") {
+        const vObj = stateVillages[state][idx];
+        document.getElementById('cityInput').value = vObj.name;
+        fetchRealWeather(vObj.lat, vObj.lon, `${vObj.name}, ${state}`);
+      }
+    }
+
+    // Accurate Live GPS + Exact Area/City Name + Real Weather
     function getLiveLocation() {
       const resultBox = document.getElementById('weatherResult');
+      const input = document.getElementById('cityInput');
+
       if (!navigator.geolocation) {
-        resultBox.innerHTML = "⚠️ GPS Geolocation is not supported on this browser.";
+        resultBox.innerHTML = "⚠️ GPS is not supported on this browser.";
         return;
       }
-      resultBox.innerHTML = "📡 Detecting your live farm GPS coordinates...";
+      resultBox.innerHTML = "📡 Detecting exact live farm location & real-time weather...";
+
       navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const lat = pos.coords.latitude.toFixed(4);
-          const lon = pos.coords.longitude.toFixed(4);
-          liveCoordsText = `Live GPS (${lat}°N, ${lon}°E)`;
-          document.getElementById('cityInput').value = liveCoordsText;
-          checkWeatherAndGovt();
+        async (pos) => {
+          const lat = pos.coords.latitude;
+          const lon = pos.coords.longitude;
+          let placeName = `Lat ${lat.toFixed(4)}°N, Lon ${lon.toFixed(4)}°E`;
+
+          try {
+            const geoRes = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
+            const geoData = await geoRes.json();
+            const area = geoData.locality || "";
+            const city = geoData.city || geoData.principalSubdivision || "";
+            const state = geoData.principalSubdivision || "";
+            const parts = [area, city, state].filter((v, i, a) => v && a.indexOf(v) === i);
+            if (parts.length > 0) {
+              placeName = parts.join(", ");
+            }
+          } catch (e) {
+            console.log("Geocoding fallback");
+          }
+
+          input.value = placeName;
+          fetchRealWeather(lat, lon, `${placeName} (${lat.toFixed(4)}°N, ${lon.toFixed(4)}°E)`);
         },
         (err) => {
-          resultBox.innerHTML = "⚠️ Location permission denied. Please allow GPS or select State & Village below.";
-        }
+          resultBox.innerHTML = "⚠️ Location access blocked. Please enable Location/GPS in browser settings or select a State & Farming Hub above.";
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
       );
+    }
+
+    async function fetchWeatherByName() {
+      const query = document.getElementById('cityInput').value.trim();
+      if (!query) {
+        getLiveLocation();
+        return;
+      }
+      const cleanName = query.split("(")[0].trim();
+      const resultBox = document.getElementById('weatherResult');
+      resultBox.innerHTML = `🔍 Fetching live weather for ${cleanName}...`;
+
+      try {
+        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cleanName)}&count=1&language=en&format=json`);
+        const data = await res.json();
+        if (data.results && data.results.length > 0) {
+          const loc = data.results[0];
+          const fullName = `${loc.name}, ${loc.admin1 || loc.country}`;
+          fetchRealWeather(loc.latitude, loc.longitude, fullName);
+        } else {
+          resultBox.innerHTML = `⚠️ Could not find exact coordinates for "${cleanName}". Please choose from the State & Farming Hub dropdown.`;
+        }
+      } catch (e) {
+        resultBox.innerHTML = "⚠️ Network error while fetching weather.";
+      }
+    }
+
+    async function fetchRealWeather(lat, lon, label) {
+      const resultBox = document.getElementById('weatherResult');
+      try {
+        const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation&timezone=auto`);
+        const wData = await wRes.json();
+        const cur = wData.current;
+
+        const temp = cur.temperature_2m;
+        const humidity = cur.relative_humidity_2m;
+        const wind = cur.wind_speed_10m;
+        const rain = cur.precipitation;
+
+        let sprayAdvice = "✅ Ideal wind & humidity window for precision drone or foliar spraying.";
+        if (wind > 18) {
+          sprayAdvice = "⚠️ High wind speed (>18 km/h) — Delay drone spraying to prevent chemical drift.";
+        } else if (rain > 0) {
+          sprayAdvice = "🌧️ Active rainfall detected — Avoid pesticide spraying; check field drainage.";
+        } else if (humidity > 80) {
+          sprayAdvice = "🍄 High humidity (>80%) — Monitor leaves closely for fungal blight risk.";
+        }
+
+        resultBox.innerHTML = `
+          <strong>📍 Verified Location:</strong> ${label}<br>
+          🌡️ <strong>Live Temperature:</strong> ${temp}°C<br>
+          💧 <strong>Humidity:</strong> ${humidity}% &nbsp;|&nbsp; 💨 <strong>Wind:</strong> ${wind} km/h<br>
+          🚜 <strong>AI Farm Advisory:</strong> ${sprayAdvice}
+        `;
+      } catch (e) {
+        resultBox.innerHTML = `<strong>📍 Location:</strong> ${label}<br>⚠️ Unable to load live weather sensor data right now.`;
+      }
     }
 
     function switchTab(tabId, btn) {
@@ -507,7 +709,7 @@
         diagnosis: diagnosis,
         img: currentImageData || ""
       });
-      localStorage.setItem('leafHistory', JSON.stringify(history.slice(0, 10)));
+      localStorage.setItem('leafHistory', JSON.stringify(history.slice(0, 15)));
       renderHistory();
     }
 
@@ -515,7 +717,7 @@
       const list = document.getElementById('historyList');
       const history = JSON.parse(localStorage.getItem('leafHistory') || '[]');
       if (history.length === 0) {
-        list.innerHTML = `<p style="font-size:12px; color:#64748b;">No saved scans yet.</p>`;
+        list.innerHTML = `<p style="font-size:12.5px; color:#64748b;">No leaf scans saved yet. Upload a photo in Disease AI tab to record history.</p>`;
         return;
       }
       list.innerHTML = history.map(item => `
@@ -523,7 +725,7 @@
           ${item.img ? `<img src="${item.img}" alt="Scan">` : `<div style="font-size:26px;">🍃</div>`}
           <div class="history-info">
             <div style="color:#64748b;">📅 ${item.date}</div>
-            <div><strong>✅ Disease Detected:</strong> ${item.diagnosis}</div>
+            <div><strong>✅ Detected:</strong> ${item.diagnosis}</div>
           </div>
         </div>
       `).join('');
@@ -532,6 +734,36 @@
     function clearHistory() {
       localStorage.removeItem('leafHistory');
       renderHistory();
+    }
+
+    function addReminder() {
+      const text = document.getElementById('reminderText').value.trim();
+      const date = document.getElementById('reminderDate').value;
+      if (!text) return;
+
+      const reminders = JSON.parse(localStorage.getItem('farmReminders') || '[]');
+      reminders.unshift({ text, date: date || "Upcoming" });
+      localStorage.setItem('farmReminders', JSON.stringify(reminders));
+      document.getElementById('reminderText').value = "";
+      renderReminders();
+    }
+
+    function renderReminders() {
+      const list = document.getElementById('reminderList');
+      const reminders = JSON.parse(localStorage.getItem('farmReminders') || '[]');
+      if (reminders.length === 0) {
+        list.innerHTML = `<p style="font-size:12.5px; color:#64748b;">No active reminders set.</p>`;
+        return;
+      }
+      list.innerHTML = reminders.map(r => `
+        <div class="history-item">
+          <div style="font-size:22px;">⏰</div>
+          <div class="history-info">
+            <strong>${r.text}</strong><br>
+            <span style="color:#1b7a3d;">📅 Scheduled: ${r.date}</span>
+          </div>
+        </div>
+      `).join('');
     }
 
     function calculateDrone() {
@@ -546,23 +778,6 @@
         💧 <strong>Water Saved:</strong> ${waterSaved} Liters (90% less water vs manual pump)<br>
         🧪 <strong>Pesticide Saved:</strong> 35% cost reduction (~₹${pesticideSaved * 15} saved)<br>
         ⏱️ <strong>Time Saved:</strong> Finished in ${acres * 12} mins (saves ${timeSaved} mins)
-      `;
-    }
-
-    function checkWeatherAndGovt() {
-      const state = document.getElementById('stateSelect').value;
-      const village = document.getElementById('villageSelect').value;
-      const customCity = document.getElementById('cityInput').value.trim();
-
-      let locationLabel = customCity || (village ? `${village}, ${state}` : state) || "Your Farm Location";
-
-      document.getElementById('weatherResult').innerHTML = `
-        <strong>📍 Hyperlocal Advisory for ${locationLabel}:</strong><br>
-        🌡️ <strong>Weather Alert:</strong> 28°C • Light Breeze (9 km/h) • Humidity 58% — Ideal condition for morning drone/foliar spray.<br>
-        🏛️ <strong>Eligible Govt Schemes (${state || "All India"}):</strong><br>
-        1. <strong>PM-KISAN Samman Nidhi:</strong> ₹6,000/year direct bank transfer.<br>
-        2. <strong>Namo Drone Didi & SMAM:</strong> Up to 80% subsidy for Women SHGs & 40–50% for farmers.<br>
-        3. <strong>PM Fasal Bima Yojana:</strong> Low-premium crop loss insurance.
       `;
     }
 
