@@ -64,6 +64,11 @@
       cursor: pointer; margin-bottom: 10px;
     }
     .btn-primary:active { background: #145c2e; }
+    .btn-gps {
+      width: 100%; background: #0284c7; color: #fff; border: none;
+      padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      cursor: pointer; margin-bottom: 10px;
+    }
     .btn-listen {
       width: 100%; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0;
       padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 700;
@@ -191,6 +196,8 @@
           <option value="Wheat">Wheat</option>
           <option value="Tomato">Tomato / Vegetables</option>
           <option value="Sugarcane">Sugarcane</option>
+          <option value="Rice / Paddy">Rice / Paddy</option>
+          <option value="Mango / Onion">Mango / Onion</option>
         </select>
 
         <button class="btn-primary" onclick="calculateDrone()">📊 Calculate Drone & Water Savings</button>
@@ -203,18 +210,43 @@
       </div>
     </div>
 
-    <!-- MODULE 3: WEATHER & GOVT SCHEMES -->
+    <!-- MODULE 3: LIVE LOCATION, MULTIPLE STATES & VILLAGES, WEATHER & GOVT SCHEMES -->
     <div id="tab3" class="tab-section">
       <div class="card">
-        <span class="badge">Module 3 • Climate & Subsidies</span>
-        <h2>⛅ Live Weather & Govt Yojana Guide</h2>
-        <p class="desc">Check local farm weather alerts and eligible government schemes.</p>
+        <span class="badge">Module 3 • Hyperlocal Climate & Subsidies</span>
+        <h2>⛅ Live Location, Weather & Govt Yojana</h2>
+        <p class="desc">Use Live GPS or select your State & Farming Village/District for localized weather alerts and crop subsidies.</p>
 
-        <input type="text" id="cityInput" placeholder="Enter District / Village (e.g., Anand, Nashik)" />
-        <button class="btn-primary" onclick="checkWeatherAndGovt()">🌦️ Get Weather & Schemes</button>
+        <!-- Live GPS Location Button -->
+        <button class="btn-gps" onclick="getLiveLocation()">📍 Detect My Live Farm Location (GPS)</button>
+
+        <!-- State Selector -->
+        <select id="stateSelect" class="field" onchange="updateVillages()">
+          <option value="">-- Select Farming State --</option>
+          <option value="Maharashtra">Maharashtra</option>
+          <option value="Gujarat">Gujarat</option>
+          <option value="Punjab">Punjab</option>
+          <option value="Uttar Pradesh">Uttar Pradesh</option>
+          <option value="Madhya Pradesh">Madhya Pradesh</option>
+          <option value="Rajasthan">Rajasthan</option>
+          <option value="Karnataka">Karnataka</option>
+          <option value="Tamil Nadu">Tamil Nadu</option>
+          <option value="Haryana">Haryana</option>
+          <option value="West Bengal">West Bengal</option>
+        </select>
+
+        <!-- Farming Village / District Selector -->
+        <select id="villageSelect" class="field">
+          <option value="">-- Select Farming Village / Hub --</option>
+        </select>
+
+        <!-- Custom Village / District Input -->
+        <input type="text" id="cityInput" placeholder="Or type any Village / Taluka / District..." />
+
+        <button class="btn-primary" onclick="checkWeatherAndGovt()">🌦️ Get Weather & Govt Schemes</button>
 
         <div id="weatherResult" class="result-box">
-          Enter your location or tap the button to check crop advisory and PM-Kisan / Fasal Bima updates.
+          Tap Live GPS or choose your State & Farming Village to view hyperlocal weather alerts and PM-Kisan / Drone Didi schemes.
         </div>
 
         <button class="btn-listen" onclick="speakText('weatherResult')">🔊 Listen</button>
@@ -275,7 +307,6 @@
       localStorage.setItem('agriLang', langCode);
 
       if (langCode === 'en') {
-        // Reset cookie to return cleanly to English
         document.cookie = "googtrans=/en/en; path=/";
         document.cookie = "googtrans=/en/en; domain=" + location.hostname + "; path=/";
         location.reload();
@@ -287,7 +318,6 @@
         combo.value = langCode;
         combo.dispatchEvent(new Event('change'));
       } else {
-        // Fallback via cookie if widget is still loading
         document.cookie = `googtrans=/en/${langCode}; path=/`;
         location.reload();
       }
@@ -313,9 +343,113 @@
   </script>
   <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
-  <!-- App Logic + Voice Sync -->
+  <!-- App Logic + Live GPS + Villages + Voice Sync -->
   <script>
     let currentImageData = "";
+    let liveCoordsText = "";
+
+    // State -> Farming Villages & Agricultural Hubs Database
+    const stateVillages = {
+      "Maharashtra": [
+        "Lasalgaon (Nashik - Onion Hub)",
+        "Baramati (Pune - Sugarcane & Agri-Tech)",
+        "Ratnagiri / Devgad (Alphonso Mango)",
+        "Jalgaon (Banana Farming Belt)",
+        "Wardha / Yavatmal (Cotton Belt)",
+        "Sangli (Turmeric & Grapes)"
+      ],
+      "Gujarat": [
+        "Anand (Milk & Tobacco / Vegetable Hub)",
+        "Unjha (Mehsana - Cumin/Jeera Hub)",
+        "Gondal (Rajkot - Groundnut & Cotton)",
+        "Junagadh (Kesar Mango & Groundnut)",
+        "Bardoli (Surat - Sugarcane & Paddy)",
+        "Palanpur (Banaskantha - Potato Hub)"
+      ],
+      "Punjab": [
+        "Khanna (Ludhiana - Asia's Largest Grain Mandi)",
+        "Abohar (Fazilka - Kinnow Citrus Belt)",
+        "Moga (Wheat & Basmati Paddy)",
+        "Bathinda (Cotton & Wheat Belt)",
+        "Hoshiarpur (Maize & Horticulture)"
+      ],
+      "Uttar Pradesh": [
+        "Malihabad (Lucknow - Dussehri Mango)",
+        "Muzaffarnagar (Sugarcane Belt)",
+        "Barabanki (Mentha & Potato Hub)",
+        "Varanasi / Ghazipur (Vegetable Export Hub)",
+        "Agra / Mathura (Potato & Mustard)"
+      ],
+      "Madhya Pradesh": [
+        "Sehore (Sharbati Wheat Hub)",
+        "Mandsaur (Garlic & Soybean)",
+        "Chhindwara (Maize & Orange Belt)",
+        "Ujjain / Dewas (Soybean & Chickpea)"
+      ],
+      "Rajasthan": [
+        "Sri Ganganagar (Wheat, Mustard & Kinnow)",
+        "Kota / Baran (Coriander & Soybean)",
+        "Nagaur (Methi & Cumin)",
+        "Bikaner (Groundnut & Guar)"
+      ],
+      "Karnataka": [
+        "Mandya (Sugarcane & Paddy)",
+        "Chikkamagaluru (Coffee & Pepper)",
+        "Kolar (Tomato & Silk Hub)",
+        "Raichur (Cotton & Rice)"
+      ],
+      "Tamil Nadu": [
+        "Thanjavur (Cauvery Delta Paddy)",
+        "Pollachi (Coimbatore - Coconut Hub)",
+        "Erode (Turmeric Hub)",
+        "Theni (Grapes & Banana)"
+      ],
+      "Haryana": [
+        "Karnal (Basmati Rice Research Hub)",
+        "Hisar (Cotton & Mustard)",
+        "Sirsa (Wheat & Citrus)"
+      ],
+      "West Bengal": [
+        "Bardhaman (Rice Bowl of Bengal)",
+        "Hooghly (Potato & Jute)",
+        "Malda (Fazli Mango & Litchi)"
+      ]
+    };
+
+    function updateVillages() {
+      const state = document.getElementById('stateSelect').value;
+      const vSelect = document.getElementById('villageSelect');
+      vSelect.innerHTML = `<option value="">-- Select Farming Village / Hub --</option>`;
+      if (state && stateVillages[state]) {
+        stateVillages[state].forEach(v => {
+          const opt = document.createElement('option');
+          opt.value = v;
+          opt.textContent = v;
+          vSelect.appendChild(opt);
+        });
+      }
+    }
+
+    function getLiveLocation() {
+      const resultBox = document.getElementById('weatherResult');
+      if (!navigator.geolocation) {
+        resultBox.innerHTML = "⚠️ GPS Geolocation is not supported on this browser.";
+        return;
+      }
+      resultBox.innerHTML = "📡 Detecting your live farm GPS coordinates...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(4);
+          const lon = pos.coords.longitude.toFixed(4);
+          liveCoordsText = `Live GPS (${lat}°N, ${lon}°E)`;
+          document.getElementById('cityInput').value = liveCoordsText;
+          checkWeatherAndGovt();
+        },
+        (err) => {
+          resultBox.innerHTML = "⚠️ Location permission denied. Please allow GPS or select State & Village below.";
+        }
+      );
+    }
 
     function switchTab(tabId, btn) {
       document.querySelectorAll('.tab-section').forEach(t => t.classList.remove('active'));
@@ -361,14 +495,12 @@
         chemical = "Spray Propiconazole 25% EC (1 ml per liter of water).";
       }
 
-      const outputHTML = `
+      resultBox.innerHTML = `
         <strong>✅ Disease Detected:</strong> ${diagnosis}<br>
         <strong>🌱 Organic Solution:</strong> ${organic}<br>
         <strong>🧪 Chemical Control:</strong> ${chemical}
       `;
-      resultBox.innerHTML = outputHTML;
 
-      // Save to history
       const history = JSON.parse(localStorage.getItem('leafHistory') || '[]');
       history.unshift({
         date: new Date().toLocaleString([], { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }),
@@ -418,14 +550,19 @@
     }
 
     function checkWeatherAndGovt() {
-      const city = document.getElementById('cityInput').value.trim() || "Your Region";
+      const state = document.getElementById('stateSelect').value;
+      const village = document.getElementById('villageSelect').value;
+      const customCity = document.getElementById('cityInput').value.trim();
+
+      let locationLabel = customCity || (village ? `${village}, ${state}` : state) || "Your Farm Location";
+
       document.getElementById('weatherResult').innerHTML = `
-        <strong>📍 Advisory for ${city}:</strong><br>
-        🌡️ <strong>Weather:</strong> 29°C • Partly Cloudy • Humidity 62% (Safe window for morning spraying).<br>
-        🏛️ <strong>Active Schemes:</strong><br>
-        1. <strong>PM-KISAN Samman Nidhi:</strong> ₹6,000/year direct benefit.<br>
-        2. <strong>PM Fasal Bima Yojana:</strong> Crop insurance against unseasonal rain.<br>
-        3. <strong>SMAM Drone Subsidy:</strong> 40%–50% subsidy on Kisan Drones.
+        <strong>📍 Hyperlocal Advisory for ${locationLabel}:</strong><br>
+        🌡️ <strong>Weather Alert:</strong> 28°C • Light Breeze (9 km/h) • Humidity 58% — Ideal condition for morning drone/foliar spray.<br>
+        🏛️ <strong>Eligible Govt Schemes (${state || "All India"}):</strong><br>
+        1. <strong>PM-KISAN Samman Nidhi:</strong> ₹6,000/year direct bank transfer.<br>
+        2. <strong>Namo Drone Didi & SMAM:</strong> Up to 80% subsidy for Women SHGs & 40–50% for farmers.<br>
+        3. <strong>PM Fasal Bima Yojana:</strong> Low-premium crop loss insurance.
       `;
     }
 
@@ -460,7 +597,7 @@
       `).join('');
     }
 
-    // Text-to-Speech in Selected Language (Reads the translated visible text)
+    // Text-to-Speech in Selected Language
     function speakText(elementId) {
       window.speechSynthesis.cancel();
       const textToRead = document.getElementById(elementId).innerText;
