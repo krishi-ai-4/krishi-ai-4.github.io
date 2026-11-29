@@ -423,7 +423,7 @@
   </script>
   <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
-  <!-- App Logic + Zomato/Flipkart Exact Live GPS + 65+ Farming Hubs + Live Weather -->
+  <!-- App Logic + Multi-Level Indoor/Outdoor Live GPS + 65+ Farming Hubs + Live Weather -->
   <script>
     let currentImageData = "";
 
@@ -555,79 +555,95 @@
       }
     }
 
-    // Zomato / Flipkart Style Exact Building, Landmark, Sector & Area Live Location
+    // Multi-Level Indoor/Outdoor Live GPS + Exact Landmark/Locality Detection
     function getLiveLocation() {
       const resultBox = document.getElementById('weatherResult');
-      const input = document.getElementById('cityInput');
+      resultBox.innerHTML = "📡 Pinpointing exact live location & weather...";
 
       if (!navigator.geolocation) {
-        resultBox.innerHTML = "⚠️ GPS is not supported on this browser.";
+        fallbackIPLocation();
         return;
       }
-      resultBox.innerHTML = "📡 Pinpointing exact building, landmark & live weather...";
 
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
-          const lat = pos.coords.latitude;
-          const lon = pos.coords.longitude;
-          let exactAddress = "";
-
-          // 1. Primary: Photon (Komoot/OSM) - Best for exact College, Building, Sector & Street names
-          try {
-            const pRes = await fetch(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lon}`);
-            const pData = await pRes.json();
-            if (pData && pData.features && pData.features.length > 0) {
-              const p = pData.features[0].properties;
-              const parts = [
-                p.name,
-                p.street,
-                p.district || p.suburb || p.locality,
-                p.city || p.town || p.county,
-                p.state
-              ].filter((v, i, a) => v && a.indexOf(v) === i);
-              if (parts.length > 0) {
-                exactAddress = parts.join(", ");
-              }
-            }
-          } catch (e) {}
-
-          // 2. Fallback: Nominatim Zoom-18 Detailed Address
-          if (!exactAddress) {
-            try {
-              const nRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`);
-              const nData = await nRes.json();
-              if (nData && nData.address) {
-                const a = nData.address;
-                const parts = [
-                  a.amenity || a.building || a.college || a.school || a.road,
-                  a.neighbourhood || a.suburb || a.residential,
-                  a.city || a.town || a.state_district,
-                  a.state
-                ].filter((v, i, a) => v && a.indexOf(v) === i);
-                exactAddress = parts.join(", ") || nData.display_name;
-              }
-            } catch (e) {}
-          }
-
-          // 3. Final Fallback: BigDataCloud
-          if (!exactAddress) {
-            try {
-              const bRes = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
-              const bData = await bRes.json();
-              exactAddress = [bData.locality, bData.city, bData.principalSubdivision].filter(Boolean).join(", ");
-            } catch (e) {
-              exactAddress = `Lat ${lat.toFixed(5)}°N, Lon ${lon.toFixed(5)}°E`;
-            }
-          }
-
-          input.value = exactAddress;
-          fetchRealWeather(lat, lon, exactAddress);
+          await resolveExactAddress(pos.coords.latitude, pos.coords.longitude);
         },
-        (err) => {
-          resultBox.innerHTML = "⚠️ Please turn ON Mobile GPS & allow Location permission in Chrome settings.";
+        () => {
+          // Indoor / Low GPS signal fallback: retry with standard network accuracy
+          navigator.geolocation.getCurrentPosition(
+            async (pos2) => {
+              await resolveExactAddress(pos2.coords.latitude, pos2.coords.longitude);
+            },
+            () => {
+              // Final automatic IP-based city/area fallback if GPS is completely off
+              fallbackIPLocation();
+            },
+            { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+          );
         },
-        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+        { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
       );
+    }
+
+    async function resolveExactAddress(lat, lon) {
+      const input = document.getElementById('cityInput');
+      let exactAddress = "";
+
+      try {
+        const pRes = await fetch(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lon}`);
+        const pData = await pRes.json();
+        if (pData && pData.features && pData.features.length > 0) {
+          const p = pData.features[0].properties;
+          const parts = [p.name, p.street, p.district || p.suburb || p.locality, p.city || p.town, p.state]
+            .filter((v, i, a) => v && a.indexOf(v) === i);
+          if (parts.length > 0) exactAddress = parts.join(", ");
+        }
+      } catch (e) {}
+
+      if (!exactAddress) {
+        try {
+          const nRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`);
+          const nData = await nRes.json();
+          if (nData && nData.address) {
+            const a = nData.address;
+            const parts = [
+              a.amenity || a.building || a.college || a.school || a.road,
+              a.neighbourhood || a.suburb || a.residential,
+              a.city || a.town || a.state_district,
+              a.state
+            ].filter((v, i, a) => v && a.indexOf(v) === i);
+            exactAddress = parts.join(", ") || nData.display_name;
+          }
+        } catch (e) {}
+      }
+
+      if (!exactAddress) {
+        try {
+          const bRes = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
+          const bData = await bRes.json();
+          exactAddress = [bData.locality, bData.city, bData.principalSubdivision].filter(Boolean).join(", ");
+        } catch (e) {
+          exactAddress = `Lat ${lat.toFixed(4)}°N, Lon ${lon.toFixed(4)}°E`;
+        }
+      }
+
+      input.value = exactAddress;
+      fetchRealWeather(lat, lon, exactAddress);
+    }
+
+    async function fallbackIPLocation() {
+      const resultBox = document.getElementById('weatherResult');
+      const input = document.getElementById('cityInput');
+      try {
+        const res = await fetch('https://ipapi.co/json/');
+        const data = await res.json();
+        const label = `${data.city}, ${data.region}`;
+        input.value = label;
+        fetchRealWeather(data.latitude, data.longitude, label);
+      } catch (e) {
+        resultBox.innerHTML = "⚠️ Unable to detect location. Please select a State & Farming Hub above.";
+      }
     }
 
     async function fetchWeatherByName() {
@@ -636,7 +652,7 @@
         getLiveLocation();
         return;
       }
-      const cleanName = query.split("(")[0].trim();
+      const cleanName = query.split("(")[0].split(",")[0].trim();
       const resultBox = document.getElementById('weatherResult');
       resultBox.innerHTML = `🔍 Fetching live weather for ${cleanName}...`;
 
