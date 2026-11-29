@@ -256,12 +256,12 @@
       </div>
     </div>
 
-    <!-- TAB 4: MODULE 3 - LIVE GPS + MULTIPLE FARMING STATES & HUBS -->
+    <!-- TAB 4: MODULE 3 - EXACT LIVE GPS + MULTIPLE FARMING STATES & HUBS -->
     <div id="tab3" class="tab-section">
       <div class="card">
         <span class="badge">Module 3 • Live GPS & Farming Hubs</span>
         <h2>⛅ Live Location & Farming Hub Weather</h2>
-        <p class="desc">Detect your exact live GPS locality or select from 15+ Farming States and 90+ Major Agricultural Hubs & Villages.</p>
+        <p class="desc">Tap Live GPS to pinpoint your exact current landmark/locality & live weather, or choose from 15 Farming States & 65+ Agricultural Hubs.</p>
 
         <button class="btn-gps" onclick="getLiveLocation()">📍 Detect My Live Farm Location (GPS)</button>
 
@@ -288,12 +288,12 @@
           <option value="">-- Select Farming Village / Agri Hub --</option>
         </select>
 
-        <input type="text" id="cityInput" placeholder="Detected GPS Location or type any Village / City..." />
+        <input type="text" id="cityInput" placeholder="Exact GPS Location or type any Village / City..." />
 
         <button class="btn-primary" onclick="fetchWeatherByName()">🌦️ Get Live Weather & Crop Advisory</button>
 
         <div id="weatherResult" class="result-box">
-          Tap "Detect My Live Farm Location" or choose any State & Farming Hub above for real-time temperature, humidity, and spray advisory.
+          Tap "Detect My Live Farm Location (GPS)" above to automatically detect your exact landmark/area and live temperature, humidity & spray advisory.
         </div>
 
         <button class="btn-listen" onclick="speakText('weatherResult')">🔊 Listen</button>
@@ -423,11 +423,11 @@
   </script>
   <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
-  <!-- App Logic + Accurate Live GPS + 90+ Farming Hubs + Live Weather -->
+  <!-- App Logic + Zomato/Flipkart Exact Live GPS + 65+ Farming Hubs + Live Weather -->
   <script>
     let currentImageData = "";
 
-    // Comprehensive Farming States -> Multiple Villages & Agri Hubs Database
+    // 15 Farming States -> Multiple Villages & Agri Hubs Database
     const stateVillages = {
       "Maharashtra": [
         { name: "Lasalgaon, Nashik (Asia's Biggest Onion Hub)", lat: 20.1436, lon: 74.2396 },
@@ -498,7 +498,7 @@
       "Haryana": [
         { name: "Karnal / Taraori (Basmati Rice Research Hub)", lat: 29.6857, lon: 76.9905 },
         { name: "Hisar / Sirsa (Cotton, Mustard & Citrus Belt)", lat: 29.1492, lon: 75.7217 },
-        { name: "Azadpur / Sonipat Border (Mushroom & Baby Corn)", lat: 28.9931, lon: 77.0151 },
+        { name: "Sonipat Border (Mushroom & Baby Corn Hub)", lat: 28.9931, lon: 77.0151 },
         { name: "Kurukshetra (Sunflower, Potato & Paddy)", lat: 29.9695, lon: 76.8783 }
       ],
       "West Bengal": [
@@ -555,7 +555,7 @@
       }
     }
 
-    // Accurate Live GPS + Exact Area/City Name + Real Weather
+    // Zomato / Flipkart Style Exact Building, Landmark, Sector & Area Live Location
     function getLiveLocation() {
       const resultBox = document.getElementById('weatherResult');
       const input = document.getElementById('cityInput');
@@ -564,35 +564,69 @@
         resultBox.innerHTML = "⚠️ GPS is not supported on this browser.";
         return;
       }
-      resultBox.innerHTML = "📡 Detecting exact live farm location & real-time weather...";
+      resultBox.innerHTML = "📡 Pinpointing exact building, landmark & live weather...";
 
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
           const lat = pos.coords.latitude;
           const lon = pos.coords.longitude;
-          let placeName = `Lat ${lat.toFixed(4)}°N, Lon ${lon.toFixed(4)}°E`;
+          let exactAddress = "";
 
+          // 1. Primary: Photon (Komoot/OSM) - Best for exact College, Building, Sector & Street names
           try {
-            const geoRes = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
-            const geoData = await geoRes.json();
-            const area = geoData.locality || "";
-            const city = geoData.city || geoData.principalSubdivision || "";
-            const state = geoData.principalSubdivision || "";
-            const parts = [area, city, state].filter((v, i, a) => v && a.indexOf(v) === i);
-            if (parts.length > 0) {
-              placeName = parts.join(", ");
+            const pRes = await fetch(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lon}`);
+            const pData = await pRes.json();
+            if (pData && pData.features && pData.features.length > 0) {
+              const p = pData.features[0].properties;
+              const parts = [
+                p.name,
+                p.street,
+                p.district || p.suburb || p.locality,
+                p.city || p.town || p.county,
+                p.state
+              ].filter((v, i, a) => v && a.indexOf(v) === i);
+              if (parts.length > 0) {
+                exactAddress = parts.join(", ");
+              }
             }
-          } catch (e) {
-            console.log("Geocoding fallback");
+          } catch (e) {}
+
+          // 2. Fallback: Nominatim Zoom-18 Detailed Address
+          if (!exactAddress) {
+            try {
+              const nRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`);
+              const nData = await nRes.json();
+              if (nData && nData.address) {
+                const a = nData.address;
+                const parts = [
+                  a.amenity || a.building || a.college || a.school || a.road,
+                  a.neighbourhood || a.suburb || a.residential,
+                  a.city || a.town || a.state_district,
+                  a.state
+                ].filter((v, i, a) => v && a.indexOf(v) === i);
+                exactAddress = parts.join(", ") || nData.display_name;
+              }
+            } catch (e) {}
           }
 
-          input.value = placeName;
-          fetchRealWeather(lat, lon, `${placeName} (${lat.toFixed(4)}°N, ${lon.toFixed(4)}°E)`);
+          // 3. Final Fallback: BigDataCloud
+          if (!exactAddress) {
+            try {
+              const bRes = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
+              const bData = await bRes.json();
+              exactAddress = [bData.locality, bData.city, bData.principalSubdivision].filter(Boolean).join(", ");
+            } catch (e) {
+              exactAddress = `Lat ${lat.toFixed(5)}°N, Lon ${lon.toFixed(5)}°E`;
+            }
+          }
+
+          input.value = exactAddress;
+          fetchRealWeather(lat, lon, exactAddress);
         },
         (err) => {
-          resultBox.innerHTML = "⚠️ Location access blocked. Please enable Location/GPS in browser settings or select a State & Farming Hub above.";
+          resultBox.innerHTML = "⚠️ Please turn ON Mobile GPS & allow Location permission in Chrome settings.";
         },
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
       );
     }
 
@@ -643,7 +677,7 @@
         }
 
         resultBox.innerHTML = `
-          <strong>📍 Verified Location:</strong> ${label}<br>
+          <strong>📍 Exact Live Location:</strong> ${label}<br>
           🌡️ <strong>Live Temperature:</strong> ${temp}°C<br>
           💧 <strong>Humidity:</strong> ${humidity}% &nbsp;|&nbsp; 💨 <strong>Wind:</strong> ${wind} km/h<br>
           🚜 <strong>AI Farm Advisory:</strong> ${sprayAdvice}
