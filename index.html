@@ -171,7 +171,19 @@
       background: #f9fbe7;
       margin-bottom: 10px;
     }
-    .preview-box img { max-width: 100%; max-height: 210px; border-radius: 10px; display: none; margin: 8px auto; }
+    .dual-upload-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dual-upload-btns .btn {
+      flex: 1;
+      min-width: 135px;
+      margin-top: 0;
+      font-size: 0.83rem;
+      padding: 10px 10px;
+    }
+    .preview-box img { max-width: 100%; max-height: 210px; border-radius: 10px; display: none; margin: 10px auto 0; }
     .result-box {
       background: #e8f5e9;
       border-left: 4px solid var(--primary);
@@ -339,8 +351,15 @@
         </div>
 
         <div class="preview-box">
-          <input type="file" id="leafInput" accept="image/*" capture="environment" onchange="previewLeaf(event)" style="display:none;" />
-          <button class="btn btn-outline" onclick="document.getElementById('leafInput').click()">📷 <span data-i18n="btnPhoto">Click / Upload Leaf Photo</span></button>
+          <!-- Camera Input -->
+          <input type="file" id="leafCameraInput" accept="image/*" capture="environment" onchange="previewLeaf(event)" style="display:none;" />
+          <!-- Gallery / File Upload Input (NO capture attribute so gallery opens directly) -->
+          <input type="file" id="leafGalleryInput" accept="image/*" onchange="previewLeaf(event)" style="display:none;" />
+          
+          <div class="dual-upload-btns">
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('leafCameraInput').click()">📷 <span data-i18n="btnCamera">Click Photo (Camera)</span></button>
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('leafGalleryInput').click()">🖼️ <span data-i18n="btnGallery">Upload Photo</span></button>
+          </div>
           <img id="leafPreview" alt="Leaf Preview" />
         </div>
 
@@ -476,7 +495,8 @@
         optRice: 'Paddy / Rice Leaf',
         optCotton: 'Cotton Leaf',
         optMango: 'Mango / Fruit Leaf',
-        btnPhoto: 'Click / Upload Leaf Photo',
+        btnCamera: 'Click Photo (Camera)',
+        btnGallery: 'Upload Photo',
         btnAnalyze: 'Identify Leaf & Diagnose Health',
         storeTitle: 'Affordable Seeds & Fertilizer Finder',
         storeDesc: 'Compare government subsidized rates and online sale discounts for seeds and fertilizers.',
@@ -544,7 +564,8 @@
         optRice: 'धान का पत्ता',
         optCotton: 'कपास का पत्ता',
         optMango: 'आम / फल का पत्ता',
-        btnPhoto: 'पत्ते की फोटो लें / अपलोड करें',
+        btnCamera: 'कैमरा से फोटो लें',
+        btnGallery: 'गैलरी से अपलोड करें',
         btnAnalyze: 'पत्ते का नाम और बीमारी जांचें',
         storeTitle: 'सस्ता बीज और खाद फाइंडर',
         storeDesc: 'सरकारी सब्सिडी रेट और ऑनलाइन सेल पर सस्ते बीज और खाद कहां मिलेंगे, देखें।',
@@ -612,7 +633,8 @@
         optRice: 'भाताचे पान',
         optCotton: 'कापसाचे पान',
         optMango: 'आंब्याचे पान',
-        btnPhoto: 'पानाचा फोटो काढा / अपलोड करा',
+        btnCamera: 'कॅमेऱ्याने फोटो काढा',
+        btnGallery: 'गॅलरीतून अपलोड करा',
         btnAnalyze: 'पानाचे नाव आणि रोग तपासा',
         storeTitle: 'स्वस्त बियाणे आणि खत शोधक',
         storeDesc: 'सरकारी अनुदान दरात आणि ऑनलाइन सेलमध्ये स्वस्त बियाणे व खत कुठे मिळेल ते पहा.',
@@ -657,7 +679,6 @@
       }
     };
 
-    // Add full native pack fallback for remaining 8 Indian languages so every button & card translates cleanly
     const extraLangs = {
       gu: {
         voice: 'gu-IN', appTitle: 'કૃષિ AI કનેક્ટ', appSub: 'પ્રિસિઝન ફાર્મિંગ 4.0 • સ્માર્ટ કિસાન સહાયક', btnGps: 'લાઈવ GPS',
@@ -665,7 +686,7 @@
         tabScan: 'પાન અને રોગ AI', tabStore: 'સસ્તા બિયારણ અને ખાતર', tabDrone: 'ડ્રોન અને સિંચાઈ', tabSchemes: 'સરકારી યોજનાઓ', tabMarket: 'સીધું બજાર', tabHistory: 'એલર્ટ અને હિસ્ટ્રી',
         scanTitle: 'પાન ઓળખ અને પ્લાન્ટ ડોક્ટર', scanDesc: 'પાનનો ફોટો પાડો. AI તરત જ પાનનું નામ, આરોગ્ય અને રોગનો ઉપાય જણાવશે.',
         selectCropLabel: 'પાક / પાન પસંદ કરો:', optAuto: 'ફોટો પરથી પાન ઓળખો (AI સ્કેન)', optTomato: 'ટામેટાનું પાન', optWheat: 'ઘઉંનું પાન', optRice: 'ડાંગરનું પાન', optCotton: 'કપાસનું પાન', optMango: 'કેરીનું પાન',
-        btnPhoto: 'પાનનો ફોટો લો / અપલોડ કરો', btnAnalyze: 'પાનનું નામ અને રોગ તપાસો',
+        btnCamera: 'કેમેરાથી ફોટો લો', btnGallery: 'ગેલેરીમાંથી અપલોડ કરો', btnAnalyze: 'પાનનું નામ અને રોગ તપાસો',
         storeTitle: 'સસ્તા બિયારણ અને ખાતર શોધક', storeDesc: 'સરકારી સબસિડી દર અને ઓનલાઈન સેલમાં સસ્તા બિયારણ અને ખાતર ક્યાં મળશે તે જુઓ.',
         filterLabel: 'શું ખરીદવું છે? (ફિલ્ટર):', optAllStore: 'બધું (બિયારણ + ખાતર + સેલ ઓફર)', optFert: 'સબસિડીવાળા ખાતર (યુરિયા, ડીએપી)', optSeeds: 'હાઇબ્રિડ બિયારણ (સેલ ઓફર)',
         btnNearbyCenter: 'મારા લાઈવ લોકેશન નજીક સસ્તું કૃષિ કેન્દ્ર શોધો', btnOpenStore: 'સ્ટોર ખોલો', btnListen: 'સાંભળો',
@@ -682,7 +703,7 @@
         tabScan: 'ਪੱਤਾ ਤੇ ਰੋਗ AI', tabStore: 'ਸਸਤਾ ਬੀਜ ਤੇ ਖਾਦ', tabDrone: 'ਡਰੋਨ ਤੇ ਸਿੰਚਾਈ', tabSchemes: 'ਸਰਕਾਰੀ ਸਕੀਮਾਂ', tabMarket: 'ਸਿੱਧੀ ਮੰਡੀ', tabHistory: 'ਅਲਰਟ ਤੇ ਹਿਸਟਰੀ',
         scanTitle: 'ਪੱਤਾ ਪਛਾਣ ਤੇ ਪਲਾਂਟ ਡਾਕਟਰ', scanDesc: 'ਪੱਤੇ ਦੀ ਫੋਟੋ ਖਿੱਚੋ। AI ਤੁਰੰਤ ਪੱਤੇ ਦਾ ਨਾਮ ਅਤੇ ਬਿਮਾਰੀ ਦਾ ਇਲਾਜ ਦੱਸੇਗਾ।',
         selectCropLabel: 'ਫਸਲ / ਪੱਤਾ ਚੁਣੋ:', optAuto: 'ਫੋਟੋ ਤੋਂ ਪੱਤਾ ਪਛਾਣੋ (AI ਸਕੈਨ)', optTomato: 'ਟਮਾਟਰ ਦਾ ਪੱਤਾ', optWheat: 'ਕਣਕ ਦਾ ਪੱਤਾ', optRice: 'ਝੋਨੇ ਦਾ ਪੱਤਾ', optCotton: 'ਨਰਮੇ ਦਾ ਪੱਤਾ', optMango: 'ਅੰਬ ਦਾ ਪੱਤਾ',
-        btnPhoto: 'ਪੱਤੇ ਦੀ ਫੋਟੋ ਲਓ / ਅਪਲੋਡ ਕਰੋ', btnAnalyze: 'ਪੱਤੇ ਦਾ ਨਾਮ ਅਤੇ ਬਿਮਾਰੀ ਜਾਂਚੋ',
+        btnCamera: 'ਕੈਮਰੇ ਨਾਲ ਫੋਟੋ ਲਓ', btnGallery: 'ਗੈਲਰੀ ਤੋਂ ਅਪਲੋਡ ਕਰੋ', btnAnalyze: 'ਪੱਤੇ ਦਾ ਨਾਮ ਅਤੇ ਬਿਮਾਰੀ ਜਾਂਚੋ',
         storeTitle: 'ਸਸਤਾ ਬੀਜ ਅਤੇ ਖਾਦ ਫਾਈਂਡਰ', storeDesc: 'ਸਰਕਾਰੀ ਸਬਸਿਡੀ ਅਤੇ ਆਨਲਾਈਨ ਸੇਲ ਵਿੱਚ ਸਸਤੇ ਬੀਜ ਅਤੇ ਖਾਦ ਲੱਭੋ।',
         filterLabel: 'ਕੀ ਖਰੀਦਣਾ ਹੈ? (ਫਿਲਟਰ):', optAllStore: 'ਸਭ (ਬੀਜ + ਖਾਦ + ਸੇਲ ਆਫਰ)', optFert: 'ਸਬਸਿਡੀ ਵਾਲੀ ਖਾਦ (ਯੂਰੀਆ, ਡੀਏਪੀ)', optSeeds: 'ਹਾਈਬ੍ਰਿਡ ਬੀਜ (ਸੇਲ ਆਫਰ)',
         btnNearbyCenter: 'ਮੇਰੀ ਲਾਈਵ ਲੋਕੇਸ਼ਨ ਨੇੜੇ ਸਸਤਾ ਖੇਤੀ ਕੇਂਦਰ ਲੱਭੋ', btnOpenStore: 'ਸਟੋਰ ਖੋਲ੍ਹੋ', btnListen: 'ਸੁਣੋ',
@@ -695,19 +716,17 @@
       }
     };
 
-    // Merge extra languages with English store/scheme lists if regional store list isn't overridden
     Object.keys(extraLangs).forEach(k => {
       langConfig[k] = { ...langConfig.en, ...extraLangs[k] };
     });
 
-    // Add Bengali, Tamil, Telugu, Kannada, Malayalam, Odia cleanly
     const southEastLangs = {
-      bn: { voice: 'bn-IN', appTitle: 'কৃষি AI কানেক্ট', appSub: 'স্মার্ট কৃষক সহায়ক', btnGps: 'লাইভ GPS', tabScan: 'পাতা ও রোগ AI', tabStore: 'সস্তা বীজ ও সার', tabDrone: 'ড্রোন ও সেচ', tabSchemes: 'সরকারি প্রকল্প', tabMarket: 'সরাসরি বাজার', tabHistory: 'অ্যালার্ট', scanTitle: 'পাতা শনাক্তকরণ ও প্ল্যান্ট ডক্টর', btnPhoto: 'পাতার ছবি তুলুন', btnAnalyze: 'পাতা পরীক্ষা করুন', storeTitle: 'সস্তা বীজ ও সার সন্ধানকারী', btnNearbyCenter: 'কাছের সস্তা কৃষি কেন্দ্র খুঁজুন', btnOpenStore: 'স্টোর খুলুন', btnListen: 'শুনুন', voiceTitle: 'কথা বলে জিজ্ঞাসা করুন', voiceSub: 'মাইক টিপুন: "সস্তা সার", "পাতা পরীক্ষা", "আবহাওয়া"...', btnStop: 'থামুন', greetVoice: 'নমস্কার কৃষক বন্ধু! আপনি কথা বলে পাতার রোগ বা সস্তা সারের বিষয়ে জানতে পারেন।' },
-      ta: { voice: 'ta-IN', appTitle: 'கிருஷி AI கனெக்ட்', appSub: 'ஸ்மார்ட் விவசாய உதவியாளர்', btnGps: 'நேரடி GPS', tabScan: 'இலை & நோய் AI', tabStore: 'மலிவு விதை & உரம்', tabDrone: 'ட்ரோன் & நீர்ப்பாசனம்', tabSchemes: 'அரசு திட்டங்கள்', tabMarket: 'நேரடி சந்தை', tabHistory: 'வரலாறு', scanTitle: 'இலை அடையாளம் & பயிர் மருத்துவர்', btnPhoto: 'இலை புகைப்படம் எடுக்கவும்', btnAnalyze: 'இலையை ஆய்வு செய்', storeTitle: 'மலிவு விதை மற்றும் உரம்', btnNearbyCenter: 'அருகிலுள்ள மலிவு வேளாண் மையத்தைக் கண்டறியவும்', btnOpenStore: 'திற', btnListen: 'கேள்', voiceTitle: 'பேசி கேளுங்கள் (Voice AI)', voiceSub: 'மைக்கை அழுத்தவும்: "மலிவு உரம்", "இலை ஆய்வு", "வானிலை"...', btnStop: 'நிறுத்து', greetVoice: 'வணக்கம் விவசாய நண்பரே! நீங்கள் பேசி இலை நோய் அல்லது உரம் பற்றி கேட்கலாம்.' },
-      te: { voice: 'te-IN', appTitle: 'కృషి AI కనెక్ట్', appSub: 'స్మార్ట్ రైతు సహాయకుడు', btnGps: 'లైవ్ GPS', tabScan: 'ఆకు & వ్యాధి AI', tabStore: 'చౌక విత్తనాలు & ఎరువులు', tabDrone: 'డ్రోన్ & నీటిపారుదల', tabSchemes: 'ప్రభుత్వ పథకాలు', tabMarket: 'నేరుగా మార్కెట్', tabHistory: 'హిస్టరీ', scanTitle: 'ఆకు గుర్తింపు & పంట డాక్టర్', btnPhoto: 'ఆకు ఫోటో తీయండి', btnAnalyze: 'ఆకును పరీక్షించండి', storeTitle: 'చౌక విత్తనాలు & ఎరువుల ఫైండర్', btnNearbyCenter: 'సమీపంలోని చౌక వ్యవసాయ కేంద్రాన్ని కనుగొనండి', btnOpenStore: 'తెరవండి', btnListen: 'వినండి', voiceTitle: 'మాట్లాడి అడగండి (Voice AI)', voiceSub: 'మైక్ నొక్కండి: "చౌక యూరియా", "ఆకు పరీక్ష", "వాతావరణం"...', btnStop: 'ఆపు', greetVoice: 'నమస్కారం రైతు సోదరా! మీరు మాట్లాడి ఆకు వ్యాధి లేదా ఎరువుల గురించి అడగవచ్చు.' },
-      kn: { voice: 'kn-IN', appTitle: 'ಕೃಷಿ AI ಕನೆಕ್ಟ್', appSub: 'ಸ್ಮಾರ್ಟ್ ರೈತ ಸಹಾಯಕ', btnGps: 'ಲೈವ್ GPS', tabScan: 'ಎಲೆ & ರೋಗ AI', tabStore: 'ಅಗ್ಗದ ಬೀಜ & ಗೊಬ್ಬರ', tabDrone: 'ಡ್ರೋನ್ & ನೀರಾವರಿ', tabSchemes: 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು', tabMarket: 'ನೇರ ಮಾರುಕಟ್ಟೆ', tabHistory: 'ಇತಿಹಾಸ', scanTitle: 'ಎಲೆ ಗುರುತಿಸುವಿಕೆ & ಸಸ್ಯ ವೈದ್ಯ', btnPhoto: 'ಎಲೆಯ ಫೋಟೋ ತೆಗೆಯಿರಿ', btnAnalyze: 'ಎಲೆಯನ್ನು ಪರೀಕ್ಷಿಸಿ', storeTitle: 'ಅಗ್ಗದ ಬೀಜ ಮತ್ತು ಗೊಬ್ಬರ', btnNearbyCenter: 'ಹತ್ತಿರದ ಅಗ್ಗದ ಕೃಷಿ ಕೇಂದ್ರವನ್ನು ಹುಡುಕಿ', btnOpenStore: 'ತೆರೆಯಿರಿ', btnListen: 'ಕೇಳಿ', voiceTitle: 'ಮಾತನಾಡಿ ಕೇಳಿ (Voice AI)', voiceSub: 'ಮೈಕ್ ಒತ್ತಿ: "ಅಗ್ಗದ ಯೂರಿಯಾ", "ಎಲೆ ಪರೀಕ್ಷೆ", "ಹವಾಮಾನ"...', btnStop: 'ನಿಲ್ಲಿಸಿ', greetVoice: 'ನಮಸ್ಕಾರ ರೈತ ಬಾಂಧವರೇ! ನೀವು ಮಾತನಾಡಿ ಎಲೆಯ ರೋಗ ಅಥವಾ ಗೊಬ್ಬರದ ಬಗ್ಗೆ ಕೇಳಬಹುದು.' },
-      ml: { voice: 'ml-IN', appTitle: 'കൃഷി AI കണക്ട്', appSub: 'സ്മാർട്ട് കർഷക സഹായി', btnGps: 'ലൈവ് GPS', tabScan: 'ഇല & രോഗം AI', tabStore: 'വിലകുറഞ്ഞ വിത്ത് & വളം', tabDrone: 'ഡ്രോൺ & ജലസേചനം', tabSchemes: 'സർക്കാർ പദ്ധതികൾ', tabMarket: 'നേരിട്ടുള്ള വിപണി', tabHistory: 'ഹിസ്റ്ററി', scanTitle: 'ഇല തിരിച്ചറിയൽ & പ്ലാന്റ് ഡോക്ടർ', btnPhoto: 'ഇലയുടെ ഫോട്ടോ എടുക്കുക', btnAnalyze: 'ഇല പരിശോധിക്കുക', storeTitle: 'വിലകുറഞ്ഞ വിത്തും വളവും', btnNearbyCenter: 'അടുത്തുള്ള കാർഷിക കേന്ദ്രം കണ്ടെത്തുക', btnOpenStore: 'തുറക്കുക', btnListen: 'കേൾക്കുക', voiceTitle: 'സംസാരിച്ച് ചോദിക്കുക (Voice AI)', voiceSub: 'മൈക്ക് അമർത്തുക: "വളം", "ഇല പരിശോധന", "കാലാവസ്ഥ"...', btnStop: 'നിർത്തുക', greetVoice: 'നമസ്കാരം കർഷക സുഹൃത്തേ! നിങ്ങൾക്ക് സംസാരിച്ച് ഇല രോഗത്തെക്കുറിച്ചോ വളത്തെക്കുറിച്ചോ ചോദിക്കാം.' },
-      or: { voice: 'or-IN', appTitle: 'କୃଷି AI କନେକ୍ଟ', appSub: 'ସ୍ମାର୍ଟ କୃଷକ ସହାୟକ', btnGps: 'ଲାଇଭ୍ GPS', tabScan: 'ପତ୍ର ଓ ରୋଗ AI', tabStore: 'ଶସ୍ତା ବିହନ ଓ ସାର', tabDrone: 'ଡ୍ରୋନ୍ ଓ ଜଳସେଚନ', tabSchemes: 'ସରକାରୀ ଯୋଜନା', tabMarket: 'ସିଧା ମଣ୍ଡି', tabHistory: 'ଇତିହାସ', scanTitle: 'ପତ୍ର ଚିହ୍ନଟ ଏବଂ ପ୍ଲାଣ୍ଟ ଡାକ୍ତର', btnPhoto: 'ପତ୍ରର ଫଟୋ ନିଅନ୍ତୁ', btnAnalyze: 'ପତ୍ର ଯାଞ୍ଚ କରନ୍ତୁ', storeTitle: 'ଶସ୍ତା ବିହନ ଏବଂ ସାର ଫାଇଣ୍ଡର', btnNearbyCenter: 'ନିକଟସ୍ଥ ଶସ୍ତା କୃଷି କେନ୍ଦ୍ର ଖୋଜନ୍ତୁ', btnOpenStore: 'ଖୋଲନ୍ତୁ', btnListen: 'ଶୁଣନ୍ତୁ', voiceTitle: 'କହି ପଚାରନ୍ତୁ (Voice AI)', voiceSub: 'ମାଇକ୍ ଦବାନ୍ତୁ: "ଶସ୍ତା ସାର", "ପତ୍ର ଯାଞ୍ଚ", "ପାଣିପାଗ"...', btnStop: 'ବନ୍ଦ କରନ୍ତୁ', greetVoice: 'ନମସ୍କାର କୃଷକ ଭାଇ! ଆପଣ କହି ପତ୍ର ରୋଗ କିମ୍ବା ଶସ୍ତା ସାର ବିଷୟରେ ପଚାରିପାରିବେ।' }
+      bn: { voice: 'bn-IN', appTitle: 'কৃষি AI কানেক্ট', appSub: 'স্মার্ট কৃষক সহায়ক', btnGps: 'লাইভ GPS', tabScan: 'পাতা ও রোগ AI', tabStore: 'সস্তা বীজ ও সার', tabDrone: 'ড্রোন ও সেচ', tabSchemes: 'সরকারি প্রকল্প', tabMarket: 'সরাসরি বাজার', tabHistory: 'অ্যালার্ট', scanTitle: 'পাতা শনাক্তকরণ ও প্ল্যান্ট ডক্টর', btnCamera: 'ক্যামেরায় ছবি তুলুন', btnGallery: 'গ্যালারি থেকে আপলোড', btnAnalyze: 'পাতা পরীক্ষা করুন', storeTitle: 'সস্তা বীজ ও সার সন্ধানকারী', btnNearbyCenter: 'কাছের সস্তা কৃষি কেন্দ্র খুঁজুন', btnOpenStore: 'স্টোর খুলুন', btnListen: 'শুনুন', voiceTitle: 'কথা বলে জিজ্ঞাসা করুন', voiceSub: 'মাইক টিপুন: "সস্তা সার", "পাতা পরীক্ষা", "আবহাওয়া"...', btnStop: 'থামুন', greetVoice: 'নমস্কার কৃষক বন্ধু! আপনি কথা বলে পাতার রোগ বা সস্তা সারের বিষয়ে জানতে পারেন।' },
+      ta: { voice: 'ta-IN', appTitle: 'கிருஷி AI கனெக்ட்', appSub: 'ஸ்மார்ட் விவசாய உதவியாளர்', btnGps: 'நேரடி GPS', tabScan: 'இலை & நோய் AI', tabStore: 'மலிவு விதை & உரம்', tabDrone: 'ட்ரோன் & நீர்ப்பாசனம்', tabSchemes: 'அரசு திட்டங்கள்', tabMarket: 'நேரடி சந்தை', tabHistory: 'வரலாறு', scanTitle: 'இலை அடையாளம் & பயிர் மருத்துவர்', btnCamera: 'கேமரா புகைப்படம்', btnGallery: 'கேலரி பதிவேற்றம்', btnAnalyze: 'இலையை ஆய்வு செய்', storeTitle: 'மலிவு விதை மற்றும் உரம்', btnNearbyCenter: 'அருகிலுள்ள மலிவு வேளாண் மையத்தைக் கண்டறியவும்', btnOpenStore: 'திற', btnListen: 'கேள்', voiceTitle: 'பேசி கேளுங்கள் (Voice AI)', voiceSub: 'மைக்கை அழுத்தவும்: "மலிவு உரம்", "இலை ஆய்வு", "வானிலை"...', btnStop: 'நிறுத்து', greetVoice: 'வணக்கம் விவசாய நண்பரே! நீங்கள் பேசி இலை நோய் அல்லது உரம் பற்றி கேட்கலாம்.' },
+      te: { voice: 'te-IN', appTitle: 'కృషి AI కనెక్ట్', appSub: 'స్మార్ట్ రైతు సహాయకుడు', btnGps: 'లైవ్ GPS', tabScan: 'ఆకు & వ్యాధి AI', tabStore: 'చౌక విత్తనాలు & ఎరువులు', tabDrone: 'డ్రోన్ & నీటిపారుదల', tabSchemes: 'ప్రభుత్వ పథకాలు', tabMarket: 'నేరుగా మార్కెట్', tabHistory: 'హిస్టరీ', scanTitle: 'ఆకు గుర్తింపు & పంట డాక్టర్', btnCamera: 'కెమెరా ఫోటో', btnGallery: 'గ్యాలరీ అప్‌లోడ్', btnAnalyze: 'ఆకును పరీక్షించండి', storeTitle: 'చౌక విత్తనాలు & ఎరువుల ఫైండర్', btnNearbyCenter: 'సమీపంలోని చౌక వ్యవసాయ కేంద్రాన్ని కనుగొనండి', btnOpenStore: 'తెరవండి', btnListen: 'వినండి', voiceTitle: 'మాట్లాడి అడగండి (Voice AI)', voiceSub: 'మైక్ నొక్కండి: "చౌక యూరియా", "ఆకు పరీక్ష", "వాతావరణం"...', btnStop: 'ఆపు', greetVoice: 'నమస్కారం రైతు సోదరా! మీరు మాట్లాడి ఆకు వ్యాధి లేదా ఎరువుల గురించి అడగవచ్చు.' },
+      kn: { voice: 'kn-IN', appTitle: 'ಕೃಷಿ AI ಕನೆಕ್ಟ್', appSub: 'ಸ್ಮಾರ್ಟ್ ರೈತ ಸಹಾಯಕ', btnGps: 'ಲೈವ್ GPS', tabScan: 'ಎಲೆ & ರೋಗ AI', tabStore: 'ಅಗ್ಗದ ಬೀಜ & ಗೊಬ್ಬರ', tabDrone: 'ಡ್ರೋನ್ & ನೀರಾವರಿ', tabSchemes: 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು', tabMarket: 'ನೇರ ಮಾರುಕಟ್ಟೆ', tabHistory: 'ಇತಿಹಾಸ', scanTitle: 'ಎಲೆ ಗುರುತಿಸುವಿಕೆ & ಸಸ್ಯ ವೈದ್ಯ', btnCamera: 'ಕ್ಯಾಮೆರಾ ಫೋಟೋ', btnGallery: 'ಗ್ಯಾಲರಿ ಅಪ್‌ಲೋಡ್', btnAnalyze: 'ಎಲೆಯನ್ನು ಪರೀಕ್ಷಿಸಿ', storeTitle: 'ಅಗ್ಗದ ಬೀಜ ಮತ್ತು ಗೊಬ್ಬರ', btnNearbyCenter: 'ಹತ್ತಿರದ ಅಗ್ಗದ ಕೃಷಿ ಕೇಂದ್ರವನ್ನು ಹುಡುಕಿ', btnOpenStore: 'ತೆರೆಯಿರಿ', btnListen: 'ಕೇಳಿ', voiceTitle: 'ಮಾತನಾಡಿ ಕೇಳಿ (Voice AI)', voiceSub: 'ಮೈಕ್ ಒತ್ತಿ: "ಅಗ್ಗದ ಯೂರಿಯಾ", "ಎಲೆ ಪರೀಕ್ಷೆ", "ಹವಾಮಾನ"...', btnStop: 'ನಿಲ್ಲಿಸಿ', greetVoice: 'ನಮಸ್ಕಾರ ರೈತ ಬಾಂಧವರೇ! ನೀವು ಮಾತನಾಡಿ ಎಲೆಯ ರೋಗ ಅಥವಾ ಗೊಬ್ಬರದ ಬಗ್ಗೆ ಕೇಳಬಹುದು.' },
+      ml: { voice: 'ml-IN', appTitle: 'കൃഷി AI കണക്ട്', appSub: 'സ്മാർട്ട് കർഷക സഹായി', btnGps: 'ലൈവ് GPS', tabScan: 'ഇല & രോഗം AI', tabStore: 'വിലകുറഞ്ഞ വിത്ത് & വളം', tabDrone: 'ഡ്രോൺ & ജലസേചനം', tabSchemes: 'സർക്കാർ പദ്ധതികൾ', tabMarket: 'നേരിട്ടുള്ള വിപണി', tabHistory: 'ഹിസ്റ്ററി', scanTitle: 'ഇല തിരിച്ചറിയൽ & പ്ലാന്റ് ഡോക്ടർ', btnCamera: 'ക്യാമറ ഫോട്ടോ', btnGallery: 'ഗാലറി അപ്‌ലോഡ്', btnAnalyze: 'ഇല പരിശോധിക്കുക', storeTitle: 'വിലകുറഞ്ഞ വിത്തും വളവും', btnNearbyCenter: 'അടുത്തുള്ള കാർഷിക കേന്ദ്രം കണ്ടെത്തുക', btnOpenStore: 'തുറക്കുക', btnListen: 'കേൾക്കുക', voiceTitle: 'സംസാരിച്ച് ചോദിക്കുക (Voice AI)', voiceSub: 'മൈക്ക് അമർത്തുക: "വളം", "ഇല പരിശോധന", "കാലാവസ്ഥ"...', btnStop: 'നിർത്തുക', greetVoice: 'നമസ്കാരം കർഷക സുഹൃത്തേ! നിങ്ങൾക്ക് സംസാരിച്ച് ഇല രോഗത്തെക്കുറിച്ചോ വളത്തെക്കുറിച്ചോ ചോദിക്കാം.' },
+      or: { voice: 'or-IN', appTitle: 'କୃଷି AI କନେକ୍ଟ', appSub: 'ସ୍ମାର୍ଟ କୃଷକ ସହାୟକ', btnGps: 'ଲାଇଭ୍ GPS', tabScan: 'ପତ୍ର ଓ ରୋଗ AI', tabStore: 'ଶସ୍ତା ବିହନ ଓ ସାର', tabDrone: 'ଡ୍ରୋନ୍ ଓ ଜଳସେଚନ', tabSchemes: 'ସରକାରୀ ଯୋଜନା', tabMarket: 'ସିଧା ମଣ୍ଡି', tabHistory: 'ଇତିହାସ', scanTitle: 'ପତ୍ର ଚିହ୍ନଟ ଏବଂ ପ୍ଲାଣ୍ଟ ଡାକ୍ତର', btnCamera: 'କ୍ୟାମେରା ଫଟୋ', btnGallery: 'ଗ୍ୟାଲେରୀ ଅପଲୋଡ୍', btnAnalyze: 'ପତ୍ର ଯାଞ୍ଚ କରନ୍ତୁ', storeTitle: 'ଶସ୍ତା ବିହନ ଏବଂ ସାର ଫାଇଣ୍ଡର', btnNearbyCenter: 'ନିକଟସ୍ଥ ଶସ୍ତା କୃଷି କେନ୍ଦ୍ର ଖୋଜନ୍ତୁ', btnOpenStore: 'ଖୋଲନ୍ତୁ', btnListen: 'ଶୁଣନ୍ତୁ', voiceTitle: 'କହି ପଚାରନ୍ତୁ (Voice AI)', voiceSub: 'ମାଇକ୍ ଦବାନ୍ତୁ: "ଶସ୍ତା ସାର", "ପତ୍ର ଯାଞ୍ଚ", "ପାଣିପାଗ"...', btnStop: 'ବନ୍ଦ କରନ୍ତୁ', greetVoice: 'ନମସ୍କାର କୃଷକ ଭାଇ! ଆପଣ କହି ପତ୍ର ରୋଗ କିମ୍ବା ଶସ୍ତା ସାର ବିଷୟରେ ପଚାରିପାରିବେ।' }
     };
     Object.keys(southEastLangs).forEach(k => {
       langConfig[k] = { ...langConfig.en, ...southEastLangs[k] };
