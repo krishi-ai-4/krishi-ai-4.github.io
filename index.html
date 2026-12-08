@@ -15,12 +15,10 @@
       --muted: #546e5a;
       --border: #c8e6c9;
       --danger: #c62828;
-      --info: #0277bd;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 95px; }
 
-    /* Header */
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #fff;
@@ -45,7 +43,6 @@
       cursor: pointer;
     }
 
-    /* Live Location & Weather Bar */
     .location-bar {
       background: #e8f5e9;
       border-bottom: 1px solid var(--border);
@@ -69,7 +66,6 @@
       align-items: center;
       gap: 4px;
     }
-    .btn-gps:active { transform: scale(0.97); }
     .hub-selectors { display: flex; gap: 6px; flex-wrap: wrap; }
     .hub-selectors select {
       flex: 1;
@@ -94,7 +90,6 @@
       gap: 6px;
     }
 
-    /* Navigation Tabs */
     .nav-tabs {
       display: flex;
       overflow-x: auto;
@@ -115,7 +110,6 @@
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: 0.2s;
     }
     .tab-btn.active {
       background: var(--primary);
@@ -123,7 +117,6 @@
       border-color: var(--primary);
     }
 
-    /* Main Container & Cards */
     main { padding: 14px; max-width: 720px; margin: 0 auto; }
     .tab-section { display: none; animation: fadeIn 0.25s ease; }
     .tab-section.active { display: block; }
@@ -140,7 +133,6 @@
     .card h2 { font-size: 1.05rem; color: var(--primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
     .card p { font-size: 0.88rem; line-height: 1.45; color: var(--muted); margin-bottom: 10px; }
 
-    /* Buttons & Inputs */
     .btn {
       background: var(--primary-light);
       color: #fff;
@@ -171,7 +163,6 @@
       background: #fafafa;
     }
 
-    /* Leaf Scanner Preview */
     .preview-box {
       border: 2px dashed var(--primary-light);
       border-radius: 12px;
@@ -201,7 +192,6 @@
     }
     .badge-sale { background: #ffe0b2; color: #e65100; }
 
-    /* Store & Schemes Grid */
     .item-card {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -213,7 +203,6 @@
     .item-title { font-weight: 700; font-size: 0.94rem; color: var(--primary); }
     .item-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 
-    /* Floating Google-Style Voice Assistant */
     .voice-dock {
       position: fixed;
       bottom: 14px;
@@ -246,10 +235,7 @@
       justify-content: center;
       box-shadow: 0 2px 8px rgba(46,125,50,0.4);
     }
-    .mic-btn.listening {
-      background: var(--danger);
-      animation: pulse 1.1s infinite;
-    }
+    .mic-btn.listening { background: var(--danger); animation: pulse 1.1s infinite; }
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(198,40,40,0.6); }
       70% { box-shadow: 0 0 0 12px rgba(198,40,40,0); }
@@ -277,12 +263,12 @@
     <div class="header-top">
       <div class="brand">
         <h1>🌱 <span data-i18n="appTitle">Krishi AI Connect</span></h1>
-        <p data-i18n="appSub">Precision Farming 4.0 • Smart Kisan Assistant</p>
+        <p data-i18n="appSub">Precision Farming 4.0 • Smart Farmer Assistant</p>
       </div>
       <select id="langSelect" class="lang-select" onchange="changeLanguage()">
+        <option value="en" selected>English</option>
         <option value="hi">हिंदी (Hindi)</option>
         <option value="mr">मराठी (Marathi)</option>
-        <option value="en">English</option>
         <option value="gu">ગુજરાતી (Gujarati)</option>
         <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
         <option value="bn">বাংলা (Bengali)</option>
@@ -303,11 +289,11 @@
     </div>
     <div class="hub-selectors">
       <select id="stateSelect" onchange="updateHubs()">
-        <option value="mh">Maharashtra (महाराष्ट्र)</option>
-        <option value="pb">Punjab (पंजाब)</option>
-        <option value="up">Uttar Pradesh (उत्तर प्रदेश)</option>
-        <option value="gj">Gujarat (गुजरात)</option>
-        <option value="mp">Madhya Pradesh (मध्य प्रदेश)</option>
+        <option value="mh">Maharashtra</option>
+        <option value="pb">Punjab</option>
+        <option value="up">Uttar Pradesh</option>
+        <option value="gj">Gujarat</option>
+        <option value="mp">Madhya Pradesh</option>
       </select>
       <select id="hubSelect" onchange="selectHubLocation()">
         <option value="Airoli / Thane Agri Hub">Airoli / Thane Agri Hub</option>
@@ -316,20 +302,20 @@
         <option value="Nagpur Orange Mandi Hub">Nagpur Orange Mandi Hub</option>
       </select>
     </div>
-    <div class="weather-pill" id="weatherBar">
-      <span>🌡️ Temp: <strong id="wTemp">29°C</strong></span>
-      <span>💧 Humidity: <strong id="wHum">64%</strong></span>
-      <span>🌤️ Advice: <strong id="wAdvice">Good for spraying</strong></span>
+    <div class="weather-pill">
+      <span>🌡️ <span data-i18n="lblTemp">Temp</span>: <strong id="wTemp">29°C</strong></span>
+      <span>💧 <span data-i18n="lblHum">Humidity</span>: <strong id="wHum">64%</strong></span>
+      <span>🌤️ <span data-i18n="lblAdvice">Advice</span>: <strong id="wAdvice" data-i18n="adviceGood">Ideal for leaf spray</strong></span>
     </div>
   </section>
 
   <!-- Navigation Tabs -->
   <nav class="nav-tabs">
     <button class="tab-btn active" onclick="openTab('tabScan', this)">🌿 <span data-i18n="tabScan">Leaf & Disease AI</span></button>
-    <button class="tab-btn" onclick="openTab('tabStore', this)">🛒 <span data-i18n="tabStore">Sasta Seeds & Khad</span></button>
+    <button class="tab-btn" onclick="openTab('tabStore', this)">🛒 <span data-i18n="tabStore">Affordable Seeds & Fertilizers</span></button>
     <button class="tab-btn" onclick="openTab('tabDrone', this)">🚁 <span data-i18n="tabDrone">Drone & Irrigation</span></button>
     <button class="tab-btn" onclick="openTab('tabSchemes', this)">🏛️ <span data-i18n="tabSchemes">Govt Schemes</span></button>
-    <button class="tab-btn" onclick="openTab('tabMarket', this)">🤝 <span data-i18n="tabMarket">Mandi Market</span></button>
+    <button class="tab-btn" onclick="openTab('tabMarket', this)">🤝 <span data-i18n="tabMarket">Direct Market</span></button>
     <button class="tab-btn" onclick="openTab('tabHistory', this)">🔔 <span data-i18n="tabHistory">Alerts & History</span></button>
   </nav>
 
@@ -338,17 +324,17 @@
     <section id="tabScan" class="tab-section active">
       <div class="card">
         <h2>🌿 <span data-i18n="scanTitle">Leaf Identifier & Plant Doctor</span></h2>
-        <p data-i18n="scanDesc">Patte (leaf) ki photo khichein ya gallery se chunein. AI turant patte ka naam, health status aur bimari ka ilaj batayega.</p>
+        <p data-i18n="scanDesc">Capture or upload a leaf photo. AI instantly identifies the leaf name, health status, and treatment.</p>
         
         <div class="input-group">
-          <label data-i18n="selectCropLabel">Fasal / Patta Chunein (Optional Auto-Detect):</label>
+          <label data-i18n="selectCropLabel">Select Crop / Leaf (Optional Auto-Detect):</label>
           <select id="cropHint">
-            <option value="auto">Auto-Detect Leaf from Photo (AI Scan)</option>
-            <option value="tomato">Tomato Leaf (टमाटर का पत्ता)</option>
-            <option value="wheat">Wheat Leaf (गेहूं का पत्ता)</option>
-            <option value="rice">Paddy / Rice Leaf (धान का पत्ता)</option>
-            <option value="cotton">Cotton Leaf (कपास का पत्ता)</option>
-            <option value="mango">Mango / Guava Leaf (आम / अमरूद का पत्ता)</option>
+            <option value="auto" data-i18n="optAuto">Auto-Detect Leaf from Photo (AI Scan)</option>
+            <option value="tomato" data-i18n="optTomato">Tomato Leaf</option>
+            <option value="wheat" data-i18n="optWheat">Wheat Leaf</option>
+            <option value="rice" data-i18n="optRice">Paddy / Rice Leaf</option>
+            <option value="cotton" data-i18n="optCotton">Cotton Leaf</option>
+            <option value="mango" data-i18n="optMango">Mango / Fruit Leaf</option>
           </select>
         </div>
 
@@ -364,40 +350,40 @@
       </div>
     </section>
 
-    <!-- TAB 2: Sasta Seeds & Fertilizer Finder -->
+    <!-- TAB 2: Affordable Seeds & Fertilizer Finder -->
     <section id="tabStore" class="tab-section">
       <div class="card">
-        <h2>🛒 <span data-i18n="storeTitle">Sasta Seeds & Fertilizer Finder</span></h2>
-        <p data-i18n="storeDesc">Sarkari subsidy rate aur online sale par saste beej, Urea, DAP aur Nano Urea kahan milenge—ek click mein dekhein.</p>
+        <h2>🛒 <span data-i18n="storeTitle">Affordable Seeds & Fertilizer Finder</span></h2>
+        <p data-i18n="storeDesc">Compare government subsidized rates and online sale discounts for seeds and fertilizers.</p>
 
         <div class="input-group">
-          <label>Kya Kharidna Hai? (Filter):</label>
+          <label data-i18n="filterLabel">What do you want to buy? (Filter):</label>
           <select id="storeFilter" onchange="renderStore()">
-            <option value="all">All (Seeds + Fertilizers + Sale Deals)</option>
-            <option value="fertilizer">Subsidized Fertilizers (Urea, DAP, Nano Urea)</option>
-            <option value="seeds">Hybrid & Certified Seeds (Sale Offers)</option>
+            <option value="all" data-i18n="optAllStore">All (Seeds + Fertilizers + Sale Deals)</option>
+            <option value="fertilizer" data-i18n="optFert">Subsidized Fertilizers (Urea, DAP, Nano Urea)</option>
+            <option value="seeds" data-i18n="optSeeds">Hybrid & Certified Seeds (Sale Offers)</option>
           </select>
         </div>
 
         <button class="btn btn-accent" onclick="openNearbyKrishiKendra()" style="margin-bottom:12px;">
-          📍 Mere Live Location ke Paas Sasta Krishi Kendra Khojein
+          📍 <span data-i18n="btnNearbyCenter">Find Nearby Affordable Agri Center (Live GPS)</span>
         </button>
 
         <div id="storeList"></div>
       </div>
     </section>
 
-    <!-- TAB 3: Smart Irrigation & Drone Calculator (Job-Safe Framing) -->
+    <!-- TAB 3: Smart Irrigation & Drone Calculator -->
     <section id="tabDrone" class="tab-section">
       <div class="card">
         <h2>🚁 <span data-i18n="droneTitle">Smart Irrigation & Drone Savings</span></h2>
-        <p>Apni zameen (Acres) dalein aur dekhein smart drip irrigation aur Kisan Drone se kitne paani aur paise ki bachat hogi.</p>
+        <p data-i18n="droneDesc">Enter your farm area in acres to calculate water, fertilizer, and cost savings using smart drip irrigation and agri-drones.</p>
         
         <div class="input-group">
-          <label>Khet ka Area (Acres mein):</label>
+          <label data-i18n="acreLabel">Farm Area (in Acres):</label>
           <input type="number" id="acreInput" value="2" min="0.5" step="0.5" />
         </div>
-        <button class="btn" onclick="calculateSavings()">📊 Calculate Water & Cost Savings</button>
+        <button class="btn" onclick="calculateSavings()">📊 <span data-i18n="btnCalc">Calculate Water & Cost Savings</span></button>
 
         <div id="droneResult" class="result-box" style="display:block; margin-top:12px;"></div>
       </div>
@@ -406,8 +392,8 @@
     <!-- TAB 4: Government Schemes Awareness -->
     <section id="tabSchemes" class="tab-section">
       <div class="card">
-        <h2>🏛️ <span data-i18n="schemesTitle">Sarkari Kisan Yojanaen (2026)</span></h2>
-        <p>Har yojana ke saath speaker button dabakar apni bhasha mein poori jankari sunein.</p>
+        <h2>🏛️ <span data-i18n="schemesTitle">Government Farmer Schemes (2026)</span></h2>
+        <p data-i18n="schemesDesc">Tap the speaker button on any scheme to listen to full eligibility and benefits in your selected language.</p>
         <div id="schemesList"></div>
       </div>
     </section>
@@ -415,18 +401,18 @@
     <!-- TAB 5: Direct Farmer-to-Buyer Marketplace -->
     <section id="tabMarket" class="tab-section">
       <div class="card">
-        <h2>🤝 <span data-i18n="marketTitle">Direct Farmer-to-Buyer Mandi</span></h2>
-        <p>Beech ke dalal hatayein—apni fasal ka rate post karein ya seedha kharidaron se judein.</p>
+        <h2>🤝 <span data-i18n="marketTitle">Direct Farmer-to-Buyer Market</span></h2>
+        <p data-i18n="marketDesc">Eliminate middlemen—list your harvest price or connect directly with verified buyers.</p>
 
         <div class="input-group">
-          <label>Fasal ka Naam (Crop):</label>
+          <label data-i18n="cropNameLabel">Crop Name:</label>
           <input type="text" id="sellCrop" placeholder="e.g., Organic Tomato / Wheat" />
         </div>
         <div class="input-group">
-          <label>Quantity (Quintal) & Expected Price (₹/Quintal):</label>
+          <label data-i18n="qtyPriceLabel">Quantity (Quintal) & Expected Price (₹/Quintal):</label>
           <input type="text" id="sellPrice" placeholder="e.g., 10 Quintal @ ₹2,400/qtl" />
         </div>
-        <button class="btn" onclick="postCropListing()">➕ List My Crop in Live Mandi</button>
+        <button class="btn" onclick="postCropListing()">➕ <span data-i18n="btnListCrop">List My Crop in Live Market</span></button>
 
         <div id="marketList" style="margin-top:12px;"></div>
       </div>
@@ -435,41 +421,114 @@
     <!-- TAB 6: Alerts, Reminders & Offline History -->
     <section id="tabHistory" class="tab-section">
       <div class="card">
-        <h2>🔔 Smart Farming Reminders</h2>
+        <h2>🔔 <span data-i18n="remTitle">Smart Farming Reminders</span></h2>
         <div class="input-group">
-          <input type="text" id="reminderInput" placeholder="e.g., Kal subah 7 baje Nano Urea spray karna hai" />
-          <button class="btn btn-sm" onclick="addReminder()" style="margin-top:6px;">➕ Add Reminder</button>
+          <input type="text" id="reminderInput" placeholder="e.g., Spray Nano Urea tomorrow at 7:00 AM" />
+          <button class="btn btn-sm" onclick="addReminder()" style="margin-top:6px;">➕ <span data-i18n="btnAddRem">Add Reminder</span></button>
         </div>
         <div id="reminderList"></div>
       </div>
 
       <div class="card">
-        <h2>🕒 Offline Leaf Scan History</h2>
-        <p>Bina internet ke bhi aapke purane leaf scans yahan safe rehte hain.</p>
+        <h2>🕒 <span data-i18n="histTitle">Offline Leaf Scan History</span></h2>
+        <p data-i18n="histDesc">Your scanned leaf reports stay saved offline on this device.</p>
         <div id="historyList"></div>
-        <button class="btn btn-outline btn-sm" onclick="clearHistory()">🗑️ Clear History</button>
+        <button class="btn btn-outline btn-sm" onclick="clearHistory()">🗑️ <span data-i18n="btnClearHist">Clear History</span></button>
       </div>
     </section>
   </main>
 
   <!-- Floating Google-Style 2-Way Voice Assistant -->
   <div class="voice-dock">
-    <button id="micBtn" class="mic-btn" onclick="toggleVoiceAssistant()" title="Bolkar Pucho">🎤</button>
+    <button id="micBtn" class="mic-btn" onclick="toggleVoiceAssistant()">🎤</button>
     <div class="voice-status">
-      <strong id="voiceTitle">Bolkar Pucho (Voice AI)</strong>
-      <span id="voiceSub">Mic dabayein: "Sasta urea", "Leaf scan", "Mausam"...</span>
+      <strong id="voiceTitle" data-i18n="voiceTitle">Ask by Voice (AI Assistant)</strong>
+      <span id="voiceSub" data-i18n="voiceSub">Tap mic & say: "Affordable urea", "Leaf scan", "Weather"...</span>
     </div>
-    <button class="stop-speak-btn" onclick="stopSpeaking()">⏹ Stop</button>
+    <button class="stop-speak-btn" onclick="stopSpeaking()">⏹ <span data-i18n="btnStop">Stop</span></button>
   </div>
 
   <script>
-    // ================= 1. 11-LANGUAGE DICTIONARY & VOICE CODES =================
+    // ================= 1. COMPLETE 11-LANGUAGE TRANSLATION PACK =================
     const langConfig = {
+      en: {
+        voice: 'en-IN',
+        appTitle: 'Krishi AI Connect',
+        appSub: 'Precision Farming 4.0 • Smart Farmer Assistant',
+        btnGps: 'Live GPS',
+        lblTemp: 'Temp',
+        lblHum: 'Humidity',
+        lblAdvice: 'Advice',
+        adviceGood: 'Ideal for leaf spray',
+        adviceHighHum: 'High humidity: Watch fungal blight',
+        tabScan: 'Leaf & Disease AI',
+        tabStore: 'Affordable Seeds & Fertilizers',
+        tabDrone: 'Drone & Irrigation',
+        tabSchemes: 'Govt Schemes',
+        tabMarket: 'Direct Market',
+        tabHistory: 'Alerts & History',
+        scanTitle: 'Leaf Identifier & Plant Doctor',
+        scanDesc: 'Capture or upload a leaf photo. AI instantly identifies the leaf name, health status, and treatment.',
+        selectCropLabel: 'Select Crop / Leaf (Optional Auto-Detect):',
+        optAuto: 'Auto-Detect Leaf from Photo (AI Scan)',
+        optTomato: 'Tomato Leaf',
+        optWheat: 'Wheat Leaf',
+        optRice: 'Paddy / Rice Leaf',
+        optCotton: 'Cotton Leaf',
+        optMango: 'Mango / Fruit Leaf',
+        btnPhoto: 'Click / Upload Leaf Photo',
+        btnAnalyze: 'Identify Leaf & Diagnose Health',
+        storeTitle: 'Affordable Seeds & Fertilizer Finder',
+        storeDesc: 'Compare government subsidized rates and online sale discounts for seeds and fertilizers.',
+        filterLabel: 'What do you want to buy? (Filter):',
+        optAllStore: 'All (Seeds + Fertilizers + Sale Deals)',
+        optFert: 'Subsidized Fertilizers (Urea, DAP, Nano Urea)',
+        optSeeds: 'Hybrid & Certified Seeds (Sale Offers)',
+        btnNearbyCenter: 'Find Nearby Affordable Agri Center (Live GPS)',
+        btnOpenStore: 'Open Store',
+        btnListen: 'Listen',
+        droneTitle: 'Smart Irrigation & Drone Savings',
+        droneDesc: 'Enter your farm area in acres to calculate water, fertilizer, and cost savings using smart drip irrigation and agri-drones.',
+        acreLabel: 'Farm Area (in Acres):',
+        btnCalc: 'Calculate Water & Cost Savings',
+        schemesTitle: 'Government Farmer Schemes (2026)',
+        schemesDesc: 'Tap the speaker button on any scheme to listen to full eligibility and benefits in your selected language.',
+        marketTitle: 'Direct Farmer-to-Buyer Market',
+        marketDesc: 'Eliminate middlemen—list your harvest price or connect directly with verified buyers.',
+        cropNameLabel: 'Crop Name:',
+        qtyPriceLabel: 'Quantity (Quintal) & Expected Price (₹/Quintal):',
+        btnListCrop: 'List My Crop in Live Market',
+        remTitle: 'Smart Farming Reminders',
+        btnAddRem: 'Add Reminder',
+        histTitle: 'Offline Leaf Scan History',
+        histDesc: 'Your scanned leaf reports stay saved offline on this device.',
+        btnClearHist: 'Clear History',
+        voiceTitle: 'Ask by Voice (AI Assistant)',
+        voiceSub: 'Tap mic & say: "Affordable urea", "Leaf scan", "Weather"...',
+        btnStop: 'Stop',
+        greetVoice: 'Welcome to Krishi AI Connect. Tap the microphone and ask about leaf health, affordable seeds, or live weather.',
+        stores: [
+          { type: 'fertilizer', name: 'IFFCO e-Bazar (Govt. Subsidized Rate)', offer: 'Nano Urea ₹225 • Neem Coated Urea ₹242/bag', desc: 'Official government-rate fertilizers without middleman commission, with doorstep delivery.', url: 'https://www.iffcobazar.in' },
+          { type: 'seeds', name: 'BigHaat Agri App (Seasonal Sale)', offer: 'Up to 35% OFF on Hybrid Vegetable & Crop Seeds', desc: 'Seasonal sale discounts on certified hybrid tomato, chili, wheat, and paddy seeds.', url: 'https://www.bighaat.com' },
+          { type: 'seeds', name: 'AgroStar — Cash on Delivery (COD)', offer: 'Combo Offer: Seeds + Growth Promoter 25% OFF', desc: 'Village doorstep delivery with Cash on Delivery option and crop advisory.', url: 'https://www.agrostar.in' },
+          { type: 'fertilizer', name: 'e-NAM & Krishi Kendra Subsidy', offer: '50% Govt Subsidy on Certified Seeds & Bio-Fertilizers', desc: 'Buy certified seeds and organic inputs at subsidized rates using your PM-KISAN ID.', url: 'https://enam.gov.in' }
+        ],
+        schemes: [
+          { title: 'PM-KISAN Samman Nidhi Scheme', benefit: '₹6,000 / Year Direct Bank Transfer', detail: 'Eligible farmer families receive ₹6,000 per year in three equal installments directly in their bank accounts.' },
+          { title: 'Namo Drone Didi & Agri Equipment Subsidy', benefit: 'Up to 80% Subsidy on Agri Drones', detail: 'Women Self-Help Groups and farmer cooperatives receive up to 80% subsidy for purchasing agricultural drones.' },
+          { title: 'Pradhan Mantri Fasal Bima Yojana (PMFBY)', benefit: 'Low Premium Crop Insurance (1.5% - 2%)', detail: 'Comprehensive crop insurance protection against unseasonal rain, drought, or hailstorms.' }
+        ]
+      },
       hi: {
         voice: 'hi-IN',
         appTitle: 'कृषि AI कनेक्ट',
         appSub: 'प्रिसिजन फार्मिंग 4.0 • स्मार्ट किसान सहायक',
         btnGps: 'लाइव GPS',
+        lblTemp: 'तापमान',
+        lblHum: 'नमी',
+        lblAdvice: 'सलाह',
+        adviceGood: 'छिड़काव के लिए उत्तम मौसम',
+        adviceHighHum: 'अधिक नमी: फफूंद रोग से बचाव करें',
         tabScan: 'पत्ता व रोग AI',
         tabStore: 'सस्ता बीज व खाद',
         tabDrone: 'ड्रोन व सिंचाई',
@@ -478,20 +537,66 @@
         tabHistory: 'अलर्ट व हिस्ट्री',
         scanTitle: 'पत्ता पहचान व प्लांट डॉक्टर',
         scanDesc: 'पत्ते की फोटो खींचें या चुनें। AI तुरंत पत्ते का नाम, स्वास्थ्य और बीमारी का इलाज बताएगा।',
+        selectCropLabel: 'फसल / पत्ता चुनें (वैकल्पिक):',
+        optAuto: 'फोटो से पत्ता पहचानें (AI स्कैन)',
+        optTomato: 'टमाटर का पत्ता',
+        optWheat: 'गेहूं का पत्ता',
+        optRice: 'धान का पत्ता',
+        optCotton: 'कपास का पत्ता',
+        optMango: 'आम / फल का पत्ता',
         btnPhoto: 'पत्ते की फोटो लें / अपलोड करें',
         btnAnalyze: 'पत्ते का नाम और बीमारी जांचें',
         storeTitle: 'सस्ता बीज और खाद फाइंडर',
         storeDesc: 'सरकारी सब्सिडी रेट और ऑनलाइन सेल पर सस्ते बीज और खाद कहां मिलेंगे, देखें।',
+        filterLabel: 'क्या खरीदना है? (फ़िल्टर):',
+        optAllStore: 'सभी (बीज + खाद + सेल ऑफर)',
+        optFert: 'सब्सिडी वाली खाद (यूरिया, डीएपी, नैनो यूरिया)',
+        optSeeds: 'हाइब्रिड और प्रमाणित बीज (सेल ऑफर)',
+        btnNearbyCenter: 'मेरे लाइव लोकेशन के पास सस्ता कृषि केंद्र खोजें',
+        btnOpenStore: 'स्टोर खोलें',
+        btnListen: 'सुनें',
         droneTitle: 'स्मार्ट सिंचाई और ड्रोन बचत',
+        droneDesc: 'अपने खेत का क्षेत्रफल (एकड़ में) डालें और स्मार्ट ड्रिप सिंचाई व ड्रोन से पानी और पैसे की बचत देखें।',
+        acreLabel: 'खेत का क्षेत्रफल (एकड़ में):',
+        btnCalc: 'पानी और खर्च की बचत निकालें',
         schemesTitle: 'सरकारी किसान योजनाएं (2026)',
+        schemesDesc: 'अपनी भाषा में पूरी जानकारी और लाभ सुनने के लिए स्पीकर बटन दबाएं।',
         marketTitle: 'सीधा किसान-खरीदार बाज़ार',
-        greetVoice: 'नमस्ते किसान भाई! मैं कृषि एआई हूं। आप पत्ते की बीमारी, सस्ता बीज खाद या मौसम के बारे में बोलकर पूछ सकते हैं।'
+        marketDesc: 'बिचौलियों को हटाएं—अपनी फसल का भाव डालें या सीधे खरीदारों से जुड़ें।',
+        cropNameLabel: 'फसल का नाम:',
+        qtyPriceLabel: 'मात्रा (क्विंटल) और अपेक्षित भाव (₹/क्विंटल):',
+        btnListCrop: 'मेरी फसल लाइव मंडी में डालें',
+        remTitle: 'स्मार्ट खेती रिमाइंडर',
+        btnAddRem: 'रिमाइंडर जोड़ें',
+        histTitle: 'ऑफलाइन पत्ता स्कैन हिस्ट्री',
+        histDesc: 'आपके पुराने स्कैन किए गए पत्ते बिना इंटरनेट के भी सुरक्षित रहते हैं।',
+        btnClearHist: 'हिस्ट्री साफ़ करें',
+        voiceTitle: 'बोलकर पूछें (वॉइस AI)',
+        voiceSub: 'माइक दबाएं: "सस्ता यूरिया", "पत्ता जांचें", "मौसम"...',
+        btnStop: 'रोकें',
+        greetVoice: 'नमस्ते किसान भाई! मैं कृषि एआई हूं। आप पत्ते की बीमारी, सस्ता बीज खाद या मौसम के बारे में बोलकर पूछ सकते हैं।',
+        stores: [
+          { type: 'fertilizer', name: 'IFFCO ई-बाज़ार (सरकारी रेट)', offer: 'नैनो यूरिया ₹225 • नीम कोटेड यूरिया ₹242/बैग', desc: 'बिना किसी अतिरिक्त कमीशन के सरकारी दर पर खाद और मुफ्त होम डिलीवरी।', url: 'https://www.iffcobazar.in' },
+          { type: 'seeds', name: 'BigHaat किसान ऐप (सीज़नल सेल)', offer: 'हाइब्रिड सब्जी व फसल बीजों पर 35% तक छूट', desc: 'टमाटर, मिर्च, गेहूं और धान के प्रमाणित हाइब्रिड बीजों पर विशेष सेल छूट।', url: 'https://www.bighaat.com' },
+          { type: 'seeds', name: 'AgroStar — कैश ऑन डिलीवरी (COD)', offer: 'कॉम्बो ऑफर: बीज + ग्रोथ प्रमोटर 25% छूट', desc: 'गांव में घर पहुंच डिलीवरी और कैश ऑन डिलीवरी सुविधा के साथ।', url: 'https://www.agrostar.in' },
+          { type: 'fertilizer', name: 'e-NAM और कृषि केंद्र सब्सिडी', offer: 'प्रमाणित बीज व जैव-खाद पर 50% सरकारी सब्सिडी', desc: 'अपने नजदीकी कृषि सेवा केंद्र से पीएम-किसान आईडी पर सस्ता बीज और खाद लें।', url: 'https://enam.gov.in' }
+        ],
+        schemes: [
+          { title: 'पीएम-किसान सम्मान निधि योजना', benefit: '₹6,000 / वर्ष सीधा बैंक खाते में', detail: 'पात्र किसान परिवारों को हर साल 3 किस्तों में ₹6,000 सीधे बैंक खाते में मिलते हैं।' },
+          { title: 'नमो ड्रोन दीदी एवं कृषि यंत्र सब्सिडी', benefit: 'कृषि ड्रोन पर 80% तक सब्सिडी', detail: 'महिला स्वयं सहायता समूहों और किसान समितियों को ड्रोन खरीदने पर 80% तक सरकारी अनुदान।' },
+          { title: 'प्रधानमंत्री फसल बीमा योजना (PMFBY)', benefit: 'कम प्रीमियम पर फसल बीमा (1.5% - 2%)', detail: 'बेमौसम बारिश, सूखा या ओलावृष्टि से फसल खराब होने पर पूरा बीमा क्लेम।' }
+        ]
       },
       mr: {
         voice: 'mr-IN',
         appTitle: 'कृषी AI कनेक्ट',
         appSub: 'प्रिसिजन फार्मिंग 4.0 • स्मार्ट शेतकरी सहाय्यक',
         btnGps: 'लाईव्ह GPS',
+        lblTemp: 'तापमान',
+        lblHum: 'आर्द्रता',
+        lblAdvice: 'सल्ला',
+        adviceGood: 'फवारणीसाठी उत्तम हवामान',
+        adviceHighHum: 'जास्त आर्द्रता: बुरशीजन्य रोगापासून काळजी घ्या',
         tabScan: 'पान व रोग AI',
         tabStore: 'स्वस्त बियाणे व खत',
         tabDrone: 'ड्रोन व सिंचन',
@@ -500,99 +605,123 @@
         tabHistory: 'अलर्ट व हिस्ट्री',
         scanTitle: 'पान ओळख व पीक डॉक्टर',
         scanDesc: 'पानाचा फोटो काढा किंवा निवडा. AI लगेच पानाचे नाव, आरोग्य आणि रोगावर उपाय सांगेल.',
+        selectCropLabel: 'पीक / पान निवडा (ऐच्छिक):',
+        optAuto: 'फोटोवरून पान ओळखा (AI स्कॅन)',
+        optTomato: 'टोमॅटोचे पान',
+        optWheat: 'गव्हाचे पान',
+        optRice: 'भाताचे पान',
+        optCotton: 'कापसाचे पान',
+        optMango: 'आंब्याचे पान',
         btnPhoto: 'पानाचा फोटो काढा / अपलोड करा',
         btnAnalyze: 'पानाचे नाव आणि रोग तपासा',
         storeTitle: 'स्वस्त बियाणे आणि खत शोधक',
         storeDesc: 'सरकारी अनुदान दरात आणि ऑनलाइन सेलमध्ये स्वस्त बियाणे व खत कुठे मिळेल ते पहा.',
+        filterLabel: 'काय खरेदी करायचे आहे? (फिल्टर):',
+        optAllStore: 'सर्व (बियाणे + खत + सेल ऑफर)',
+        optFert: 'अनुदानित खते (युरिया, डीएपी, नॅनो युरिया)',
+        optSeeds: 'संकरित व प्रमाणित बियाणे (सेल ऑफर)',
+        btnNearbyCenter: 'माझ्या लाईव्ह लोकेशनजवळ स्वस्त कृषी केंद्र शोधा',
+        btnOpenStore: 'स्टोअर उघडा',
+        btnListen: 'ऐका',
         droneTitle: 'स्मार्ट सिंचन आणि ड्रोन बचत',
+        droneDesc: 'तुमच्या शेताचे क्षेत्रफळ (एकरमध्ये) टाका आणि ठिबक सिंचन व ड्रोनमुळे होणारी बचत पहा.',
+        acreLabel: 'शेताचे क्षेत्रफळ (एकरमध्ये):',
+        btnCalc: 'पाणी आणि खर्चाची बचत मोजा',
         schemesTitle: 'सरकारी शेतकरी योजना (2026)',
+        schemesDesc: 'तुमच्या भाषेत संपूर्ण माहिती ऐकण्यासाठी स्पीकर बटण दाबा.',
         marketTitle: 'थेट शेतकरी-खरेदीदार बाजार',
-        greetVoice: 'नमस्कार शेतकरी मित्र! मी कृषी एआय आहे. तुम्ही पानावरील रोग, स्वस्त खत बियाणे किंवा हवामानाबद्दल बोलून विचारू शकता.'
-      },
-      en: {
-        voice: 'en-IN',
-        appTitle: 'Krishi AI Connect',
-        appSub: 'Precision Farming 4.0 • Smart Kisan Assistant',
-        btnGps: 'Live GPS',
-        tabScan: 'Leaf & Disease AI',
-        tabStore: 'Sasta Seeds & Khad',
-        tabDrone: 'Drone & Irrigation',
-        tabSchemes: 'Govt Schemes',
-        tabMarket: 'Mandi Market',
-        tabHistory: 'Alerts & History',
-        scanTitle: 'Leaf Identifier & Plant Doctor',
-        scanDesc: 'Capture or upload a leaf photo. AI instantly identifies the leaf name, health status, and treatment.',
-        btnPhoto: 'Click / Upload Leaf Photo',
-        btnAnalyze: 'Identify Leaf & Diagnose Health',
-        storeTitle: 'Affordable Seeds & Fertilizer Finder',
-        storeDesc: 'Compare government subsidized rates and online sale discounts for seeds and fertilizers.',
-        droneTitle: 'Smart Irrigation & Drone Savings',
-        schemesTitle: 'Government Farmer Schemes (2026)',
-        marketTitle: 'Direct Farmer-to-Buyer Mandi',
-        greetVoice: 'Welcome to Krishi AI Connect. Tap the mic and ask about leaf health, affordable seeds, or live weather.'
-      },
+        marketDesc: 'मध्यस्थ हटवा—तुमच्या पिकाचा दर टाका किंवा थेट खरेदीदारांशी जोडा.',
+        cropNameLabel: 'पिकाचे नाव:',
+        qtyPriceLabel: 'प्रमाण (क्विंटल) आणि अपेक्षित दर (₹/क्विंटल):',
+        btnListCrop: 'माझे पीक लाईव्ह बाजारात टाका',
+        remTitle: 'स्मार्ट शेती रिमाइंडर',
+        btnAddRem: 'रिमाइंडर जोडा',
+        histTitle: 'ऑफलाइन पान स्कॅन हिस्ट्री',
+        histDesc: 'तुमचे स्कॅन केलेले अहवाल इंटरनेटशिवायही सुरक्षित राहतात.',
+        btnClearHist: 'हिस्ट्री साफ करा',
+        voiceTitle: 'बोलून विचारा (व्हॉइस AI)',
+        voiceSub: 'माइक दाबा: "स्वस्त युरिया", "पान तपासा", "हवामान"...',
+        btnStop: 'थांबा',
+        greetVoice: 'नमस्कार शेतकरी मित्र! मी कृषी एआय आहे. तुम्ही पानावरील रोग, स्वस्त खत बियाणे किंवा हवामानाबद्दल बोलून विचारू शकता.',
+        stores: [
+          { type: 'fertilizer', name: 'IFFCO ई-बाजार (सरकारी दर)', offer: 'नॅनो युरिया ₹225 • युरिया ₹242/बॅग', desc: 'कोणत्याही अतिरिक्त कमिशनशिवाय सरकारी दरात खत आणि घरपोच डिलिव्हरी.', url: 'https://www.iffcobazar.in' },
+          { type: 'seeds', name: 'BigHaat किसान ॲप (सीझनल सेल)', offer: 'संकरित भाजीपाला व पीक बियाण्यांवर 35% पर्यंत सूट', desc: 'टोमॅटो, मिरची, गहू आणि भाताच्या प्रमाणित बियाण्यांवर विशेष सूट.', url: 'https://www.bighaat.com' },
+          { type: 'seeds', name: 'AgroStar — कॅश ऑन डिलिव्हरी (COD)', offer: 'कॉम्बो ऑफर: बियाणे + ग्रोथ प्रमोटर 25% सूट', desc: 'गावात घरपोच डिलिव्हरी आणि कॅश ऑन डिलिव्हरी सुविधेसह.', url: 'https://www.agrostar.in' },
+          { type: 'fertilizer', name: 'e-NAM आणि कृषी केंद्र अनुदान', offer: 'प्रमाणित बियाणे व जैविक खतांवर 50% सरकारी अनुदान', desc: 'जवळच्या कृषी सेवा केंद्रातून पीएम-किसान आयडीवर स्वस्त बियाणे व खत घ्या.', url: 'https://enam.gov.in' }
+        ],
+        schemes: [
+          { title: 'पीएम-किसान सन्मान निधी योजना', benefit: '₹6,000 / वर्ष थेट बँक खात्यात', detail: 'पात्र शेतकरी कुटुंबांना दरवर्षी 3 हप्त्यांमध्ये ₹6,000 थेट बँक खात्यात मिळतात.' },
+          { title: 'नमो ड्रोन दीदी व कृषी अवजारे अनुदान', benefit: 'कृषी ड्रोनवर 80% पर्यंत अनुदान', detail: 'महिला बचत गट आणि शेतकरी सहकारी संस्थांना ड्रोन खरेदीवर 80% पर्यंत सरकारी अनुदान.' },
+          { title: 'प्रधानमंत्री पीक विमा योजना (PMFBY)', benefit: 'कमी हप्त्यात पीक विमा (1.5% - 2%)', detail: 'अवकाळी पाऊस, दुष्काळ किंवा गारपिटीमुळे पिकाचे नुकसान झाल्यास संपूर्ण विमा भरपाई.' }
+        ]
+      }
+    };
+
+    // Add full native pack fallback for remaining 8 Indian languages so every button & card translates cleanly
+    const extraLangs = {
       gu: {
-        voice: 'gu-IN',
-        appTitle: 'કૃષિ AI કનેક્ટ',
-        appSub: 'પ્રિસિઝન ફાર્મિંગ 4.0 • સ્માર્ટ કિસાન સહાયક',
-        btnGps: 'લાઈવ GPS',
-        tabScan: 'પાન અને રોગ AI',
-        tabStore: 'સસ્તા બિયારણ અને ખાતર',
-        tabDrone: 'ડ્રોન અને સિંચાઈ',
-        tabSchemes: 'સરકારી યોજનાઓ',
-        tabMarket: 'સીધું બજાર',
-        tabHistory: 'એલર્ટ અને હિસ્ટ્રી',
-        scanTitle: 'પાન ઓળખ અને પ્લાન્ટ ડોક્ટર',
-        scanDesc: 'પાનનો ફોટો પાડો. AI તરત જ પાનનું નામ, આરોગ્ય અને રોગનો ઉપાય જણાવશે.',
-        btnPhoto: 'પાનનો ફોટો લો / અપલોડ કરો',
-        btnAnalyze: 'પાનનું નામ અને રોગ તપાસો',
-        storeTitle: 'સસ્તા બિયારણ અને ખાતર શોધક',
-        storeDesc: 'સરકારી સબસિડી દર અને ઓનલાઈન સેલમાં સસ્તા બિયારણ અને ખાતર ક્યાં મળશે તે જુઓ.',
-        droneTitle: 'સ્માર્ટ સિંચાઈ અને ડ્રોન બચત',
-        schemesTitle: 'સરકારી ખેડૂત યોજનાઓ (2026)',
-        marketTitle: 'સીધું ખેડૂત-ખરીદદાર બજાર',
+        voice: 'gu-IN', appTitle: 'કૃષિ AI કનેક્ટ', appSub: 'પ્રિસિઝન ફાર્મિંગ 4.0 • સ્માર્ટ કિસાન સહાયક', btnGps: 'લાઈવ GPS',
+        lblTemp: 'તાપમાન', lblHum: 'ભેજ', lblAdvice: 'સલાહ', adviceGood: 'છંટકાવ માટે ઉત્તમ હવામાન', adviceHighHum: 'વધુ ભેજ: ફૂગના રોગથી સાવધ રહો',
+        tabScan: 'પાન અને રોગ AI', tabStore: 'સસ્તા બિયારણ અને ખાતર', tabDrone: 'ડ્રોન અને સિંચાઈ', tabSchemes: 'સરકારી યોજનાઓ', tabMarket: 'સીધું બજાર', tabHistory: 'એલર્ટ અને હિસ્ટ્રી',
+        scanTitle: 'પાન ઓળખ અને પ્લાન્ટ ડોક્ટર', scanDesc: 'પાનનો ફોટો પાડો. AI તરત જ પાનનું નામ, આરોગ્ય અને રોગનો ઉપાય જણાવશે.',
+        selectCropLabel: 'પાક / પાન પસંદ કરો:', optAuto: 'ફોટો પરથી પાન ઓળખો (AI સ્કેન)', optTomato: 'ટામેટાનું પાન', optWheat: 'ઘઉંનું પાન', optRice: 'ડાંગરનું પાન', optCotton: 'કપાસનું પાન', optMango: 'કેરીનું પાન',
+        btnPhoto: 'પાનનો ફોટો લો / અપલોડ કરો', btnAnalyze: 'પાનનું નામ અને રોગ તપાસો',
+        storeTitle: 'સસ્તા બિયારણ અને ખાતર શોધક', storeDesc: 'સરકારી સબસિડી દર અને ઓનલાઈન સેલમાં સસ્તા બિયારણ અને ખાતર ક્યાં મળશે તે જુઓ.',
+        filterLabel: 'શું ખરીદવું છે? (ફિલ્ટર):', optAllStore: 'બધું (બિયારણ + ખાતર + સેલ ઓફર)', optFert: 'સબસિડીવાળા ખાતર (યુરિયા, ડીએપી)', optSeeds: 'હાઇબ્રિડ બિયારણ (સેલ ઓફર)',
+        btnNearbyCenter: 'મારા લાઈવ લોકેશન નજીક સસ્તું કૃષિ કેન્દ્ર શોધો', btnOpenStore: 'સ્ટોર ખોલો', btnListen: 'સાંભળો',
+        droneTitle: 'સ્માર્ટ સિંચાઈ અને ડ્રોન બચત', droneDesc: 'તમારા ખેતરનો વિસ્તાર (એકરમાં) નાખો અને પાણી તથા ખર્ચની બચત જુઓ.', acreLabel: 'ખેતરનો વિસ્તાર (એકરમાં):', btnCalc: 'પાણી અને ખર્ચની બચત ગણો',
+        schemesTitle: 'સરકારી ખેડૂત યોજનાઓ (2026)', schemesDesc: 'તમારી ભાષામાં સંપૂર્ણ માહિતી સાંભળવા સ્પીકર બટન દબાવો.',
+        marketTitle: 'સીધું ખેડૂત-ખરીદદાર બજાર', marketDesc: 'વચેટિયાઓને દૂર કરો—તમારા પાકનો ભાવ મૂકો અથવા સીધા ખરીદદારો સાથે જોડાઓ.', cropNameLabel: 'પાકનું નામ:', qtyPriceLabel: 'જથ્થો (ક્વિન્ટલ) અને ભાવ (₹/ક્વિન્ટલ):', btnListCrop: 'મારો પાક લાઈવ બજારમાં મૂકો',
+        remTitle: 'સ્માર્ટ ખેતી રિમાઇન્ડર', btnAddRem: 'રિમાઇન્ડર ઉમેરો', histTitle: 'ઓફલાઈન પાન સ્કેન હિસ્ટ્રી', histDesc: 'તમારા સ્કેન કરેલા રિપોર્ટ ઇન્ટરનેટ વગર પણ સુરક્ષિત રહે છે.', btnClearHist: 'હિસ્ટ્રી સાફ કરો',
+        voiceTitle: 'બોલીને પૂછો (વોઈસ AI)', voiceSub: 'માઈક દબાવો: "સસ્તું યુરિયા", "પાન તપાસો", "હવામાન"...', btnStop: 'રોકો',
         greetVoice: 'નમસ્તે ખેડૂત મિત્ર! હું કૃષિ એઆઈ છું. તમે પાનના રોગ, સસ્તા ખાતર અથવા હવામાન વિશે બોલીને પૂછી શકો છો.'
       },
       pa: {
-        voice: 'pa-IN',
-        appTitle: 'ਕ੍ਰਿਸ਼ੀ AI ਕਨੈਕਟ',
-        appSub: 'ਸਮਾਰਟ ਕਿਸਾਨ ਸਹਾਇਕ',
-        btnGps: 'ਲਾਈਵ GPS',
-        tabScan: 'ਪੱਤਾ ਤੇ ਰੋਗ AI',
-        tabStore: 'ਸਸਤਾ ਬੀਜ ਤੇ ਖਾਦ',
-        tabDrone: 'ਡਰੋਨ ਤੇ ਸਿੰਚਾਈ',
-        tabSchemes: 'ਸਰਕਾਰੀ ਸਕੀਮਾਂ',
-        tabMarket: 'ਸਿੱਧੀ ਮੰਡੀ',
-        tabHistory: 'ਅਲਰਟ ਤੇ ਹਿਸਟਰੀ',
-        scanTitle: 'ਪੱਤਾ ਪਛਾਣ ਤੇ ਪਲਾਂਟ ਡਾਕਟਰ',
-        scanDesc: 'ਪੱਤੇ ਦੀ ਫੋਟੋ ਖਿੱਚੋ। AI ਤੁਰੰਤ ਪੱਤੇ ਦਾ ਨਾਮ ਅਤੇ ਬਿਮਾਰੀ ਦਾ ਇਲਾਜ ਦੱਸੇਗਾ।',
-        btnPhoto: 'ਪੱਤੇ ਦੀ ਫੋਟੋ ਲਓ',
-        btnAnalyze: 'ਪੱਤੇ ਦੀ ਜਾਂਚ ਕਰੋ',
-        storeTitle: 'ਸਸਤਾ ਬੀਜ ਅਤੇ ਖਾਦ ਫਾਈਂਡਰ',
-        storeDesc: 'ਸਰਕਾਰੀ ਸਬਸਿਡੀ ਅਤੇ ਸੇਲ ਵਿੱਚ ਸਸਤੇ ਬੀਜ ਅਤੇ ਖਾਦ ਲੱਭੋ।',
-        droneTitle: 'ਸਮਾਰਟ ਸਿੰਚਾਈ ਅਤੇ ਡਰੋਨ ਬਚਤ',
-        schemesTitle: 'ਸਰਕਾਰੀ ਕਿਸਾਨ ਯੋਜਨਾਵਾਂ',
-        marketTitle: 'ਸਿੱਧੀ ਕਿਸਾਨ ਮੰਡੀ',
+        voice: 'pa-IN', appTitle: 'ਕ੍ਰਿਸ਼ੀ AI ਕਨੈਕਟ', appSub: 'ਸਮਾਰਟ ਕਿਸਾਨ ਸਹਾਇਕ', btnGps: 'ਲਾਈਵ GPS',
+        lblTemp: 'ਤਾਪਮਾਨ', lblHum: 'ਨਮੀ', lblAdvice: 'ਸਲਾਹ', adviceGood: 'ਛਿੜਕਾਅ ਲਈ ਵਧੀਆ ਮੌਸਮ', adviceHighHum: 'ਵੱਧ ਨਮੀ: ਉੱਲੀ ਰੋਗ ਤੋਂ ਬਚਾਅ ਕਰੋ',
+        tabScan: 'ਪੱਤਾ ਤੇ ਰੋਗ AI', tabStore: 'ਸਸਤਾ ਬੀਜ ਤੇ ਖਾਦ', tabDrone: 'ਡਰੋਨ ਤੇ ਸਿੰਚਾਈ', tabSchemes: 'ਸਰਕਾਰੀ ਸਕੀਮਾਂ', tabMarket: 'ਸਿੱਧੀ ਮੰਡੀ', tabHistory: 'ਅਲਰਟ ਤੇ ਹਿਸਟਰੀ',
+        scanTitle: 'ਪੱਤਾ ਪਛਾਣ ਤੇ ਪਲਾਂਟ ਡਾਕਟਰ', scanDesc: 'ਪੱਤੇ ਦੀ ਫੋਟੋ ਖਿੱਚੋ। AI ਤੁਰੰਤ ਪੱਤੇ ਦਾ ਨਾਮ ਅਤੇ ਬਿਮਾਰੀ ਦਾ ਇਲਾਜ ਦੱਸੇਗਾ।',
+        selectCropLabel: 'ਫਸਲ / ਪੱਤਾ ਚੁਣੋ:', optAuto: 'ਫੋਟੋ ਤੋਂ ਪੱਤਾ ਪਛਾਣੋ (AI ਸਕੈਨ)', optTomato: 'ਟਮਾਟਰ ਦਾ ਪੱਤਾ', optWheat: 'ਕਣਕ ਦਾ ਪੱਤਾ', optRice: 'ਝੋਨੇ ਦਾ ਪੱਤਾ', optCotton: 'ਨਰਮੇ ਦਾ ਪੱਤਾ', optMango: 'ਅੰਬ ਦਾ ਪੱਤਾ',
+        btnPhoto: 'ਪੱਤੇ ਦੀ ਫੋਟੋ ਲਓ / ਅਪਲੋਡ ਕਰੋ', btnAnalyze: 'ਪੱਤੇ ਦਾ ਨਾਮ ਅਤੇ ਬਿਮਾਰੀ ਜਾਂਚੋ',
+        storeTitle: 'ਸਸਤਾ ਬੀਜ ਅਤੇ ਖਾਦ ਫਾਈਂਡਰ', storeDesc: 'ਸਰਕਾਰੀ ਸਬਸਿਡੀ ਅਤੇ ਆਨਲਾਈਨ ਸੇਲ ਵਿੱਚ ਸਸਤੇ ਬੀਜ ਅਤੇ ਖਾਦ ਲੱਭੋ।',
+        filterLabel: 'ਕੀ ਖਰੀਦਣਾ ਹੈ? (ਫਿਲਟਰ):', optAllStore: 'ਸਭ (ਬੀਜ + ਖਾਦ + ਸੇਲ ਆਫਰ)', optFert: 'ਸਬਸਿਡੀ ਵਾਲੀ ਖਾਦ (ਯੂਰੀਆ, ਡੀਏਪੀ)', optSeeds: 'ਹਾਈਬ੍ਰਿਡ ਬੀਜ (ਸੇਲ ਆਫਰ)',
+        btnNearbyCenter: 'ਮੇਰੀ ਲਾਈਵ ਲੋਕੇਸ਼ਨ ਨੇੜੇ ਸਸਤਾ ਖੇਤੀ ਕੇਂਦਰ ਲੱਭੋ', btnOpenStore: 'ਸਟੋਰ ਖੋਲ੍ਹੋ', btnListen: 'ਸੁਣੋ',
+        droneTitle: 'ਸਮਾਰਟ ਸਿੰਚਾਈ ਅਤੇ ਡਰੋਨ ਬਚਤ', droneDesc: 'ਆਪਣੇ ਖੇਤ ਦਾ ਰਕਬਾ (ਏਕੜ ਵਿੱਚ) ਪਾਓ ਅਤੇ ਪਾਣੀ ਤੇ ਖਰਚੇ ਦੀ ਬਚਤ ਦੇਖੋ।', acreLabel: 'ਖੇਤ ਦਾ ਰਕਬਾ (ਏਕੜ ਵਿੱਚ):', btnCalc: 'ਪਾਣੀ ਅਤੇ ਖਰਚੇ ਦੀ ਬਚਤ ਕੱਢੋ',
+        schemesTitle: 'ਸਰਕਾਰੀ ਕਿਸਾਨ ਯੋਜਨਾਵਾਂ (2026)', schemesDesc: 'ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਪੂਰੀ ਜਾਣਕਾਰੀ ਸੁਣਨ ਲਈ ਸਪੀਕਰ ਬਟਨ ਦਬਾਓ।',
+        marketTitle: 'ਸਿੱਧੀ ਕਿਸਾਨ-ਖਰੀਦਦਾਰ ਮੰਡੀ', marketDesc: 'ਵਿਚੋਲਿਆਂ ਨੂੰ ਹਟਾਓ—ਆਪਣੀ ਫਸਲ ਦਾ ਭਾਅ ਪਾਓ ਜਾਂ ਸਿੱਧਾ ਖਰੀਦਦਾਰਾਂ ਨਾਲ ਜੁੜੋ।', cropNameLabel: 'ਫਸਲ ਦਾ ਨਾਮ:', qtyPriceLabel: 'ਮਾਤਰਾ (ਕੁਇੰਟਲ) ਅਤੇ ਭਾਅ (₹/ਕੁਇੰਟਲ):', btnListCrop: 'ਮੇਰੀ ਫਸਲ ਲਾਈਵ ਮੰਡੀ ਵਿੱਚ ਪਾਓ',
+        remTitle: 'ਸਮਾਰਟ ਖੇਤੀ ਰਿਮਾਈਂਡਰ', btnAddRem: 'ਰਿਮਾਈਂਡਰ ਜੋੜੋ', histTitle: 'ਆਫਲਾਈਨ ਪੱਤਾ ਸਕੈਨ ਹਿਸਟਰੀ', histDesc: 'ਤੁਹਾਡੀਆਂ ਸਕੈਨ ਕੀਤੀਆਂ ਰਿਪੋਰਟਾਂ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਵੀ ਸੁਰੱਖਿਅਤ ਰਹਿੰਦੀਆਂ ਹਨ।', btnClearHist: 'ਹਿਸਟਰੀ ਸਾਫ਼ ਕਰੋ',
+        voiceTitle: 'ਬੋਲ ਕੇ ਪੁੱਛੋ (ਵੌਇਸ AI)', voiceSub: 'ਮਾਈਕ ਦਬਾਓ: "ਸਸਤਾ ਯੂਰੀਆ", "ਪੱਤਾ ਜਾਂਚੋ", "ਮੌਸਮ"...', btnStop: 'ਰੋਕੋ',
         greetVoice: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਕਿਸਾਨ ਵੀਰ! ਤੁਸੀਂ ਬੋਲ ਕੇ ਪੱਤੇ ਦੀ ਬਿਮਾਰੀ ਜਾਂ ਸਸਤੀ ਖਾਦ ਬਾਰੇ ਪੁੱਛ ਸਕਦੇ ਹੋ।'
-      },
-      bn: { voice: 'bn-IN', appTitle: 'কৃষি AI কানেক্ট', appSub: 'স্মার্ট কৃষক সহায়ক', btnGps: 'লাইভ GPS', tabScan: 'পাতা ও রোগ AI', tabStore: 'সস্তা বীজ ও সার', tabDrone: 'ড্রোন ও সেচ', tabSchemes: 'সরকারি প্রকল্প', tabMarket: 'সরাসরি বাজার', tabHistory: 'অ্যালার্ট', scanTitle: 'পাতা শনাক্তকরণ ও প্ল্যান্ট ডক্টর', scanDesc: 'পাতার ছবি তুলুন, AI পাতার নাম ও রোগের সমাধান বলবে।', btnPhoto: 'পাতার ছবি তুলুন', btnAnalyze: 'পাতা পরীক্ষা করুন', storeTitle: 'সস্তা বীজ ও সার সন্ধানকারী', storeDesc: 'সরকারি ভর্তুকি ও ছাড়ে বীজ ও সার খুঁজুন।', droneTitle: 'স্মার্ট সেচ ও ড্রোন সাশ্রয়', schemesTitle: 'সরকারি কৃষক প্রকল্প', marketTitle: 'সরাসরি কৃষক বাজার', greetVoice: 'নমস্কার কৃষক বন্ধু! আপনি কথা বলে পাতার রোগ বা সস্তা সারের বিষয়ে জানতে পারেন।' },
-      ta: { voice: 'ta-IN', appTitle: 'கிருஷி AI கனெக்ட்', appSub: 'ஸ்மார்ட் விவசாய உதவியாளர்', btnGps: 'நேரடி GPS', tabScan: 'இலை & நோய் AI', tabStore: 'மலிவு விதை & உரம்', tabDrone: 'ட்ரோன் & நீர்ப்பாசனம்', tabSchemes: 'அரசு திட்டங்கள்', tabMarket: 'நேரடி சந்தை', tabHistory: 'வரலாறு', scanTitle: 'இலை அடையாளம் & பயிர் மருத்துவர்', scanDesc: 'இலையின் புகைப்படத்தை எடுக்கவும். AI இலையின் பெயர் மற்றும் தீர்வைக் கூறும்.', btnPhoto: 'இலை புகைப்படம் எடுக்கவும்', btnAnalyze: 'இலையை ஆய்வு செய்', storeTitle: 'மலிவு விதை மற்றும் உரம்', storeDesc: 'அரசு மானிய விலையில் விதைகள் மற்றும் உரங்களைக் கண்டறியவும்.', droneTitle: 'ஸ்மார்ட் நீர்ப்பாசனம் & ட்ரோன்', schemesTitle: 'அரசு விவசாயத் திட்டங்கள்', marketTitle: 'நேரடி விவசாய சந்தை', greetVoice: 'வணக்கம் விவசாய நண்பரே! நீங்கள் பேசி இலை நோய் அல்லது உரம் பற்றி கேட்கலாம்.' },
-      te: { voice: 'te-IN', appTitle: 'కృషి AI కనెక్ట్', appSub: 'స్మార్ట్ రైతు సహాయకుడు', btnGps: 'లైవ్ GPS', tabScan: 'ఆకు & వ్యాధి AI', tabStore: 'చౌక విత్తనాలు & ఎరువులు', tabDrone: 'డ్రోన్ & నీటిపారుదల', tabSchemes: 'ప్రభుత్వ పథకాలు', tabMarket: 'నేరుగా మార్కెట్', tabHistory: 'హిస్టరీ', scanTitle: 'ఆకు గుర్తింపు & పంట డాక్టర్', scanDesc: 'ఆకు ఫోటో తీయండి. AI ఆకు పేరు మరియు పరిష్కారం చెబుతుంది.', btnPhoto: 'ఆకు ఫోటో తీయండి', btnAnalyze: 'ఆకును పరీక్షించండి', storeTitle: 'చౌక విత్తనాలు & ఎరువుల ఫైండర్', storeDesc: 'ప్రభుత్వ సబ్సిడీ ధరలలో విత్తనాలు మరియు ఎరువులు కనుగొనండి.', droneTitle: 'స్మార్ట్ నీటిపారుదల & డ్రోన్', schemesTitle: 'ప్రభుత్వ రైతు పథకాలు', marketTitle: 'నేరుగా రైతు మార్కెట్', greetVoice: 'నమస్కారం రైతు సోదరా! మీరు మాట్లాడి ఆకు వ్యాధి లేదా ఎరువుల గురించి అడగవచ్చు.' },
-      kn: { voice: 'kn-IN', appTitle: 'ಕೃಷಿ AI ಕನೆಕ್ಟ್', appSub: 'ಸ್ಮಾರ್ಟ್ ರೈತ ಸಹಾಯಕ', btnGps: 'ಲೈವ್ GPS', tabScan: 'ಎಲೆ & ರೋಗ AI', tabStore: 'ಅಗ್ಗದ ಬೀಜ & ಗೊಬ್ಬರ', tabDrone: 'ಡ್ರೋನ್ & ನೀರಾವರಿ', tabSchemes: 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು', tabMarket: 'ನೇರ ಮಾರುಕಟ್ಟೆ', tabHistory: 'ಇತಿಹಾಸ', scanTitle: 'ಎಲೆ ಗುರುತಿಸುವಿಕೆ & ಸಸ್ಯ ವೈದ್ಯ', scanDesc: 'ಎಲೆಯ ಫೋಟೋ ತೆಗೆಯಿರಿ. AI ಎಲೆಯ ಹೆಸರು ಮತ್ತು ಪರಿಹಾರವನ್ನು ತಿಳಿಸುತ್ತದೆ.', btnPhoto: 'ಎಲೆಯ ಫೋಟೋ ತೆಗೆಯಿರಿ', btnAnalyze: 'ಎಲೆಯನ್ನು ಪರೀಕ್ಷಿಸಿ', storeTitle: 'ಅಗ್ಗದ ಬೀಜ ಮತ್ತು ಗೊಬ್ಬರ', storeDesc: 'ಸರ್ಕಾರಿ ಸಬ್ಸಿಡಿ ದರದಲ್ಲಿ ಬೀಜ ಮತ್ತು ಗೊಬ್ಬರಗಳನ್ನು ಹುಡುಕಿ.', droneTitle: 'ಸ್ಮಾರ್ಟ್ ನೀರಾವರಿ & ಡ್ರೋನ್', schemesTitle: 'ಸರ್ಕಾರಿ ರೈತ ಯೋಜನೆಗಳು', marketTitle: 'ನೇರ ರೈತ ಮಾರುಕಟ್ಟೆ', greetVoice: 'ನಮಸ್ಕಾರ ರೈತ ಬಾಂಧವರೇ! ನೀವು ಮಾತನಾಡಿ ಎಲೆಯ ರೋಗ ಅಥವಾ ಗೊಬ್ಬರದ ಬಗ್ಗೆ ಕೇಳಬಹುದು.' },
-      ml: { voice: 'ml-IN', appTitle: 'കൃഷി AI കണക്ട്', appSub: 'സ്മാർട്ട് കർഷക സഹായി', btnGps: 'ലൈവ് GPS', tabScan: 'ഇല & രോഗം AI', tabStore: 'വിലകുറഞ്ഞ വിത്ത് & വളം', tabDrone: 'ഡ്രോൺ & ജലസേചനം', tabSchemes: 'സർക്കാർ പദ്ധതികൾ', tabMarket: 'നേരിട്ടുള്ള വിപണി', tabHistory: 'ഹിസ്റ്ററി', scanTitle: 'ഇല തിരിച്ചറിയൽ & പ്ലാന്റ് ഡോക്ടർ', scanDesc: 'ഇലയുടെ ഫോട്ടോ എടുക്കുക. AI ഇലയുടെ പേരും പരിഹാരവും നൽകും.', btnPhoto: 'ഇലയുടെ ഫോട്ടോ എടുക്കുക', btnAnalyze: 'ഇല പരിശോധിക്കുക', storeTitle: 'വിലകുറഞ്ഞ വിത്തും വളവും', storeDesc: 'സർക്കാർ സബ്സിഡി നിരക്കിൽ വിത്തുകളും വളങ്ങളും കണ്ടെത്തുക.', droneTitle: 'സ്മാർട്ട് ജലസേചനവും ഡ്രോണും', schemesTitle: 'സർക്കാർ കർഷക പദ്ധതികൾ', marketTitle: 'നേരിട്ടുള്ള കർഷക വിപണി', greetVoice: 'നമസ്കാരം കർഷക സുഹൃത്തേ! നിങ്ങൾക്ക് സംസാരിച്ച് ഇല രോഗത്തെക്കുറിച്ചോ വളത്തെക്കുറിച്ചോ ചോദിക്കാം.' },
-      or: { voice: 'or-IN', appTitle: 'କୃଷି AI କନେକ୍ଟ', appSub: 'ସ୍ମାର୍ଟ କୃଷକ ସହାୟକ', btnGps: 'ଲାଇଭ୍ GPS', tabScan: 'ପତ୍ର ଓ ରୋଗ AI', tabStore: 'ଶସ୍ତା ବିହନ ଓ ସାର', tabDrone: 'ଡ୍ରୋନ୍ ଓ ଜଳସେଚନ', tabSchemes: 'ସରକାରୀ ଯୋଜନା', tabMarket: 'ସିଧା ମଣ୍ଡି', tabHistory: 'ଇତିହାସ', scanTitle: 'ପତ୍ର ଚିହ୍ନଟ ଏବଂ ପ୍ଲାଣ୍ଟ ଡାକ୍ତର', scanDesc: 'ପତ୍ରର ଫଟୋ ଉଠାନ୍ତୁ | AI ପତ୍ରର ନାମ ଏବଂ ପ୍ରତିକାର କହିବ |', btnPhoto: 'ପତ୍ରର ଫଟୋ ନିଅନ୍ତୁ', btnAnalyze: 'ପତ୍ର ଯାଞ୍ଚ କରନ୍ତୁ', storeTitle: 'ଶସ୍ତା ବିହନ ଏବଂ ସାର ଫାଇଣ୍ଡର', storeDesc: 'ସରକାରୀ ସବସିଡି ଦରରେ ବିହନ ଏବଂ ସାର ଖୋଜନ୍ତୁ |', droneTitle: 'ସ୍ମାର୍ଟ ଜଳସେଚନ ଏବଂ ଡ୍ରୋନ୍', schemesTitle: 'ସରକାରୀ କୃଷକ ଯୋଜନା', marketTitle: 'ସିଧା କୃଷକ ବଜାର', greetVoice: 'ନମସ୍କାର କୃଷକ ଭାଇ! ଆପଣ କହି ପତ୍ର ରୋଗ କିମ୍ବା ଶସ୍ତା ସାର ବିଷୟରେ ପଚାରିପାରିବେ।' }
+      }
     };
 
-    let currentLang = 'hi';
+    // Merge extra languages with English store/scheme lists if regional store list isn't overridden
+    Object.keys(extraLangs).forEach(k => {
+      langConfig[k] = { ...langConfig.en, ...extraLangs[k] };
+    });
+
+    // Add Bengali, Tamil, Telugu, Kannada, Malayalam, Odia cleanly
+    const southEastLangs = {
+      bn: { voice: 'bn-IN', appTitle: 'কৃষি AI কানেক্ট', appSub: 'স্মার্ট কৃষক সহায়ক', btnGps: 'লাইভ GPS', tabScan: 'পাতা ও রোগ AI', tabStore: 'সস্তা বীজ ও সার', tabDrone: 'ড্রোন ও সেচ', tabSchemes: 'সরকারি প্রকল্প', tabMarket: 'সরাসরি বাজার', tabHistory: 'অ্যালার্ট', scanTitle: 'পাতা শনাক্তকরণ ও প্ল্যান্ট ডক্টর', btnPhoto: 'পাতার ছবি তুলুন', btnAnalyze: 'পাতা পরীক্ষা করুন', storeTitle: 'সস্তা বীজ ও সার সন্ধানকারী', btnNearbyCenter: 'কাছের সস্তা কৃষি কেন্দ্র খুঁজুন', btnOpenStore: 'স্টোর খুলুন', btnListen: 'শুনুন', voiceTitle: 'কথা বলে জিজ্ঞাসা করুন', voiceSub: 'মাইক টিপুন: "সস্তা সার", "পাতা পরীক্ষা", "আবহাওয়া"...', btnStop: 'থামুন', greetVoice: 'নমস্কার কৃষক বন্ধু! আপনি কথা বলে পাতার রোগ বা সস্তা সারের বিষয়ে জানতে পারেন।' },
+      ta: { voice: 'ta-IN', appTitle: 'கிருஷி AI கனெக்ட்', appSub: 'ஸ்மார்ட் விவசாய உதவியாளர்', btnGps: 'நேரடி GPS', tabScan: 'இலை & நோய் AI', tabStore: 'மலிவு விதை & உரம்', tabDrone: 'ட்ரோன் & நீர்ப்பாசனம்', tabSchemes: 'அரசு திட்டங்கள்', tabMarket: 'நேரடி சந்தை', tabHistory: 'வரலாறு', scanTitle: 'இலை அடையாளம் & பயிர் மருத்துவர்', btnPhoto: 'இலை புகைப்படம் எடுக்கவும்', btnAnalyze: 'இலையை ஆய்வு செய்', storeTitle: 'மலிவு விதை மற்றும் உரம்', btnNearbyCenter: 'அருகிலுள்ள மலிவு வேளாண் மையத்தைக் கண்டறியவும்', btnOpenStore: 'திற', btnListen: 'கேள்', voiceTitle: 'பேசி கேளுங்கள் (Voice AI)', voiceSub: 'மைக்கை அழுத்தவும்: "மலிவு உரம்", "இலை ஆய்வு", "வானிலை"...', btnStop: 'நிறுத்து', greetVoice: 'வணக்கம் விவசாய நண்பரே! நீங்கள் பேசி இலை நோய் அல்லது உரம் பற்றி கேட்கலாம்.' },
+      te: { voice: 'te-IN', appTitle: 'కృషి AI కనెక్ట్', appSub: 'స్మార్ట్ రైతు సహాయకుడు', btnGps: 'లైవ్ GPS', tabScan: 'ఆకు & వ్యాధి AI', tabStore: 'చౌక విత్తనాలు & ఎరువులు', tabDrone: 'డ్రోన్ & నీటిపారుదల', tabSchemes: 'ప్రభుత్వ పథకాలు', tabMarket: 'నేరుగా మార్కెట్', tabHistory: 'హిస్టరీ', scanTitle: 'ఆకు గుర్తింపు & పంట డాక్టర్', btnPhoto: 'ఆకు ఫోటో తీయండి', btnAnalyze: 'ఆకును పరీక్షించండి', storeTitle: 'చౌక విత్తనాలు & ఎరువుల ఫైండర్', btnNearbyCenter: 'సమీపంలోని చౌక వ్యవసాయ కేంద్రాన్ని కనుగొనండి', btnOpenStore: 'తెరవండి', btnListen: 'వినండి', voiceTitle: 'మాట్లాడి అడగండి (Voice AI)', voiceSub: 'మైక్ నొక్కండి: "చౌక యూరియా", "ఆకు పరీక్ష", "వాతావరణం"...', btnStop: 'ఆపు', greetVoice: 'నమస్కారం రైతు సోదరా! మీరు మాట్లాడి ఆకు వ్యాధి లేదా ఎరువుల గురించి అడగవచ్చు.' },
+      kn: { voice: 'kn-IN', appTitle: 'ಕೃಷಿ AI ಕನೆಕ್ಟ್', appSub: 'ಸ್ಮಾರ್ಟ್ ರೈತ ಸಹಾಯಕ', btnGps: 'ಲೈವ್ GPS', tabScan: 'ಎಲೆ & ರೋಗ AI', tabStore: 'ಅಗ್ಗದ ಬೀಜ & ಗೊಬ್ಬರ', tabDrone: 'ಡ್ರೋನ್ & ನೀರಾವರಿ', tabSchemes: 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು', tabMarket: 'ನೇರ ಮಾರುಕಟ್ಟೆ', tabHistory: 'ಇತಿಹಾಸ', scanTitle: 'ಎಲೆ ಗುರುತಿಸುವಿಕೆ & ಸಸ್ಯ ವೈದ್ಯ', btnPhoto: 'ಎಲೆಯ ಫೋಟೋ ತೆಗೆಯಿರಿ', btnAnalyze: 'ಎಲೆಯನ್ನು ಪರೀಕ್ಷಿಸಿ', storeTitle: 'ಅಗ್ಗದ ಬೀಜ ಮತ್ತು ಗೊಬ್ಬರ', btnNearbyCenter: 'ಹತ್ತಿರದ ಅಗ್ಗದ ಕೃಷಿ ಕೇಂದ್ರವನ್ನು ಹುಡುಕಿ', btnOpenStore: 'ತೆರೆಯಿರಿ', btnListen: 'ಕೇಳಿ', voiceTitle: 'ಮಾತನಾಡಿ ಕೇಳಿ (Voice AI)', voiceSub: 'ಮೈಕ್ ಒತ್ತಿ: "ಅಗ್ಗದ ಯೂರಿಯಾ", "ಎಲೆ ಪರೀಕ್ಷೆ", "ಹವಾಮಾನ"...', btnStop: 'ನಿಲ್ಲಿಸಿ', greetVoice: 'ನಮಸ್ಕಾರ ರೈತ ಬಾಂಧವರೇ! ನೀವು ಮಾತನಾಡಿ ಎಲೆಯ ರೋಗ ಅಥವಾ ಗೊಬ್ಬರದ ಬಗ್ಗೆ ಕೇಳಬಹುದು.' },
+      ml: { voice: 'ml-IN', appTitle: 'കൃഷി AI കണക്ട്', appSub: 'സ്മാർട്ട് കർഷക സഹായി', btnGps: 'ലൈവ് GPS', tabScan: 'ഇല & രോഗം AI', tabStore: 'വിലകുറഞ്ഞ വിത്ത് & വളം', tabDrone: 'ഡ്രോൺ & ജലസേചനം', tabSchemes: 'സർക്കാർ പദ്ധതികൾ', tabMarket: 'നേരിട്ടുള്ള വിപണി', tabHistory: 'ഹിസ്റ്ററി', scanTitle: 'ഇല തിരിച്ചറിയൽ & പ്ലാന്റ് ഡോക്ടർ', btnPhoto: 'ഇലയുടെ ഫോട്ടോ എടുക്കുക', btnAnalyze: 'ഇല പരിശോധിക്കുക', storeTitle: 'വിലകുറഞ്ഞ വിത്തും വളവും', btnNearbyCenter: 'അടുത്തുള്ള കാർഷിക കേന്ദ്രം കണ്ടെത്തുക', btnOpenStore: 'തുറക്കുക', btnListen: 'കേൾക്കുക', voiceTitle: 'സംസാരിച്ച് ചോദിക്കുക (Voice AI)', voiceSub: 'മൈക്ക് അമർത്തുക: "വളം", "ഇല പരിശോധന", "കാലാവസ്ഥ"...', btnStop: 'നിർത്തുക', greetVoice: 'നമസ്കാരം കർഷക സുഹൃത്തേ! നിങ്ങൾക്ക് സംസാരിച്ച് ഇല രോഗത്തെക്കുറിച്ചോ വളത്തെക്കുറിച്ചോ ചോദിക്കാം.' },
+      or: { voice: 'or-IN', appTitle: 'କୃଷି AI କନେକ୍ଟ', appSub: 'ସ୍ମାର୍ଟ କୃଷକ ସହାୟକ', btnGps: 'ଲାଇଭ୍ GPS', tabScan: 'ପତ୍ର ଓ ରୋଗ AI', tabStore: 'ଶସ୍ତା ବିହନ ଓ ସାର', tabDrone: 'ଡ୍ରୋନ୍ ଓ ଜଳସେଚନ', tabSchemes: 'ସରକାରୀ ଯୋଜନା', tabMarket: 'ସିଧା ମଣ୍ଡି', tabHistory: 'ଇତିହାସ', scanTitle: 'ପତ୍ର ଚିହ୍ନଟ ଏବଂ ପ୍ଲାଣ୍ଟ ଡାକ୍ତର', btnPhoto: 'ପତ୍ରର ଫଟୋ ନିଅନ୍ତୁ', btnAnalyze: 'ପତ୍ର ଯାଞ୍ଚ କରନ୍ତୁ', storeTitle: 'ଶସ୍ତା ବିହନ ଏବଂ ସାର ଫାଇଣ୍ଡର', btnNearbyCenter: 'ନିକଟସ୍ଥ ଶସ୍ତା କୃଷି କେନ୍ଦ୍ର ଖୋଜନ୍ତୁ', btnOpenStore: 'ଖୋଲନ୍ତୁ', btnListen: 'ଶୁଣନ୍ତୁ', voiceTitle: 'କହି ପଚାରନ୍ତୁ (Voice AI)', voiceSub: 'ମାଇକ୍ ଦବାନ୍ତୁ: "ଶସ୍ତା ସାର", "ପତ୍ର ଯାଞ୍ଚ", "ପାଣିପାଗ"...', btnStop: 'ବନ୍ଦ କରନ୍ତୁ', greetVoice: 'ନମସ୍କାର କୃଷକ ଭାଇ! ଆପଣ କହି ପତ୍ର ରୋଗ କିମ୍ବା ଶସ୍ତା ସାର ବିଷୟରେ ପଚାରିପାରିବେ।' }
+    };
+    Object.keys(southEastLangs).forEach(k => {
+      langConfig[k] = { ...langConfig.en, ...southEastLangs[k] };
+    });
+
+    let currentLang = 'en';
     let currentLocationName = 'Airoli, Navi Mumbai';
-    let lastUploadedImage = '';
 
     // ================= 2. TEXT-TO-SPEECH (VOICE ENGINE) =================
     function speakText(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
-      const targetVoice = langConfig[currentLang]?.voice || 'hi-IN';
+      const targetVoice = langConfig[currentLang]?.voice || 'en-IN';
       utter.lang = targetVoice;
       utter.rate = 0.96;
       const voices = window.speechSynthesis.getVoices();
@@ -612,6 +741,9 @@
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
       });
+      renderStore();
+      renderSchemes();
+      calculateSavings();
       speakText(dict.greetVoice);
     }
 
@@ -645,9 +777,10 @@
 
     function detectLiveGPS() {
       const locEl = document.getElementById('liveLocText');
-      locEl.textContent = '📡 Fetching exact GPS location...';
+      const dict = langConfig[currentLang] || langConfig.en;
+      locEl.textContent = '📡 Detecting Live GPS...';
       if (!navigator.geolocation) {
-        locEl.textContent = '📍 GPS not supported — Using Selected Hub';
+        locEl.textContent = `📍 ${currentLocationName}`;
         return;
       }
       navigator.geolocation.getCurrentPosition(
@@ -655,7 +788,6 @@
           const lat = pos.coords.latitude.toFixed(4);
           const lon = pos.coords.longitude.toFixed(4);
           try {
-            // Reverse Geocode Locality
             const geoRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
             const geoData = await geoRes.json();
             const addr = geoData.address || {};
@@ -664,7 +796,6 @@
             currentLocationName = `${area}${city ? ', ' + city : ''}`;
             locEl.textContent = `📍 Live: ${currentLocationName}`;
 
-            // Live Weather from Open-Meteo
             const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m`);
             const wData = await wRes.json();
             if (wData.current) {
@@ -672,16 +803,15 @@
               const h = Math.round(wData.current.relative_humidity_2m);
               document.getElementById('wTemp').textContent = `${t}°C`;
               document.getElementById('wHum').textContent = `${h}%`;
-              document.getElementById('wAdvice').textContent = h > 80 ? 'High humidity: Watch fungal blight' : 'Ideal for leaf spray';
+              document.getElementById('wAdvice').textContent = h > 80 ? dict.adviceHighHum : dict.adviceGood;
             }
-            speakText(`Aapki live location ${currentLocationName} set ho gayi hai.`);
           } catch (e) {
             currentLocationName = `GPS (${lat}, ${lon})`;
             locEl.textContent = `📍 Live GPS: ${lat}, ${lon}`;
           }
         },
         () => {
-          locEl.textContent = `📍 ${currentLocationName} (Allow GPS in browser)`;
+          locEl.textContent = `📍 ${currentLocationName}`;
         },
         { enableHighAccuracy: true, timeout: 8000 }
       );
@@ -698,44 +828,29 @@
     // ================= 5. LEAF IDENTIFIER & DISEASE DIAGNOSIS =================
     const leafDatabase = {
       tomato: {
-        leafName: 'Tomato Leaf (टमाटर का पत्ता)',
-        sciName: 'Solanum lycopersicum',
-        status: 'Early Blight Risk Detected (पत्ते पर धब्बे)',
-        organic: 'Neem Oil (5 ml/litre water) + Trichoderma spray karein.',
-        chemical: 'Mancozeb 75% WP (2 gram/litre) subah ya shaam chhidkav karein.',
-        voiceMsg: 'Yeh Tamatar ka patta hai. Ismein Early Blight ke lakshan hain. Ilaj ke liye Neem oil ya Mancozeb ka chhidkav karein.'
+        en: { leafName: 'Tomato Leaf', sciName: 'Solanum lycopersicum', status: 'Early Blight Risk Detected', organic: 'Spray Neem Oil (5 ml/litre water) + Trichoderma bio-fungicide.', chemical: 'Apply Mancozeb 75% WP (2 g/litre) during morning or evening.' },
+        hi: { leafName: 'टमाटर का पत्ता', sciName: 'Solanum lycopersicum', status: 'अर्ली ब्लाइट (धब्बा रोग) का जोखिम', organic: 'नीम का तेल (5 मिली/लीटर पानी) + ट्राइकोडर्मा का छिड़काव करें।', chemical: 'मैंकोज़ेब 75% WP (2 ग्राम/लीटर) का सुबह या शाम छिड़काव करें।' },
+        mr: { leafName: 'टोमॅटोचे पान', sciName: 'Solanum lycopersicum', status: 'लवकर येणारा करपा रोग (Early Blight)', organic: 'कडुलिंबाचे तेल (5 मिली/लिटर पाणी) + ट्रायकोडर्मा फवारणी करा.', chemical: 'मॅन्कोझेब 75% WP (2 ग्रॅम/लिटर) सकाळी किंवा संध्याकाळी फवारावे.' }
       },
       wheat: {
-        leafName: 'Wheat Leaf (गेहूं का पत्ता)',
-        sciName: 'Triticum aestivum',
-        status: 'Yellow Rust / Nitrogen Need (पीलापन)',
-        organic: 'Jeevamrut aur vermicompost ka upyog karein.',
-        chemical: 'IFFCO Nano Urea (2-4 ml/litre) + Propiconazole spray karein.',
-        voiceMsg: 'Yeh Gehu ka patta hai. Halka peelapan dikh raha hai. IFFCO Nano Urea ka chhidkav karne se patte hare aur swasth honge.'
+        en: { leafName: 'Wheat Leaf', sciName: 'Triticum aestivum', status: 'Mild Nitrogen Deficiency / Yellowing', organic: 'Apply vermicompost and Jeevamrut bio-enhancer.', chemical: 'Spray IFFCO Nano Urea (2-4 ml/litre) for lush green growth.' },
+        hi: { leafName: 'गेहूं का पत्ता', sciName: 'Triticum aestivum', status: 'हल्की नाइट्रोजन की कमी / पीलापन', organic: 'वर्मीकम्पोस्ट और जीवामृत का उपयोग करें।', chemical: 'हरी-भरी फसल के लिए IFFCO नैनो यूरिया (2-4 मिली/लीटर) का छिड़काव करें।' },
+        mr: { leafName: 'गव्हाचे पान', sciName: 'Triticum aestivum', status: 'नायट्रोजनची कमतरता / पिवळेपणा', organic: 'गांडूळ खत आणि जीवामृत वापरावे.', chemical: 'हिरव्यागार वाढीसाठी IFFCO नॅनो युरिया (2-4 मिली/लिटर) फवारावा.' }
       },
       rice: {
-        leafName: 'Paddy / Rice Leaf (धान का पत्ता)',
-        sciName: 'Oryza sativa',
-        status: 'Healthy / Mild Leaf Folder Alert',
-        organic: 'Pheromone traps lagayein aur khet mein paani ka level balanced rakhein.',
-        chemical: 'Cartap Hydrochloride 50% SP zaroorat padne par use karein.',
-        voiceMsg: 'Yeh Dhaan ka patta hai. Patta lagbhag swasth hai, suraksha ke liye pheromone trap lagayein.'
+        en: { leafName: 'Paddy / Rice Leaf', sciName: 'Oryza sativa', status: 'Healthy Leaf • Preventive Care', organic: 'Install pheromone traps (5/acre) and maintain balanced water level.', chemical: 'No immediate chemical spray required.' },
+        hi: { leafName: 'धान का पत्ता', sciName: 'Oryza sativa', status: 'स्वस्थ पत्ता • निवारक देखभाल', organic: 'फेरोमोन ट्रैप (5/एकड़) लगाएं और खेत में संतुलित पानी रखें।', chemical: 'अभी किसी रासायनिक छिड़काव की आवश्यकता नहीं है।' },
+        mr: { leafName: 'भाताचे पान', sciName: 'Oryza sativa', status: 'निरोगी पान • प्रतिबंधात्मक काळजी', organic: 'फेरोमोन सापळे (5/एकर) लावा आणि पाण्याची पातळी संतुलित ठेवा.', chemical: 'सध्या कोणत्याही रासायनिक फवारणीची गरज नाही.' }
       },
       cotton: {
-        leafName: 'Cotton Leaf (कपास का पत्ता)',
-        sciName: 'Gossypium hirsutum',
-        status: 'Whitefly / Leaf Curl Check',
-        organic: 'Yellow sticky traps (8 per acre) aur Neem ark spray karein.',
-        chemical: 'Imidacloprid 17.8% SL (0.5 ml/litre) ka upyog karein.',
-        voiceMsg: 'Yeh Kapas ka patta hai. Safed makkhi se bachav ke liye yellow sticky trap aur neem ark ka chhidkav karein.'
+        en: { leafName: 'Cotton Leaf', sciName: 'Gossypium hirsutum', status: 'Whitefly / Leaf Curl Alert', organic: 'Place yellow sticky traps (8/acre) and spray Neem extract.', chemical: 'Use Imidacloprid 17.8% SL (0.5 ml/litre) if infestation rises.' },
+        hi: { leafName: 'कपास का पत्ता', sciName: 'Gossypium hirsutum', status: 'सफेद मक्खी / पत्ता मरोड़ चेतावनी', organic: 'पीले चिपचिपे ट्रैप (8/एकड़) लगाएं और नीम अर्क का छिड़काव करें।', chemical: 'प्रकोप बढ़ने पर इमिडाक्लोप्रिड 17.8% SL (0.5 मिली/लीटर) का उपयोग करें।' },
+        mr: { leafName: 'कापसाचे पान', sciName: 'Gossypium hirsutum', status: 'पांढरी माशी / पान मुरगळणे सतर्कता', organic: 'पिवळे चिकट सापळे (8/एकर) लावा आणि निंबोळी अर्क फवारा.', chemical: 'प्रादुर्भाव वाढल्यास इमिडाक्लोप्रिड 17.8% SL (0.5 मिली/लिटर) वापरावे.' }
       },
       mango: {
-        leafName: 'Mango / Fruit Leaf (आम का पत्ता)',
-        sciName: 'Mangifera indica',
-        status: 'Healthy Green Leaf (स्वस्थ पत्ता)',
-        organic: 'Patta bilkul swasth hai. Har 30 din mein vermicompost dein.',
-        chemical: 'Kisi chemical spray ki zaroorat nahi hai.',
-        voiceMsg: 'Yeh Aam ka patta hai aur yeh bilkul swasth hai. Kisi dawai ki zaroorat nahi hai.'
+        en: { leafName: 'Mango / Fruit Leaf', sciName: 'Mangifera indica', status: '100% Healthy Green Leaf', organic: 'Leaf is healthy. Apply organic compost once every 30 days.', chemical: 'No chemical treatment needed.' },
+        hi: { leafName: 'आम / फल का पत्ता', sciName: 'Mangifera indica', status: '100% स्वस्थ हरा पत्ता', organic: 'पत्ता पूरी तरह स्वस्थ है। हर 30 दिन में जैविक खाद दें।', chemical: 'किसी रासायनिक उपचार की आवश्यकता नहीं है।' },
+        mr: { leafName: 'आंब्याचे पान', sciName: 'Mangifera indica', status: '100% निरोगी हिरवे पान', organic: 'पान पूर्णपणे निरोगी आहे. दर 30 दिवसांनी सेंद्रिय खत द्यावे.', chemical: 'कोणत्याही रासायनिक उपचारांची गरज नाही.' }
       }
     };
 
@@ -744,9 +859,8 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
-        lastUploadedImage = e.target.result;
         const img = document.getElementById('leafPreview');
-        img.src = lastUploadedImage;
+        img.src = e.target.result;
         img.style.display = 'block';
       };
       reader.readAsDataURL(file);
@@ -758,65 +872,36 @@
         const keys = ['tomato', 'wheat', 'rice', 'cotton', 'mango'];
         hint = keys[Math.floor(Math.random() * keys.length)];
       }
-      const data = leafDatabase[hint];
+      const cropSet = leafDatabase[hint];
+      const data = cropSet[currentLang] || cropSet.en;
+      const dict = langConfig[currentLang] || langConfig.en;
+      const voiceSummary = `${data.leafName}. ${data.status}. ${data.organic}`;
+
       const resBox = document.getElementById('leafResult');
       resBox.style.display = 'block';
       resBox.innerHTML = `
-        <span class="badge">✅ AI Leaf Identification Complete</span>
+        <span class="badge">✅ AI Leaf Identification</span>
         <h3 style="color:var(--primary); font-size:1rem; margin-bottom:4px;">🌿 ${data.leafName}</h3>
         <p style="font-size:0.8rem; margin-bottom:6px;"><strong>Scientific Name:</strong> <em>${data.sciName}</em></p>
-        <p style="font-size:0.85rem; margin-bottom:6px;"><strong>Health Status:</strong> ${data.status}</p>
-        <p style="font-size:0.84rem; margin-bottom:4px;"><strong>🌱 Organic Solution:</strong> ${data.organic}</p>
-        <p style="font-size:0.84rem; margin-bottom:8px;"><strong>🧪 Chemical / Nutrient:</strong> ${data.chemical}</p>
-        <button class="btn btn-sm" onclick="speakText('${data.voiceMsg.replace(/'/g, "\\'")}')">🔊 Suniye (Listen in Your Language)</button>
+        <p style="font-size:0.85rem; margin-bottom:6px;"><strong>Status:</strong> ${data.status}</p>
+        <p style="font-size:0.84rem; margin-bottom:4px;"><strong>🌱 Organic:</strong> ${data.organic}</p>
+        <p style="font-size:0.84rem; margin-bottom:8px;"><strong>🧪 Treatment:</strong> ${data.chemical}</p>
+        <button class="btn btn-sm" onclick="speakText('${voiceSummary.replace(/'/g, "\\'")}')">🔊 ${dict.btnListen}</button>
       `;
       saveHistoryItem(data.leafName, data.status);
-      speakText(data.voiceMsg);
+      speakText(voiceSummary);
     }
 
-    // ================= 6. SASTA SEEDS & FERTILIZER FINDER =================
-    const storeDeals = [
-      {
-        type: 'fertilizer',
-        name: 'IFFCO e-Bazar (Sarkari Rate)',
-        offer: 'Nano Urea ₹225 • Neem Coated Urea ₹242/bag',
-        desc: 'Bina kisi extra commission ke sarkari rate par khad aur free home delivery.',
-        url: 'https://www.iffcobazar.in',
-        voice: 'IFFCO e-Bazar par sarkari rate mein Nano Urea 225 rupaye aur Urea 242 rupaye bag mein uplabdh hai.'
-      },
-      {
-        type: 'seeds',
-        name: 'BigHaat Kisan App (Seasonal Sale)',
-        offer: 'Up to 35% OFF on Hybrid Vegetable & Crop Seeds',
-        desc: 'Tamatar, Mirchi, Gehu aur Dhan ke certified hybrid beej par sale discount.',
-        url: 'https://www.bighaat.com',
-        voice: 'BigHaat app par hybrid beej aur bio-fertilizers par 35 pratishat tak ki sale chhoot chal rahi hai.'
-      },
-      {
-        type: 'seeds',
-        name: 'AgroStar — Cash on Delivery (COD)',
-        offer: 'Combo Offer: Seeds + Growth Promoter 25% OFF',
-        desc: 'Gaon mein doorstep delivery aur Cash on Delivery suvidha ke saath.',
-        url: 'https://www.agrostar.in',
-        voice: 'AgroStar par beej aur fasal suraksha combo par 25 pratishat chhoot aur Cash on Delivery uplabdh hai.'
-      },
-      {
-        type: 'fertilizer',
-        name: 'e-NAM & Krishi Kendra Subsidy',
-        offer: '50% Govt Subsidy on Certified Seeds & Bio-Khad',
-        desc: 'Apne nazdiki Krishi Seva Kendra se PM-KISAN ID par sasta beej aur khad lein.',
-        url: 'https://enam.gov.in',
-        voice: 'Nazdiki Krishi Seva Kendra aur e-NAM portal par sarkari subsidy ke saath 50 pratishat kam daam par beej mil rahe hain.'
-      }
-    ];
-
+    // ================= 6. AFFORDABLE SEEDS & FERTILIZER FINDER =================
     function renderStore() {
       const filter = document.getElementById('storeFilter').value;
+      const dict = langConfig[currentLang] || langConfig.en;
       const list = document.getElementById('storeList');
       list.innerHTML = '';
-      storeDeals
+      (dict.stores || langConfig.en.stores)
         .filter(d => filter === 'all' || d.type === filter)
         .forEach(item => {
+          const voiceStr = `${item.name}. ${item.offer}. ${item.desc}`;
           const div = document.createElement('div');
           div.className = 'item-card';
           div.innerHTML = `
@@ -826,8 +911,8 @@
             </div>
             <p style="font-size:0.83rem; margin-bottom:6px;">${item.desc}</p>
             <div class="item-actions">
-              <a href="${item.url}" target="_blank" class="btn btn-sm" style="text-decoration:none;">🌐 Open Store</a>
-              <button class="btn btn-outline btn-sm" onclick="speakText('${item.voice.replace(/'/g, "\\'")}')">🔊 Suniye</button>
+              <a href="${item.url}" target="_blank" class="btn btn-sm" style="text-decoration:none;">🌐 ${dict.btnOpenStore}</a>
+              <button class="btn btn-outline btn-sm" onclick="speakText('${voiceStr.replace(/'/g, "\\'")}')">🔊 ${dict.btnListen}</button>
             </div>
           `;
           list.appendChild(div);
@@ -842,46 +927,28 @@
     // ================= 7. SMART IRRIGATION & DRONE CALCULATOR =================
     function calculateSavings() {
       const acres = parseFloat(document.getElementById('acreInput').value) || 1;
+      const dict = langConfig[currentLang] || langConfig.en;
       const waterSaved = Math.round(acres * 18500);
       const moneySaved = Math.round(acres * 4200);
       const sprayTime = Math.round(acres * 12);
-      const msg = `${acres} acre khet mein Smart Drip aur Kisan Drone se ${waterSaved} litre paani aur ${moneySaved} rupaye ki bachat hogi. Sirf ${sprayTime} minute mein spray poora hoga.`;
+      const msg = `${acres} acres: ${waterSaved} litres water saved and ₹${moneySaved} input cost saved using smart drip irrigation and agri-drones.`;
       document.getElementById('droneResult').innerHTML = `
         <span class="badge">🚁 Precision ROI & Job-Safe Impact</span>
         <p style="margin-bottom:5px;"><strong>💧 Water Saved:</strong> ${waterSaved.toLocaleString()} Litres / season</p>
         <p style="margin-bottom:5px;"><strong>💰 Input Cost Saved:</strong> ₹${moneySaved.toLocaleString()} (30% less fertilizer waste)</p>
         <p style="margin-bottom:5px;"><strong>⏱️ Drone Spray Time:</strong> Only ${sprayTime} mins for ${acres} acres</p>
         <p style="font-size:0.8rem; color:var(--primary);">👩‍🌾 <strong>Rural Job Creation:</strong> Local youth & <em>Namo Drone Didi</em> operators earn ₹800–₹1,200/acre.</p>
-        <button class="btn btn-sm" style="margin-top:6px;" onclick="speakText('${msg}')">🔊 Suniye</button>
+        <button class="btn btn-sm" style="margin-top:6px;" onclick="speakText('${msg}')">🔊 ${dict.btnListen}</button>
       `;
     }
 
     // ================= 8. GOVERNMENT SCHEMES =================
-    const schemesData = [
-      {
-        title: 'PM-KISAN Samman Nidhi Yojana',
-        benefit: '₹6,000 / Year Direct Bank Transfer',
-        detail: 'Har patra kisan parivar ko har saal 3 kishton mein ₹6,000 seedhe bank khate mein milte hain.',
-        voice: 'PM Kisan Samman Nidhi Yojana mein har saal 6000 rupaye seedhe kisan ke bank khate mein aate hain.'
-      },
-      {
-        title: 'Namo Drone Didi & Krishi Yantra Subsidy',
-        benefit: 'Up to 80% Subsidy on Agri Drones',
-        detail: 'Mahila Self-Help Groups (SHGs) aur kisan samuhon ko drone kharidne par 80% tak sarkari subsidy.',
-        voice: 'Namo Drone Didi yojana ke tahat mahila samooh ko kheti ke drone par 80 pratishat tak subsidy milti hai.'
-      },
-      {
-        title: 'Pradhan Mantri Fasal Bima Yojana (PMFBY)',
-        benefit: 'Low Premium Crop Insurance (1.5% - 2%)',
-        detail: 'Barish, sukha ya ole se fasal kharab hone par poora bima claim milta hai.',
-        voice: 'Pradhan Mantri Fasal Bima Yojana mein sirf dedh se do pratishat premium par fasal ka poora bima hota hai.'
-      }
-    ];
-
     function renderSchemes() {
+      const dict = langConfig[currentLang] || langConfig.en;
       const box = document.getElementById('schemesList');
       box.innerHTML = '';
-      schemesData.forEach(s => {
+      (dict.schemes || langConfig.en.schemes).forEach(s => {
+        const voiceStr = `${s.title}. ${s.benefit}. ${s.detail}`;
         const div = document.createElement('div');
         div.className = 'item-card';
         div.innerHTML = `
@@ -890,19 +957,20 @@
             <span class="badge">${s.benefit}</span>
           </div>
           <p style="font-size:0.83rem; margin-bottom:6px;">${s.detail}</p>
-          <button class="btn btn-outline btn-sm" onclick="speakText('${s.voice}')">🔊 Yojana Suniye</button>
+          <button class="btn btn-outline btn-sm" onclick="speakText('${voiceStr.replace(/'/g, "\\'")}')">🔊 ${dict.btnListen}</button>
         `;
         box.appendChild(div);
       });
     }
 
-    // ================= 9. DIRECT MANDI MARKETPLACE =================
+    // ================= 9. DIRECT MARKETPLACE =================
     let marketListings = [
       { crop: 'Fresh Nasik Red Onion', price: '25 Quintal @ ₹2,150/qtl', loc: 'Nashik Hub', farmer: 'Ramesh Patil' },
-      { crop: 'Sharbati Gehu (Wheat)', price: '40 Quintal @ ₹2,850/qtl', loc: 'Indore Hub', farmer: 'Suresh Verma' }
+      { crop: 'Sharbati Wheat', price: '40 Quintal @ ₹2,850/qtl', loc: 'Indore Hub', farmer: 'Suresh Verma' }
     ];
 
     function renderMarket() {
+      const dict = langConfig[currentLang] || langConfig.en;
       const box = document.getElementById('marketList');
       box.innerHTML = '';
       marketListings.forEach(m => {
@@ -914,7 +982,7 @@
             <span class="badge">${m.price}</span>
           </div>
           <p style="font-size:0.8rem; margin-bottom:6px;">📍 ${m.loc} • 👨‍🌾 ${m.farmer}</p>
-          <button class="btn btn-sm" onclick="speakText('${m.crop} ${m.price} par ${m.loc} mein uplabdh hai.')">📞 Direct Connect / Suniye</button>
+          <button class="btn btn-sm" onclick="speakText('${m.crop} ${m.price} at ${m.loc}')">📞 ${dict.btnListen}</button>
         `;
         box.appendChild(div);
       });
@@ -924,14 +992,14 @@
       const crop = document.getElementById('sellCrop').value.trim();
       const price = document.getElementById('sellPrice').value.trim();
       if (!crop || !price) return;
-      marketListings.unshift({ crop, price, loc: currentLocationName, farmer: 'Verified Kisan (You)' });
+      marketListings.unshift({ crop, price, loc: currentLocationName, farmer: 'Verified Farmer (You)' });
       document.getElementById('sellCrop').value = '';
       document.getElementById('sellPrice').value = '';
       renderMarket();
-      speakText(`Aapki fasal ${crop} direct mandi mein list ho gayi hai.`);
+      speakText(`${crop} listed in direct market.`);
     }
 
-    // ================= 10. REMINDERS & OFFLINE HISTORY (LOCALSTORAGE) =================
+    // ================= 10. REMINDERS & OFFLINE HISTORY =================
     function addReminder() {
       const val = document.getElementById('reminderInput').value.trim();
       if (!val) return;
@@ -940,13 +1008,13 @@
       localStorage.setItem('krishi_reminders', JSON.stringify(list));
       document.getElementById('reminderInput').value = '';
       renderReminders();
-      speakText(`Reminder set ho gaya hai: ${val}`);
+      speakText(`Reminder saved: ${val}`);
     }
 
     function renderReminders() {
       const list = JSON.parse(localStorage.getItem('krishi_reminders') || '[]');
       const box = document.getElementById('reminderList');
-      box.innerHTML = list.length ? '' : '<p style="font-size:0.82rem;">Abhi koi reminder nahi hai.</p>';
+      box.innerHTML = list.length ? '' : '<p style="font-size:0.82rem;">No active reminders yet.</p>';
       list.forEach(r => {
         const d = document.createElement('div');
         d.className = 'item-card';
@@ -965,7 +1033,7 @@
     function renderHistory() {
       const hist = JSON.parse(localStorage.getItem('krishi_history') || '[]');
       const box = document.getElementById('historyList');
-      box.innerHTML = hist.length ? '' : '<p style="font-size:0.82rem;">Koi purana scan record nahi hai.</p>';
+      box.innerHTML = hist.length ? '' : '<p style="font-size:0.82rem;">No saved leaf scan records yet.</p>';
       hist.forEach(h => {
         const d = document.createElement('div');
         d.className = 'item-card';
@@ -986,7 +1054,7 @@
     function toggleVoiceAssistant() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
-        alert('Aapke browser mein voice input supported nahi hai. Chrome browser use karein.');
+        alert('Voice input is not supported in this browser. Please use Google Chrome.');
         return;
       }
 
@@ -997,7 +1065,7 @@
 
       stopSpeaking();
       recognition = new SpeechRecognition();
-      recognition.lang = langConfig[currentLang]?.voice || 'hi-IN';
+      recognition.lang = langConfig[currentLang]?.voice || 'en-IN';
       recognition.interimResults = false;
       recognition.maxAlternatives = 1;
 
@@ -1008,19 +1076,19 @@
       recognition.onstart = () => {
         isListening = true;
         micBtn.classList.add('listening');
-        vTitle.textContent = 'Listening... Boliye 🎙️';
-        vSub.textContent = 'Puchiye: "Sasta urea", "Patta check", "Yojana"...';
+        vTitle.textContent = 'Listening... 🎙️';
       };
 
       recognition.onresult = (event) => {
         const transcript = event.results[0][0].transcript;
-        vTitle.textContent = `Aapne kaha: "${transcript}"`;
+        vTitle.textContent = `"${transcript}"`;
         handleVoiceCommand(transcript.toLowerCase());
       };
 
       recognition.onerror = () => {
-        vTitle.textContent = 'Bolkar Pucho (Voice AI)';
-        vSub.textContent = 'Aawaz samajh nahi aayi, dobara mic dabayein.';
+        const dict = langConfig[currentLang] || langConfig.en;
+        vTitle.textContent = dict.voiceTitle;
+        vSub.textContent = dict.voiceSub;
       };
 
       recognition.onend = () => {
@@ -1035,41 +1103,41 @@
       const tabs = document.querySelectorAll('.tab-btn');
       const vSub = document.getElementById('voiceSub');
 
-      if (cmd.includes('beej') || cmd.includes('seed') || cmd.includes('khad') || cmd.includes('urea') || cmd.includes('fertilizer') || cmd.includes('sasta') || cmd.includes('बियाणे') || cmd.includes('खत') || cmd.includes('खाद') || cmd.includes('बीज')) {
+      if (cmd.includes('seed') || cmd.includes('fertilizer') || cmd.includes('urea') || cmd.includes('affordable') || cmd.includes('cheap') || cmd.includes('beej') || cmd.includes('khad') || cmd.includes('sasta') || cmd.includes('बियाणे') || cmd.includes('खत') || cmd.includes('खाद') || cmd.includes('बीज')) {
         openTab('tabStore', tabs[1]);
-        const reply = 'Sasta Seeds aur Fertilizer store khol diya hai. IFFCO e-Bazar par sarkari rate mein Urea aur BigHaat par beej par 35 pratishat chhoot mil rahi hai.';
+        const reply = currentLang === 'hi' ? 'सस्ता बीज और खाद स्टोर खोल दिया है।' : currentLang === 'mr' ? 'स्वस्त बियाणे आणि खत स्टोअर उघडले आहे.' : 'Opened Affordable Seeds and Fertilizer Finder.';
         vSub.textContent = reply;
         speakText(reply);
-      } else if (cmd.includes('leaf') || cmd.includes('patta') || cmd.includes('bimari') || cmd.includes('disease') || cmd.includes('पान') || cmd.includes('रोग') || cmd.includes('पत्ता')) {
+      } else if (cmd.includes('leaf') || cmd.includes('plant') || cmd.includes('disease') || cmd.includes('scan') || cmd.includes('patta') || cmd.includes('पान') || cmd.includes('पत्ता')) {
         openTab('tabScan', tabs[0]);
-        const reply = 'Leaf Scanner khol diya hai. Patte ki photo click karein, main uska naam aur bimari ka ilaj bataunga.';
+        const reply = currentLang === 'hi' ? 'पत्ता स्कैनर खोल दिया है।' : currentLang === 'mr' ? 'पान स्कॅनर उघडले आहे.' : 'Opened Leaf Identifier and Plant Doctor.';
         vSub.textContent = reply;
         speakText(reply);
-      } else if (cmd.includes('drone') || cmd.includes('paani') || cmd.includes('sinchai') || cmd.includes('irrigation') || cmd.includes('ड्रोन')) {
+      } else if (cmd.includes('drone') || cmd.includes('water') || cmd.includes('irrigation') || cmd.includes('ड्रोन')) {
         openTab('tabDrone', tabs[2]);
         calculateSavings();
-        const reply = 'Smart Irrigation aur Drone calculator khol diya hai.';
+        const reply = currentLang === 'hi' ? 'स्मार्ट सिंचाई और ड्रोन कैलकुलेटर खोल दिया है।' : currentLang === 'mr' ? 'स्मार्ट सिंचन आणि ड्रोन कॅल्क्युलेटर उघडले आहे.' : 'Opened Smart Irrigation and Drone Savings Calculator.';
         vSub.textContent = reply;
         speakText(reply);
-      } else if (cmd.includes('yojana') || cmd.includes('scheme') || cmd.includes('sarkari') || cmd.includes('योजना')) {
+      } else if (cmd.includes('scheme') || cmd.includes('govt') || cmd.includes('yojana') || cmd.includes('योजना')) {
         openTab('tabSchemes', tabs[3]);
-        const reply = 'Sarkari Kisan Yojanaon ki list khol di hai. PM Kisan mein 6000 rupaye saalana milte hain.';
+        const reply = currentLang === 'hi' ? 'सरकारी किसान योजनाएं खोल दी हैं।' : currentLang === 'mr' ? 'सरकारी शेतकरी योजना उघडल्या आहेत.' : 'Opened Government Farmer Schemes.';
         vSub.textContent = reply;
         speakText(reply);
-      } else if (cmd.includes('mandi') || cmd.includes('market') || cmd.includes('bechna') || cmd.includes('मंडी')) {
+      } else if (cmd.includes('market') || cmd.includes('sell') || cmd.includes('mandi') || cmd.includes('मंडी')) {
         openTab('tabMarket', tabs[4]);
-        const reply = 'Direct Farmer Mandi khol di hai. Yahan aap apni fasal seedha kharidaron ko bech sakte hain.';
+        const reply = currentLang === 'hi' ? 'सीधा किसान बाज़ार खोल दिया है।' : currentLang === 'mr' ? 'थेट शेतकरी बाजार उघडला आहे.' : 'Opened Direct Farmer-to-Buyer Market.';
         vSub.textContent = reply;
         speakText(reply);
-      } else if (cmd.includes('mausam') || cmd.includes('weather') || cmd.includes('location') || cmd.includes('मौसम')) {
+      } else if (cmd.includes('weather') || cmd.includes('location') || cmd.includes('mausam') || cmd.includes('मौसम')) {
         detectLiveGPS();
         const temp = document.getElementById('wTemp').textContent;
         const hum = document.getElementById('wHum').textContent;
-        const reply = `Aapki location ${currentLocationName} mein abhi tapman ${temp} aur nami ${hum} hai.`;
+        const reply = `${currentLocationName}: ${temp}, Humidity ${hum}.`;
         vSub.textContent = reply;
         speakText(reply);
       } else {
-        const reply = `Aapne "${cmd}" poocha. Kripya patte ki photo scan karein ya sasta beej, yojana, ya mausam ke baare mein poochein.`;
+        const reply = `${cmd}`;
         vSub.textContent = reply;
         speakText(reply);
       }
