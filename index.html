@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Krishi AI Connect – Smart Agriculture Platform</title>
+  <title>Krishi AI Connect – Precision Farming 4.0 & Leaf Identifier</title>
   <style>
     :root {
       --primary: #1b5e20;
@@ -208,6 +208,32 @@
     .btn-speak { background: var(--accent); width: 100%; margin-top: 10px; }
     .btn-expert { background: #0f766e; width: 100%; margin-top: 8px; }
 
+    /* Drone Savings Stat Grid */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stat-box {
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .stat-lbl {
+      font-size: 0.74rem;
+      color: #334155;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
     /* Sample Chips */
     .chip-row {
       display: flex;
@@ -277,12 +303,13 @@
       gap: 8px;
       margin-top: 10px;
     }
-    .form-grid input, .input-row input {
+    .form-grid input, .form-grid select, .input-row input {
       width: 100%;
       padding: 10px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 0.9rem;
+      background: #fff;
     }
     .input-row {
       display: flex;
@@ -415,10 +442,11 @@
     </div>
   </div>
 
-  <!-- NAVIGATION TABS -->
+  <!-- NAVIGATION TABS (Now includes Drone & Irrigation + Leaf ID + Crop Doctor + Schemes + Market + History) -->
   <div class="nav-tabs">
     <button type="button" class="tab-btn active" onclick="openTab('tabLeaf', this)" id="navLeaf">🍃 Leaf & Tree ID</button>
     <button type="button" class="tab-btn" onclick="openTab('tabCrop', this)" id="navCrop">🩺 Crop Doctor</button>
+    <button type="button" class="tab-btn" onclick="openTab('tabDrone', this)" id="navDrone">🚁 Drone & Irrigation</button>
     <button type="button" class="tab-btn" onclick="openTab('tabSchemes', this)" id="navSchemes">🏛️ Govt Schemes</button>
     <button type="button" class="tab-btn" onclick="openTab('tabMarket', this)" id="navMarket">🛒 Market & Buyers</button>
     <button type="button" class="tab-btn" onclick="openTab('tabHistory', this)" id="navHistory">🕒 History & Reminders</button>
@@ -489,7 +517,55 @@
       </div>
     </div>
 
-    <!-- TAB 3: GOVERNMENT SCHEMES -->
+    <!-- TAB 3: RESTORED SMART DRONE & IRRIGATION SYSTEM -->
+    <div id="tabDrone" class="tab-panel">
+      <div class="card">
+        <h2 id="droneCardTitle">🚁 Precision Drone Spraying & Smart Irrigation</h2>
+        <p id="droneCardDesc">Calculate water, pesticide, and time savings using AI-guided Drone Spraying & IoT Drip Irrigation (Namo Drone Didi supported).</p>
+
+        <div class="form-grid">
+          <input type="number" id="farmAcres" value="5" min="1" placeholder="Enter Farm Area in Acres (e.g., 5)" />
+          <select id="droneCropType">
+            <option value="Paddy / Wheat">Crop: Paddy / Wheat</option>
+            <option value="Cotton / Soybean">Crop: Cotton / Soybean</option>
+            <option value="Onion / Vegetables">Crop: Onion / Vegetables</option>
+            <option value="Sugarcane / Horticulture">Crop: Sugarcane / Horticulture</option>
+          </select>
+          <button type="button" class="btn-action btn-gal" onclick="calculateDroneSavings()" id="btnCalcDrone">🚁 Calculate Water & Pesticide Savings</button>
+        </div>
+
+        <div class="stat-grid" id="droneStatsGrid">
+          <div class="stat-box">
+            <div class="stat-val" id="waterSavedVal">4,500 L</div>
+            <div class="stat-lbl">Water Saved (~90%)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="chemSavedVal">30%</div>
+            <div class="stat-lbl">Pesticide Saved</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="timeSavedVal">40 Mins</div>
+            <div class="stat-lbl">Drone Spray Time</div>
+          </div>
+        </div>
+
+        <div id="droneResultBox" class="result-card" style="display:block; margin-top:12px;">
+          <div class="result-title" id="dronePlanTitle">Precision Drone & Drip Plan (5 Acres)</div>
+          <div class="result-text" id="dronePlanDesc">
+            Traditional manual spraying uses ~1,000 L water for 5 acres and takes 2 days. AI Precision Drone spraying requires only ~100 L water (saving 4,500 L), prevents chemical inhalation for farmers, and finishes in ~40 minutes.
+          </div>
+          <button type="button" class="btn-action btn-speak" onclick="speakText('dronePlanTitle', 'dronePlanDesc')">🔊 Listen Drone Savings Plan</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>💧 IoT Soil Moisture & Smart Drip Control</h2>
+        <p>• <strong>Soil Moisture Sensor Status:</strong> 42% (Optimal – Drip Pump Standby)</p>
+        <p style="margin-top:4px;">• <strong>Namo Drone Didi Subsidy:</strong> Up to 80% financial assistance for Women Self-Help Groups (SHGs) to operate Agri-Drones locally.</p>
+      </div>
+    </div>
+
+    <!-- TAB 4: GOVERNMENT SCHEMES -->
     <div id="tabSchemes" class="tab-panel">
       <div class="card">
         <h2 id="schemeCardTitle">🏛️ Government Schemes Awareness</h2>
@@ -498,21 +574,21 @@
           <p>Financial support of ₹6,000 per year in 3 equal installments directly to farmer bank accounts.</p>
         </div>
         <div class="item-row">
-          <strong>2. Pradhan Mantri Fasal Bima Yojana (PMFBY)</strong>
+          <strong>2. Namo Drone Didi & SMAM Drone Subsidy</strong>
+          <p>Subsidized agricultural drones for rural youth and Women SHGs for precision crop spraying.</p>
+        </div>
+        <div class="item-row">
+          <strong>3. Pradhan Mantri Fasal Bima Yojana (PMFBY)</strong>
           <p>Crop insurance protection against unseasonal rain, drought, and pest damage at minimal premium.</p>
         </div>
         <div class="item-row">
-          <strong>3. Soil Health Card Scheme</strong>
-          <p>Free soil nutrient testing and crop-wise fertilizer dosage recommendations.</p>
-        </div>
-        <div class="item-row">
-          <strong>4. Kisan Credit Card (KCC)</strong>
-          <p>Low-interest short-term loans for seeds, fertilizers, and agricultural equipment.</p>
+          <strong>4. Soil Health Card & Kisan Credit Card (KCC)</strong>
+          <p>Free soil nutrient testing and low-interest short-term loans for seeds and fertilizers.</p>
         </div>
       </div>
     </div>
 
-    <!-- TAB 4: SEEDS, MANDI RATES & DIRECT BUYER CONNECT -->
+    <!-- TAB 5: SEEDS, MANDI RATES & DIRECT BUYER CONNECT -->
     <div id="tabMarket" class="tab-panel">
       <div class="card">
         <h2 id="buyerCardTitle">🤝 Direct Farmer-to-Buyer Connect</h2>
@@ -548,13 +624,13 @@
       </div>
     </div>
 
-    <!-- TAB 5: HISTORY, REMINDERS & UPLOAD HISTORY -->
+    <!-- TAB 6: HISTORY, REMINDERS & UPLOAD HISTORY -->
     <div id="tabHistory" class="tab-panel">
       <div class="card">
         <h2 id="remCardTitle">⏰ Farming Reminders</h2>
-        <p>Set irrigation, fertilizer, or spray reminders:</p>
+        <p>Set irrigation, fertilizer, or drone spray reminders:</p>
         <div class="input-row">
-          <input type="text" id="reminderInput" placeholder="e.g., Spray Neem oil tomorrow at 5 PM" />
+          <input type="text" id="reminderInput" placeholder="e.g., Schedule Drone Neem spray tomorrow at 5 PM" />
           <button type="button" class="btn-action btn-gal" onclick="addReminder()" style="padding:10px 14px;">Add</button>
         </div>
         <ul id="reminderList" class="history-list"></ul>
@@ -577,7 +653,7 @@
         <li><strong>Select Language:</strong> Choose from 12 Indian languages in the top bar for text & voice support.</li>
         <li><strong>Select District / Live GPS:</strong> Pick your State & Farming District/Village or tap Detect Live GPS.</li>
         <li><strong>Identify Any Leaf:</strong> Open <em>Leaf & Tree ID</em>, capture or upload a leaf photo to see its tree/flower name & lifespan.</li>
-        <li><strong>Scan Crop & Sell Directly:</strong> Check crop diseases in <em>Crop Doctor</em> and list your harvest in <em>Market & Buyers</em>.</li>
+        <li><strong>Crop Doctor & Drone Savings:</strong> Check crop diseases in <em>Crop Doctor</em>, calculate water/pesticide savings in <em>Drone & Irrigation</em>, and sell directly in <em>Market & Buyers</em>.</li>
       </ol>
       <div class="dual-upload">
         <button type="button" class="btn-action btn-speak" style="margin-top:0;" onclick="speakGuide()">🔊 Listen Guide</button>
@@ -590,7 +666,7 @@
   <button type="button" class="voice-fab" onclick="startVoiceAssistant()">🎙️ <span id="voiceFabLabel">Ask Krishi AI</span></button>
 
   <script>
-    // 1. ALL FARMING STATES, DISTRICTS, VILLAGES & AGRI HUBS (Including all Survey Responses)
+    // 1. ALL FARMING STATES, DISTRICTS, VILLAGES & AGRI HUBS
     const farmingLocations = {
       "Maharashtra": [
         "Airoli / Navi Mumbai Hub",
@@ -705,7 +781,7 @@
       document.getElementById('gpsStatusText').textContent = `📍 ${hub}, ${st} • Temp: 29°C • Humidity: 62%`;
     }
 
-    // 2. ALL 12 INDIAN LANGUAGES DICTIONARY (Text + Speech Codes)
+    // 2. ALL 12 INDIAN LANGUAGES DICTIONARY
     const translations = {
       en: {
         uiTitle: "Krishi AI Connect",
@@ -713,6 +789,7 @@
         btnDetectGps: "Detect Live GPS",
         navLeaf: "🍃 Leaf & Tree ID",
         navCrop: "🩺 Crop Doctor",
+        navDrone: "🚁 Drone & Irrigation",
         navSchemes: "🏛️ Govt Schemes",
         navMarket: "🛒 Market & Buyers",
         navHistory: "🕒 History & Reminders",
@@ -726,6 +803,9 @@
         btnCropCam: "📷 Take Photo",
         btnCropGal: "🖼️ Upload Crop",
         btnCropSpeak: "🔊 Listen Solution",
+        droneCardTitle: "🚁 Precision Drone Spraying & Smart Irrigation",
+        droneCardDesc: "Calculate water, pesticide, and time savings using AI-guided Drone Spraying & IoT Drip Irrigation.",
+        btnCalcDrone: "🚁 Calculate Water & Pesticide Savings",
         schemeCardTitle: "🏛️ Government Schemes Awareness",
         buyerCardTitle: "🤝 Direct Farmer-to-Buyer Connect",
         buyerCardDesc: "List your harvest directly for local buyers to get fair mandi prices without middlemen:",
@@ -734,7 +814,7 @@
         remCardTitle: "⏰ Farming Reminders",
         histCardTitle: "📂 Upload & Scan History",
         voiceFabLabel: "Ask Krishi AI",
-        voicePrompt: "Hello! Welcome to Krishi AI Connect. How can I help you with leaf identification, crop health, or direct buyers today?",
+        voicePrompt: "Hello! Welcome to Krishi AI Connect. How can I help you with leaf identification, crop health, drone spraying, or direct buyers today?",
         speechCode: "en-IN"
       },
       hi: {
@@ -743,6 +823,7 @@
         btnDetectGps: "लाइव GPS देखें",
         navLeaf: "🍃 पत्ता और पेड़ पहचानें",
         navCrop: "🩺 फसल डॉक्टर",
+        navDrone: "🚁 ड्रोन और सिंचाई",
         navSchemes: "🏛️ सरकारी योजनाएं",
         navMarket: "🛒 मंडी और खरीदार",
         navHistory: "🕒 हिस्ट्री और रिमाइंडर",
@@ -756,6 +837,9 @@
         btnCropCam: "📷 फोटो खींचें",
         btnCropGal: "🖼️ फसल अपलोड करें",
         btnCropSpeak: "🔊 समाधान सुनें",
+        droneCardTitle: "🚁 स्मार्ट ड्रोन छिड़काव और सिंचाई",
+        droneCardDesc: "AI ड्रोन छिड़काव और स्मार्ट सिंचाई से पानी, कीटनाशक और समय की बचत की गणना करें।",
+        btnCalcDrone: "🚁 पानी और कीटनाशक बचत देखें",
         schemeCardTitle: "🏛️ सरकारी योजनाएं",
         buyerCardTitle: "🤝 सीधे खरीदार से जुड़ें (बिना बिचौलिए)",
         buyerCardDesc: "उचित मंडी भाव पाने के लिए अपनी फसल सीधे खरीदारों के लिए लिस्ट करें:",
@@ -773,6 +857,7 @@
         btnDetectGps: "लाइव्ह GPS शोधा",
         navLeaf: "🍃 पान आणि झाड ओळखा",
         navCrop: "🩺 पीक डॉक्टर",
+        navDrone: "🚁 ड्रोन आणि सिंचन",
         navSchemes: "🏛️ सरकारी योजना",
         navMarket: "🛒 बाजार आणि खरेदीदार",
         navHistory: "🕒 इतिहास आणि स्मरणपत्र",
@@ -786,6 +871,9 @@
         btnCropCam: "📷 फोटो काढा",
         btnCropGal: "🖼️ पीक अपलोड करा",
         btnCropSpeak: "🔊 उपाय ऐका",
+        droneCardTitle: "🚁 स्मार्ट ड्रोन फवारणी आणि सिंचन",
+        droneCardDesc: "AI ड्रोन फवारणीमुळे पाणी, कीटकनाशके आणि वेळेची किती बचत होते ते पहा.",
+        btnCalcDrone: "🚁 पाणी आणि औषध बचत मोजा",
         schemeCardTitle: "🏛️ सरकारी योजना माहिती",
         buyerCardTitle: "🤝 थेट खरेदीदार संपर्क",
         buyerCardDesc: "मध्यस्थांशिवाय योग्य भाव मिळवण्यासाठी तुमचे पीक थेट खरेदीदारांसाठी नोंदवा:",
@@ -803,6 +891,7 @@
         btnDetectGps: "લાઇવ GPS શોધો",
         navLeaf: "🍃 પાંદડું અને વૃક્ષ ઓળખો",
         navCrop: "🩺 પાક ડૉક્ટર",
+        navDrone: "🚁 ડ્રોન અને સિંચાઈ",
         navSchemes: "🏛️ સરકારી યોજનાઓ",
         navMarket: "🛒 બજાર અને ખરીદનાર",
         navHistory: "🕒 ઇતિહાસ અને રિમાઇન્ડર",
@@ -816,6 +905,9 @@
         btnCropCam: "📷 ફોટો પાડો",
         btnCropGal: "🖼️ પાક અપલોડ કરો",
         btnCropSpeak: "🔊 ઉપાય સાંભળો",
+        droneCardTitle: "🚁 સ્માર્ટ ડ્રોન છંટકાવ અને સિંચાઈ",
+        droneCardDesc: "AI ડ્રોન છંટકાવથી પાણી, દવા અને સમયની બચતની ગણતરી કરો.",
+        btnCalcDrone: "🚁 પાણી અને દવાની બચત જુઓ",
         schemeCardTitle: "🏛️ સરકારી યોજનાઓની માહિતી",
         buyerCardTitle: "🤝 સીધા ખરીદનાર સાથે જોડાઓ",
         buyerCardDesc: "વચેટિયા વિના યોગ્ય ભાવ મેળવવા માટે તમારો પાક સીધો ખરીદનારાઓ માટે મૂકો:",
@@ -833,6 +925,7 @@
         btnDetectGps: "लाइव GPS देखीं",
         navLeaf: "🍃 पत्ता आ पेड़ पहचान",
         navCrop: "🩺 फसल डॉक्टर",
+        navDrone: "🚁 ड्रोन आ सिंचाई",
         navSchemes: "🏛️ सरकारी योजना",
         navMarket: "🛒 मंडी आ खरीदार",
         navHistory: "🕒 हिस्ट्री आ रिमाइंडर",
@@ -846,6 +939,9 @@
         btnCropCam: "📷 फोटो खींचीं",
         btnCropGal: "🖼️ फसल अपलोड करीं",
         btnCropSpeak: "🔊 उपाय सुनीं",
+        droneCardTitle: "🚁 स्मार्ट ड्रोन छिड़काव आ सिंचाई",
+        droneCardDesc: "AI ड्रोन छिड़काव से पानी, दवाई आ समय के बचत जानीं।",
+        btnCalcDrone: "🚁 पानी आ दवाई के बचत देखीं",
         schemeCardTitle: "🏛️ सरकारी योजना जानकारी",
         buyerCardTitle: "🤝 सीधा खरीदार से जुड़ीं",
         buyerCardDesc: "सही मंडी भाव खातिर आपन फसल सीधा खरीदार खातिर डालीं:",
@@ -863,6 +959,7 @@
         btnDetectGps: "ਲਾਈਵ GPS ਦੇਖੋ",
         navLeaf: "🍃 ਪੱਤਾ ਅਤੇ ਰੁੱਖ ਪਛਾਣ",
         navCrop: "🩺 ਫ਼ਸਲ ਡਾਕਟਰ",
+        navDrone: "🚁 ਡਰੋਨ ਅਤੇ ਸਿੰਚਾਈ",
         navSchemes: "🏛️ ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ",
         navMarket: "🛒 ਮੰਡੀ ਅਤੇ ਖਰੀਦਦਾਰ",
         navHistory: "🕒 ਹਿਸਟਰੀ ਅਤੇ ਰਿਮਾਈਂਡਰ",
@@ -876,6 +973,9 @@
         btnCropCam: "📷 ਫੋਟੋ ਖਿੱਚੋ",
         btnCropGal: "🖼️ ਫ਼ਸਲ ਅਪਲੋਡ ਕਰੋ",
         btnCropSpeak: "🔊 ਹੱਲ ਸੁਣੋ",
+        droneCardTitle: "🚁 ਸਮਾਰਟ ਡਰੋਨ ਛਿੜਕਾਅ ਅਤੇ ਸਿੰਚਾਈ",
+        droneCardDesc: "AI ਡਰੋਨ ਛਿੜਕਾਅ ਨਾਲ ਪਾਣੀ, ਕੀਟਨਾਸ਼ਕ ਅਤੇ ਸਮੇਂ ਦੀ ਬੱਚਤ ਜਾਣੋ।",
+        btnCalcDrone: "🚁 ਪਾਣੀ ਅਤੇ ਦਵਾਈ ਦੀ ਬੱਚਤ ਦੇਖੋ",
         schemeCardTitle: "🏛️ ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ",
         buyerCardTitle: "🤝 ਸਿੱਧਾ ਖਰੀਦਦਾਰ ਨਾਲ ਜੁੜੋ",
         buyerCardDesc: "ਸਹੀ ਮੰਡੀ ਭਾਅ ਲਈ ਆਪਣੀ ਫ਼ਸਲ ਸਿੱਧੀ ਖਰੀਦਦਾਰਾਂ ਲਈ ਸੂਚੀਬੱਧ ਕਰੋ:",
@@ -893,6 +993,7 @@
         btnDetectGps: "লাইভ GPS দেখুন",
         navLeaf: "🍃 পাতা ও গাছ চিনুন",
         navCrop: "🩺 ফসল ডাক্তার",
+        navDrone: "🚁 ড্রোন ও সেচ",
         navSchemes: "🏛️ সরকারি প্রকল্প",
         navMarket: "🛒 বাজার ও ক্রেতা",
         navHistory: "🕒 ইতিহাস ও রিমাইন্ডার",
@@ -906,6 +1007,9 @@
         btnCropCam: "📷 ছবি তুলুন",
         btnCropGal: "🖼️ ফসল আপলোড করুন",
         btnCropSpeak: "🔊 সমাধান শুনুন",
+        droneCardTitle: "🚁 স্মার্ট ড্রোন স্প্রে ও সেচ ব্যবস্থা",
+        droneCardDesc: "AI ড্রোন স্প্রে ব্যবহার করে জল, কীটনাশক এবং সময়ের সাশ্রয় হিসাব করুন।",
+        btnCalcDrone: "🚁 জল ও কীটনাশক সাশ্রয় দেখুন",
         schemeCardTitle: "🏛️ সরকারি প্রকল্পসমূহ",
         buyerCardTitle: "🤝 সরাসরি ক্রেতার সাথে যুক্ত হন",
         buyerCardDesc: "মধ্যস্থতাকারী ছাড়া ন্যায্য দাম পেতে আপনার ফসল সরাসরি ক্রেতাদের জন্য তালিকাভুক্ত করুন:",
@@ -923,6 +1027,7 @@
         btnDetectGps: "நேரடி GPS",
         navLeaf: "🍃 இலை & மரம் அறிதல்",
         navCrop: "🩺 பயிர் மருத்துவர்",
+        navDrone: "🚁 ட்ரோன் & நீர்ப்பாசனம்",
         navSchemes: "🏛️ அரசு திட்டங்கள்",
         navMarket: "🛒 சந்தை & வாங்குபவர்கள்",
         navHistory: "🕒 வரலாறு & நினைவூட்டல்",
@@ -936,6 +1041,9 @@
         btnCropCam: "📷 படம் எடுக்கவும்",
         btnCropGal: "🖼️ பயிர் பதிவேற்றம்",
         btnCropSpeak: "🔊 தீர்வைக் கேளுங்கள்",
+        droneCardTitle: "🚁 ஸ்மார்ட் ட்ரோன் தெளிப்பு & நீர்ப்பாசனம்",
+        droneCardDesc: "AI ட்ரோன் மூலம் நீர் மற்றும் பூச்சிக்கொல்லி சேமிப்பைக் கணக்கிடுங்கள்.",
+        btnCalcDrone: "🚁 நீர் & மருந்து சேமிப்பைக் காண்க",
         schemeCardTitle: "🏛️ அரசு திட்டங்கள்",
         buyerCardTitle: "🤝 நேரடி வாங்குபவர் தொடர்பு",
         buyerCardDesc: "இடைத்தரகர்கள் இன்றி நியாயமான விலை பெற உங்கள் விளைபொருளை நேரடியாகப் பதிவிடவும்:",
@@ -953,6 +1061,7 @@
         btnDetectGps: "లైవ్ GPS",
         navLeaf: "🍃 ఆకు & చెట్టు గుర్తింపు",
         navCrop: "🩺 పంట డాక్టర్",
+        navDrone: "🚁 డ్రోన్ & నీటిపారుదల",
         navSchemes: "🏛️ ప్రభుత్వ పథకాలు",
         navMarket: "🛒 మార్కెట్ & కొనుగోలుదారులు",
         navHistory: "🕒 చరిత్ర & రిమైండర్లు",
@@ -966,6 +1075,9 @@
         btnCropCam: "📷 ఫోటో తీయండి",
         btnCropGal: "🖼️ పంట అప్‌లోడ్",
         btnCropSpeak: "🔊 పరిష్కారం వినండి",
+        droneCardTitle: "🚁 స్మార్ట్ డ్రోన్ స్ప్రే & నీటిపారుదల",
+        droneCardDesc: "AI డ్రోన్ ద్వారా నీరు మరియు పురుగుమందుల ఆదాను లెక్కించండి.",
+        btnCalcDrone: "🚁 నీరు & మందుల ఆదా చూడండి",
         schemeCardTitle: "🏛️ ప్రభుత్వ పథకాలు",
         buyerCardTitle: "🤝 నేరుగా కొనుగోలుదారులతో కలవండి",
         buyerCardDesc: "దళారులు లేకుండా సరైన ధర పొందడానికి మీ పంటను నేరుగా నమోదు చేయండి:",
@@ -983,6 +1095,7 @@
         btnDetectGps: "ಲೈವ್ GPS",
         navLeaf: "🍃 ಎಲೆ & ಮರ ಗುರುತು",
         navCrop: "🩺 ಬೆಳೆ ಡಾಕ್ಟರ್",
+        navDrone: "🚁 ಡ್ರೋನ್ & ನೀರಾವರಿ",
         navSchemes: "🏛️ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
         navMarket: "🛒 ಮಾರುಕಟ್ಟೆ & ಖರೀದಿದಾರರು",
         navHistory: "🕒 ಇತಿಹಾಸ & ಜ್ಞಾಪನೆಗಳು",
@@ -996,6 +1109,9 @@
         btnCropCam: "📷 ಫೋಟೋ ತೆಗೆಯಿರಿ",
         btnCropGal: "🖼️ ಬೆಳೆ ಅಪ್‌ಲೋಡ್",
         btnCropSpeak: "🔊 ಪರಿಹಾರ ಕೇಳಿ",
+        droneCardTitle: "🚁 ಸ್ಮಾರ್ಟ್ ಡ್ರೋನ್ ಸಿಂಪಡಣೆ & ನೀರಾವರಿ",
+        droneCardDesc: "AI ಡ್ರೋನ್ ಬಳಸಿ ನೀರು ಮತ್ತು ಕೀಟನಾಶಕ ಉಳಿತಾಯವನ್ನು ಲೆಕ್ಕಹಾಕಿ.",
+        btnCalcDrone: "🚁 ನೀರು & ಔಷಧಿ ಉಳಿತಾಯ ನೋಡಿ",
         schemeCardTitle: "🏛️ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
         buyerCardTitle: "🤝 ನೇರ ಖರೀದಿದಾರರ ಸಂಪರ್ಕ",
         buyerCardDesc: "ಮಧ್ಯವರ್ತಿಗಳಿಲ್ಲದೆ ಉತ್ತಮ ಬೆಲೆ ಪಡೆಯಲು ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ನೇರವಾಗಿ ಪಟ್ಟಿ ಮಾಡಿ:",
@@ -1013,6 +1129,7 @@
         btnDetectGps: "തത്സമയ GPS",
         navLeaf: "🍃 ഇല & മരം തിരിച്ചറിയൽ",
         navCrop: "🩺 വിള ഡോക്ടർ",
+        navDrone: "🚁 ഡ്രോൺ & ജലസേചനം",
         navSchemes: "🏛️ സർക്കാർ പദ്ധതികൾ",
         navMarket: "🛒 വിപണി & വാങ്ങുന്നവർ",
         navHistory: "🕒 ചരിത്രം & ഓർമ്മപ്പെടുത്തൽ",
@@ -1026,6 +1143,9 @@
         btnCropCam: "📷 ഫോട്ടോ എടുക്കുക",
         btnCropGal: "🖼️ വിള അപ്‌ലോഡ്",
         btnCropSpeak: "🔊 പരിഹാരം കേൾക്കുക",
+        droneCardTitle: "🚁 സ്മാർട്ട് ഡ്രോൺ സ്പ്രേ & ജലസേചനം",
+        droneCardDesc: "AI ഡ്രോൺ ഉപയോഗിച്ച് വെള്ളവും കീടനാശിനിയും ലാഭിക്കുന്നത് കണക്കാക്കുക.",
+        btnCalcDrone: "🚁 വെള്ളവും മരുന്നും ലാഭം കാണുക",
         schemeCardTitle: "🏛️ സർക്കാർ പദ്ധതികൾ",
         buyerCardTitle: "🤝 നേരിട്ട് വാങ്ങുന്നവരുമായി ബന്ധപ്പെടുക",
         buyerCardDesc: "ഇടനിലക്കാരില്ലാതെ ന്യായവില ലഭിക്കാൻ നിങ്ങളുടെ വിള നേരിട്ട് ലിസ്റ്റ് ചെയ്യുക:",
@@ -1043,6 +1163,7 @@
         btnDetectGps: "ଲାଇଭ୍ GPS",
         navLeaf: "🍃 ପତ୍ର ଓ ଗଛ ଚିହ୍ନଟ",
         navCrop: "🩺 ଫସଲ ଡାକ୍ତର",
+        navDrone: "🚁 ଡ୍ରୋନ୍ ଓ ଜଳସେଚନ",
         navSchemes: "🏛️ ସରକାରୀ ଯୋଜନା",
         navMarket: "🛒 ବଜାର ଓ କ୍ରେତା",
         navHistory: "🕒 ଇତିହାସ ଓ ରିମାଇଣ୍ଡର",
@@ -1056,6 +1177,9 @@
         btnCropCam: "📷 ଫଟୋ ଉଠାନ୍ତୁ",
         btnCropGal: "🖼️ ଫସଲ ଅପଲୋଡ୍",
         btnCropSpeak: "🔊 ସମାଧାନ ଶୁଣନ୍ତୁ",
+        droneCardTitle: "🚁 ସ୍ମାର୍ଟ ଡ୍ରୋନ୍ ସିଞ୍ଚନ ଓ ଜଳସେଚନ",
+        droneCardDesc: "AI ଡ୍ରୋନ୍ ଦ୍ୱାରା ଜଳ ଓ କୀଟନାଶକ ସଞ୍ଚୟ ହିସାବ କରନ୍ତୁ।",
+        btnCalcDrone: "🚁 ଜଳ ଓ ଔଷଧ ସଞ୍ଚୟ ଦେଖନ୍ତୁ",
         schemeCardTitle: "🏛️ ସରକାରୀ ଯୋଜନା",
         buyerCardTitle: "🤝 ସିଧାସଳଖ କ୍ରେତାଙ୍କ ସହ ଯୋଡ଼ି ହୁଅନ୍ତୁ",
         buyerCardDesc: "ମଧ୍ୟସ୍ଥି ବିନା ଉଚିତ ମୂଲ୍ୟ ପାଇବା ପାଇଁ ଆପଣଙ୍କ ଫସଲ ସିଧାସଳଖ ତାଲିକାଭୁକ୍ତ କରନ୍ତୁ:",
@@ -1078,7 +1202,24 @@
       });
     }
 
-    // 3. LEAF, TREE & FLOWER DATABASE (With Lifespan Info)
+    // 3. DRONE WATER & PESTICIDE SAVINGS CALCULATOR
+    function calculateDroneSavings() {
+      const acres = Math.max(1, parseFloat(document.getElementById('farmAcres').value) || 5);
+      const crop = document.getElementById('droneCropType').value;
+
+      const waterSaved = Math.round(acres * 900); // ~900L saved per acre vs manual spraying
+      const sprayMins = Math.round(acres * 8);    // ~8 mins per acre via drone
+
+      document.getElementById('waterSavedVal').textContent = waterSaved.toLocaleString() + " L";
+      document.getElementById('chemSavedVal').textContent = "30%";
+      document.getElementById('timeSavedVal').textContent = sprayMins + " Mins";
+
+      document.getElementById('dronePlanTitle').textContent = `Precision Drone & Drip Plan (${acres} Acres – ${crop})`;
+      document.getElementById('dronePlanDesc').textContent =
+        `For ${acres} acres of ${crop}, traditional manual spraying uses ~${(acres * 1000).toLocaleString()} L water. AI Precision Drone spraying uses only ~${(acres * 100).toLocaleString()} L (saving ${waterSaved.toLocaleString()} L water & ~30% pesticide) and finishes in ~${sprayMins} minutes.`;
+    }
+
+    // 4. LEAF, TREE & FLOWER DATABASE
     const leafDatabase = {
       mango: {
         plant: "Tree: Mango Tree (Mangifera indica)",
@@ -1152,7 +1293,7 @@
       saveUploadHistory(`Leaf ID: ${data.plant} (${fileName})`);
     }
 
-    // 4. CROP DISEASE & LIFESPAN HANDLER
+    // 5. CROP DISEASE & LIFESPAN HANDLER
     function processCropImage(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1169,7 +1310,7 @@
       reader.readAsDataURL(file);
     }
 
-    // 5. DIRECT FARMER-TO-BUYER CONNECT
+    // 6. DIRECT FARMER-TO-BUYER CONNECT
     function postDirectOffer() {
       const crop = document.getElementById('sellCropName').value.trim();
       const qty = document.getElementById('sellCropQty').value.trim();
@@ -1193,7 +1334,7 @@
         : '<li>🤝 Verified Buyer Request: Looking for fresh Onion, Tomato & Paddy in Maharashtra & UP Hubs.</li>';
     }
 
-    // 6. INSTANT LIVE GPS LOCATION
+    // 7. INSTANT LIVE GPS LOCATION
     function detectInstantGPS() {
       const statusEl = document.getElementById('gpsStatusText');
       statusEl.textContent = "📍 Detecting live coordinates & humidity...";
@@ -1231,7 +1372,7 @@
       );
     }
 
-    // 7. 1-MINUTE GUIDE MODAL & VOICE OUTPUT
+    // 8. 1-MINUTE GUIDE MODAL & VOICE OUTPUT
     function toggleGuideModal(show) {
       document.getElementById('guideModal').style.display = show ? 'flex' : 'none';
     }
@@ -1274,6 +1415,8 @@
           const query = e.results[0][0].transcript.toLowerCase();
           if (query.includes('leaf') || query.includes('tree') || query.includes('patta') || query.includes('ped')) {
             openTab('tabLeaf', document.getElementById('navLeaf'));
+          } else if (query.includes('drone') || query.includes('water') || query.includes('irrigation')) {
+            openTab('tabDrone', document.getElementById('navDrone'));
           } else if (query.includes('scheme') || query.includes('yojana')) {
             openTab('tabSchemes', document.getElementById('navSchemes'));
           } else if (query.includes('buyer') || query.includes('mandi') || query.includes('market')) {
@@ -1284,7 +1427,7 @@
       }
     }
 
-    // 8. HISTORY & REMINDERS
+    // 9. HISTORY & REMINDERS
     function addReminder() {
       const input = document.getElementById('reminderInput');
       const val = input.value.trim();
@@ -1317,7 +1460,7 @@
         : '<li>No scans recorded yet.</li>';
     }
 
-    // 9. TAB NAVIGATION & OFFLINE INDICATOR
+    // 10. TAB NAVIGATION & OFFLINE INDICATOR
     function openTab(tabId, btn) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
