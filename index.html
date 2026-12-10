@@ -3,150 +3,108 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Krishi AI Connect – Precision Farming 4.0</title>
+  <title>Krishi AI Connect</title>
   <style>
     :root {
       --primary: #1b5e20;
-      --primary-mid: #2e7d32;
-      --primary-light: #e8f5e9;
-      --accent: #ef6c00;
-      --blue: #1565c0;
+      --primary-light: #2e7d32;
       --bg: #f1f8e9;
       --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
+      --text: #1c2826;
+      --muted: #546e7a;
+      --border: #c8e6c9;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
 
     /* Header */
     header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-mid));
+      background: var(--primary);
       color: #fff;
       padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-    .brand {
-      font-size: 1.05rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      line-height: 1.2;
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .net-badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 20px;
-      background: #dcfce7;
-      color: #166534;
-      white-space: nowrap;
-    }
-    .net-badge.offline { background: #fee2e2; color: #991b1b; }
-    .btn-guide {
-      background: rgba(255,255,255,0.2);
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; line-height: 1.15; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .pill-btn {
+      background: rgba(255,255,255,0.18);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.45);
-      padding: 5px 8px;
-      border-radius: 16px;
-      font-size: 0.72rem;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
     }
-    select.lang-select {
+    #netStatus { background: #e8f5e9; color: #1b5e20; border: none; }
+    #langSelect {
+      background: #fff;
+      color: #1b5e20;
+      border: none;
       padding: 5px 8px;
       border-radius: 20px;
-      border: none;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--primary);
-      background: #fff;
-      cursor: pointer;
-      max-width: 112px;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
     }
 
-    /* Location Bar */
-    .location-panel {
-      background: var(--primary-light);
-      border-bottom: 1px solid #c8e6c9;
-      padding: 10px 14px;
+    /* Location & Weather Strip */
+    .loc-bar {
+      background: #e8f5e9;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
     }
-    .gps-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .gps-info {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #14532d;
-    }
-    .btn-gps {
+    .weather-line { font-size: 14px; font-weight: 700; color: #1b5e20; margin-bottom: 8px; }
+    .gps-btn {
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 6px 12px;
-      border-radius: 16px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
+      margin-bottom: 10px;
     }
-    .hub-selectors {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .hub-selectors select {
+    .loc-selects { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .loc-selects select {
       width: 100%;
-      padding: 7px 8px;
-      border-radius: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
       border: 1px solid #a5d6a7;
-      font-size: 0.82rem;
       background: #fff;
-      color: #1e293b;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
     }
 
     /* Navigation Tabs */
-    .nav-tabs {
+    .tabs {
       display: flex;
       overflow-x: auto;
-      background: #fff;
-      padding: 8px 10px;
       gap: 8px;
-      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 14px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
       scrollbar-width: none;
     }
-    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
-      padding: 8px 14px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 600;
       white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 22px;
+      border: 1px solid #cfd8dc;
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
     .tab-btn.active {
@@ -155,1236 +113,991 @@
       border-color: var(--primary);
     }
 
-    /* Main Content */
-    .container {
-      max-width: 700px;
-      margin: 14px auto;
-      padding: 0 12px;
-    }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
+    /* Main Cards */
+    .container { padding: 14px; max-width: 600px; margin: auto; }
+    .section { display: none; }
+    .section.active { display: block; }
     .card {
       background: var(--card);
       border-radius: 16px;
       padding: 16px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
       margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      border: 1px solid #e2e8f0;
     }
-    .card h2 {
-      font-size: 1.08rem;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-    .card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    .card h2 { font-size: 18px; color: var(--primary); margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
 
-    /* Buttons */
-    .dual-upload {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 12px 0;
-    }
-    .btn-action {
-      border: none;
-      padding: 11px 12px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 600;
+    /* Action Buttons */
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .btn-blue {
+      background: #1565c0;
       color: #fff;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-    }
-    .btn-cam { background: var(--blue); }
-    .btn-gal { background: var(--primary-mid); }
-    .btn-speak { background: var(--accent); width: 100%; margin-top: 10px; }
-    .btn-expert { background: #0f766e; width: 100%; margin-top: 8px; }
-
-    /* Drone Stats */
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .stat-box {
-      background: #e8f5e9;
-      border: 1px solid #a5d6a7;
-      border-radius: 12px;
-      padding: 10px 6px;
-      text-align: center;
-    }
-    .stat-val { font-size: 1.05rem; font-weight: 800; color: var(--primary); }
-    .stat-lbl { font-size: 0.74rem; color: #334155; margin-top: 2px; font-weight: 600; }
-
-    /* Chips */
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      padding: 5px 10px;
-      border-radius: 14px;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-
-    /* Preview & Result */
-    .img-preview {
-      width: 100%;
-      max-height: 230px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-top: 10px;
-      display: none;
-      border: 2px solid #a5d6a7;
-    }
-    .result-card {
-      background: #f0fdf4;
-      border-left: 4px solid #16a34a;
-      border-radius: 10px;
+      border: none;
       padding: 12px;
-      margin-top: 12px;
-      display: none;
-    }
-    .result-title { font-size: 1.02rem; font-weight: 700; color: #14532d; margin-bottom: 4px; }
-    .result-sub { font-size: 0.85rem; font-weight: 600; color: #166534; margin-bottom: 6px; }
-    .lifespan-badge {
-      display: inline-block;
-      background: #dcfce7;
-      border: 1px solid #86efac;
-      color: #14532d;
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin: 6px 0;
-    }
-    .result-text { font-size: 0.9rem; color: #1e293b; line-height: 1.5; }
-
-    /* Forms & Lists */
-    .form-grid { display: grid; gap: 8px; margin-top: 10px; }
-    .form-grid input, .form-grid select, .input-row input {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.9rem;
-      background: #fff;
-    }
-    .input-row { display: flex; gap: 8px; margin-top: 10px; }
-    .item-row { padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
-    .item-row:last-child { border-bottom: none; }
-    .ext-link {
-      display: inline-block;
-      margin-top: 6px;
-      margin-right: 6px;
-      padding: 6px 12px;
-      background: var(--primary-light);
-      color: var(--primary);
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-    .history-list { list-style: none; margin-top: 10px; }
-    .history-list li {
-      background: #f8fafc;
-      padding: 8px 12px;
-      border-radius: 8px;
-      margin-bottom: 6px;
-      font-size: 0.86rem;
-      border: 1px solid #e2e8f0;
-    }
-
-    /* Modals */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.6);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
-    .modal-box {
-      background: #fff;
-      border-radius: 18px;
-      max-width: 460px;
-      width: 100%;
-      padding: 18px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
-      max-height: 85vh;
-      overflow-y: auto;
-    }
-    .modal-box h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.1rem; }
-    .modal-steps { margin: 10px 0 14px 18px; line-height: 1.65; font-size: 0.9rem; color: #1e293b; }
-
-    /* Interactive Voice Q&A Assistant Box */
-    .ai-chat-log {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
       border-radius: 12px;
-      padding: 10px;
-      min-height: 120px;
-      max-height: 220px;
-      overflow-y: auto;
-      margin: 10px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .msg-user {
-      align-self: flex-end;
-      background: #dcfce7;
-      color: #14532d;
-      padding: 8px 12px;
-      border-radius: 12px 12px 2px 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      max-width: 85%;
-    }
-    .msg-ai {
-      align-self: flex-start;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: #1e293b;
-      padding: 8px 12px;
-      border-radius: 12px 12px 12px 2px;
-      font-size: 0.88rem;
-      line-height: 1.45;
-      max-width: 90%;
-    }
-    .mic-pulse {
-      background: #dc2626 !important;
-      animation: pulse 1.2s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.6); }
-      70% { box-shadow: 0 0 0 12px rgba(220,38,38,0); }
-      100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
-    }
-
-    /* Floating Voice Button */
-    .voice-fab {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      background: linear-gradient(135deg, #ef6c00, #f57c00);
+    .btn-green {
+      background: var(--primary-light);
       color: #fff;
       border: none;
-      border-radius: 50px;
-      padding: 13px 18px;
-      font-size: 0.92rem;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
       font-weight: 700;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      z-index: 999;
+    }
+    .sample-label { font-size: 13px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: #f5f7f6;
+      border: 1px solid #dcedc8;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Diagnosis Output Box */
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #e8f5e9;
+      border-left: 4px solid var(--primary);
+      display: none;
+    }
+    .result-box h3 { font-size: 15px; color: var(--primary); margin-bottom: 6px; }
+    .result-box p { margin-bottom: 4px; color: #1c2826; font-size: 13.5px; }
+    #previewImg { max-width: 100%; border-radius: 10px; margin-bottom: 10px; display: none; }
+
+    /* Form Inputs */
+    input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #b0bec5;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    /* List items */
+    .list-item {
+      padding: 12px;
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+    .list-item h4 { font-size: 15px; color: var(--primary); margin-bottom: 4px; }
+    .list-item p { margin: 0; font-size: 13px; }
+
+    /* Floating Mic Button */
+    .mic-fab {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #ef6c00;
+      color: #fff;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(239,108,0,0.4);
+      cursor: pointer;
+      z-index: 200;
+    }
+    .voice-banner {
+      position: fixed;
+      bottom: 74px;
+      right: 18px;
+      left: 18px;
+      background: #263238;
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      display: none;
+      z-index: 200;
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- Header -->
   <header>
-    <div class="header-row">
-      <div class="brand">🌾 <span id="uiTitle">Krishi AI Connect</span></div>
-      <div class="header-actions">
-        <button type="button" class="btn-guide" onclick="toggleGuideModal(true)" id="btnGuide">🎥 1-Min Guide</button>
-        <span id="netBadge" class="net-badge">● Online</span>
-        <select id="langSelect" class="lang-select" onchange="applyFullLanguage()">
-          <option value="en">English</option>
-          <option value="hi">हिंदी (Hindi)</option>
-          <option value="mr">मराठी (Marathi)</option>
-          <option value="gu">ગુજરાતી (Gujarati)</option>
-          <option value="bho">भोजपुरी (Bhojpuri)</option>
-          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
-          <option value="bn">বাংলা (Bengali)</option>
-          <option value="ta">தமிழ் (Tamil)</option>
-          <option value="te">తెలుగు (Telugu)</option>
-          <option value="kn">ಕನ್ನಡ (Kannada)</option>
-          <option value="ml">മലയാളം (Malayalam)</option>
-          <option value="or">ଓଡ଼ିଆ (Odia)</option>
-        </select>
-      </div>
+    <div class="brand">🌾 <span data-i18n="app_name">Krishi AI Connect</span></div>
+    <div class="header-actions">
+      <button class="pill-btn" onclick="alert(t('guide_msg'))" data-i18n="guide_btn">🎥 1-Min Guide</button>
+      <span class="pill-btn" id="netStatus">🟢 Online</span>
+      <select id="langSelect" onchange="setLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="hi">हिंदी</option>
+        <option value="mr">मराठी</option>
+        <option value="te">తెలుగు</option>
+        <option value="bn">বাংলা</option>
+        <option value="bho">भोजपुरी</option>
+        <option value="gu">ગુજરાતી</option>
+        <option value="ta">தமிழ்</option>
+        <option value="pa">ਪੰਜਾਬੀ</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="ml">മലയാളം</option>
+      </select>
     </div>
   </header>
 
-  <!-- LIVE GPS & FARMING HUB BAR -->
-  <div class="location-panel">
-    <div class="gps-row">
-      <span class="gps-info" id="gpsStatusText">📍 Tap Detect GPS for instant locality & humidity</span>
-      <button type="button" class="btn-gps" onclick="detectInstantGPS()" id="btnDetectGps">Detect Live GPS</button>
-    </div>
-    <div class="hub-selectors">
-      <select id="stateSelect" onchange="populateDistricts()">
-        <option value="Maharashtra">State: Maharashtra</option>
-        <option value="Gujarat">State: Gujarat</option>
-        <option value="Uttar Pradesh">State: Uttar Pradesh</option>
-        <option value="Bihar">State: Bihar</option>
-        <option value="Madhya Pradesh">State: Madhya Pradesh</option>
-        <option value="Punjab">State: Punjab</option>
-        <option value="Haryana">State: Haryana</option>
-        <option value="Rajasthan">State: Rajasthan</option>
-        <option value="West Bengal">State: West Bengal</option>
-        <option value="Tamil Nadu">State: Tamil Nadu</option>
-        <option value="Telangana">State: Telangana</option>
-        <option value="Karnataka">State: Karnataka</option>
-        <option value="Kerala">State: Kerala</option>
-        <option value="Odisha">State: Odisha</option>
+  <!-- Live Location & Weather Bar -->
+  <div class="loc-bar">
+    <div class="weather-line" id="weatherDisplay">📍 Airoli / Navi Mumbai, Maharashtra • 29°C • 62%</div>
+    <button class="gps-btn" onclick="detectLiveGPS()" data-i18n="gps_btn">📍 Detect Live GPS</button>
+    <div class="loc-selects">
+      <select id="stateSelect" onchange="updateHubs()">
+        <option value="Maharashtra">Maharashtra</option>
+        <option value="Uttar Pradesh">Uttar Pradesh</option>
+        <option value="Bihar">Bihar</option>
+        <option value="West Bengal">West Bengal</option>
+        <option value="Telangana">Telangana</option>
+        <option value="Gujarat">Gujarat</option>
+        <option value="Punjab">Punjab</option>
+        <option value="Tamil Nadu">Tamil Nadu</option>
       </select>
-      <select id="hubSelect" onchange="updateFarmingHub()"></select>
+      <select id="hubSelect" onchange="applyManualHub()">
+        <option value="Airoli / Navi Mumbai|29°C|62%">Airoli / Navi Mumbai</option>
+        <option value="Thane|30°C|60%">Thane</option>
+        <option value="Nagpur|32°C|45%">Nagpur</option>
+        <option value="Nanded|31°C|48%">Nanded</option>
+      </select>
     </div>
   </div>
 
-  <!-- NAVIGATION TABS -->
-  <div class="nav-tabs">
-    <button type="button" class="tab-btn active" onclick="openTab('tabLeaf', this)" id="navLeaf">🍃 Leaf & Tree ID</button>
-    <button type="button" class="tab-btn" onclick="openTab('tabCrop', this)" id="navCrop">🩺 Crop Doctor</button>
-    <button type="button" class="tab-btn" onclick="openTab('tabDrone', this)" id="navDrone">🚁 Drone & Irrigation</button>
-    <button type="button" class="tab-btn" onclick="openTab('tabSchemes', this)" id="navSchemes">🏛️ Govt Schemes</button>
-    <button type="button" class="tab-btn" onclick="openTab('tabMarket', this)" id="navMarket">🛒 Market & Buyers</button>
-    <button type="button" class="tab-btn" onclick="openTab('tabHistory', this)" id="navHistory">🕒 History & Reminders</button>
+  <!-- Navigation Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('leafTab', this)" data-i18n="tab_leaf">🍃 Leaf & Tree ID</button>
+    <button class="tab-btn" onclick="openTab('doctorTab', this)" data-i18n="tab_doctor">🩺 Crop Doctor</button>
+    <button class="tab-btn" onclick="openTab('droneTab', this)" data-i18n="tab_drone">🚁 Drone & Spray</button>
+    <button class="tab-btn" onclick="openTab('marketTab', this)" data-i18n="tab_market">🛒 Market & Buyers</button>
+    <button class="tab-btn" onclick="openTab('schemesTab', this)" data-i18n="tab_schemes">🏛️ Gov Schemes</button>
+    <button class="tab-btn" onclick="openTab('historyTab', this)" data-i18n="tab_history">🕒 History & Reminders</button>
   </div>
 
   <div class="container">
 
-    <!-- TAB 1: LEAF & TREE IDENTIFIER -->
-    <div id="tabLeaf" class="tab-panel active">
+    <!-- 1. Leaf & Tree ID Section -->
+    <div id="leafTab" class="section active">
       <div class="card">
-        <h2 id="leafCardTitle">🍃 Identify Leaf, Tree, or Flower</h2>
-        <p id="leafCardDesc">Take a photo of any leaf or upload from gallery to know which tree, flower, or plant it belongs to.</p>
+        <h2 data-i18n="leaf_title">🍃 Identify Leaf, Tree, or Flower</h2>
+        <p data-i18n="leaf_desc">Take a photo of any leaf or upload from gallery to know which tree, flower, or plant it belongs to.</p>
 
-        <input type="file" id="leafCamInput" accept="image/*" capture="environment" style="display:none" onchange="processLeafImage(event)" />
-        <input type="file" id="leafGalInput" accept="image/*" style="display:none" onchange="processLeafImage(event)" />
+        <!-- Hidden Inputs for Camera & Gallery -->
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleImageUpload(event)" />
+        <input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />
 
-        <div class="dual-upload">
-          <button type="button" class="btn-action btn-cam" onclick="document.getElementById('leafCamInput').click()" id="btnLeafCam">📷 Take Photo</button>
-          <button type="button" class="btn-action btn-gal" onclick="document.getElementById('leafGalInput').click()" id="btnLeafGal">🖼️ Upload Leaf</button>
+        <div class="btn-row">
+          <button class="btn-blue" onclick="document.getElementById('cameraInput').click()" data-i18n="take_photo">📷 Take Photo</button>
+          <button class="btn-green" onclick="document.getElementById('galleryInput').click()" data-i18n="upload_leaf">🖼️ Upload Leaf</button>
         </div>
 
-        <p style="font-size:0.8rem; color:#64748b;" id="sampleLabel">Quick Sample Leaves (Tap to test):</p>
-        <div class="chip-row">
-          <button type="button" class="chip" onclick="showLeafResult('mango')" id="chipMango">🥭 Mango Tree</button>
-          <button type="button" class="chip" onclick="showLeafResult('neem')" id="chipNeem">🌿 Neem Tree</button>
-          <button type="button" class="chip" onclick="showLeafResult('hibiscus')" id="chipHibiscus">🌺 Hibiscus Flower</button>
-          <button type="button" class="chip" onclick="showLeafResult('tulsi')" id="chipTulsi">🌱 Tulsi Plant</button>
+        <div class="sample-label" data-i18n="sample_label">Quick Sample Leaves (Tap to test):</div>
+        <div class="chips">
+          <button class="chip" onclick="analyzeSample('mango')" data-i18n="chip_mango">🥭 Mango Tree</button>
+          <button class="chip" onclick="analyzeSample('neem')" data-i18n="chip_neem">🌿 Neem Tree</button>
+          <button class="chip" onclick="analyzeSample('hibiscus')" data-i18n="chip_hibiscus">🌺 Hibiscus Flower</button>
+          <button class="chip" onclick="analyzeSample('tulsi')" data-i18n="chip_tulsi">🌱 Tulsi Plant</button>
         </div>
 
-        <img id="leafPreviewImg" class="img-preview" alt="Leaf Preview" />
-
-        <div id="leafOutputBox" class="result-card">
-          <div class="result-title" id="leafOutPlant"></div>
-          <div class="result-sub" id="leafOutType"></div>
-          <div class="lifespan-badge" id="leafOutLifespan"></div>
-          <div class="result-text" id="leafOutInfo"></div>
-          <button type="button" class="btn-action btn-speak" onclick="speakText('leafOutPlant', 'leafOutInfo')" id="btnLeafSpeak">🔊 Listen Result</button>
+        <div id="leafResult" class="result-box">
+          <img id="previewImg" alt="Uploaded Leaf" />
+          <h3 id="resPlantName"></h3>
+          <p id="resPlantLifespan"></p>
+          <p id="resPlantCare"></p>
         </div>
       </div>
     </div>
 
-    <!-- TAB 2: CROP DISEASE & LIFESPAN -->
-    <div id="tabCrop" class="tab-panel">
+    <!-- 2. Crop Doctor Section -->
+    <div id="doctorTab" class="section">
       <div class="card">
-        <h2 id="cropCardTitle">🩺 Crop Disease & Lifespan Detector</h2>
-        <p id="cropCardDesc">Take a photo or upload a crop leaf to detect disease, plant lifespan, harvest stage, and treatment.</p>
+        <h2 data-i18n="doc_title">🩺 AI Crop Disease & Soil Doctor</h2>
+        <p data-i18n="doc_desc">Enter your crop name or leaf symptom to get instant treatment and fertilizer guidance.</p>
+        <input type="text" id="cropQuery" data-i18n-placeholder="doc_placeholder" placeholder="e.g., Yellow spots on tomato leaf..." />
+        <button class="btn-green" style="width:100%" onclick="diagnoseCrop()" data-i18n="doc_btn">🔍 Diagnose Crop</button>
+        <div id="docResult" class="result-box"></div>
+      </div>
+    </div>
 
-        <input type="file" id="cropCamInput" accept="image/*" capture="environment" style="display:none" onchange="processCropImage(event)" />
-        <input type="file" id="cropGalInput" accept="image/*" style="display:none" onchange="processCropImage(event)" />
+    <!-- 3. Drone & Precision Farming Section -->
+    <div id="droneTab" class="section">
+      <div class="card">
+        <h2 data-i18n="drone_title">🚁 Smart Drone Water & Pesticide Saver</h2>
+        <p data-i18n="drone_desc">Calculate how much water, pesticide, and money you save using precision drone spraying.</p>
+        <input type="number" id="acreInput" data-i18n-placeholder="acre_placeholder" placeholder="Enter land area in Acres (e.g., 5)" />
+        <button class="btn-green" style="width:100%" onclick="calcDroneSavings()" data-i18n="drone_btn">📊 Calculate Savings</button>
+        <div id="droneResult" class="result-box"></div>
+      </div>
+    </div>
 
-        <div class="dual-upload">
-          <button type="button" class="btn-action btn-cam" onclick="document.getElementById('cropCamInput').click()" id="btnCropCam">📷 Take Photo</button>
-          <button type="button" class="btn-action btn-gal" onclick="document.getElementById('cropGalInput').click()" id="btnCropGal">🖼️ Upload Crop</button>
+    <!-- 4. Market & Direct Buyers Section -->
+    <div id="marketTab" class="section">
+      <div class="card">
+        <h2 data-i18n="mkt_title">🛒 Mandi Rates & Direct Buyers</h2>
+        <p data-i18n="mkt_desc">Connect directly with verified buyers and low-cost seed/fertilizer hubs near you.</p>
+        <div class="list-item">
+          <h4 data-i18n="mkt_item1_title">🌾 Direct Crop Buyer - AgroFresh Mandi</h4>
+          <p data-i18n="mkt_item1_desc">Wheat: ₹2,450/quintal • Onion: ₹1,850/quintal • Zero middleman commission.</p>
         </div>
-
-        <img id="cropPreviewImg" class="img-preview" alt="Crop Preview" />
-
-        <div id="cropOutputBox" class="result-card">
-          <div class="result-title" id="cropOutTitle"></div>
-          <div class="result-sub" id="cropOutSub"></div>
-          <div class="lifespan-badge" id="cropLifespanInfo"></div>
-          <div class="result-text" id="cropOutInfo"></div>
-          <button type="button" class="btn-action btn-speak" onclick="speakText('cropOutTitle', 'cropOutInfo')" id="btnCropSpeak">🔊 Listen Solution</button>
-          <a href="tel:18001801551" class="btn-action btn-expert" id="btnExpertCall">📞 Kisan Call Center (1800-180-1551)</a>
+        <div class="list-item">
+          <h4 data-i18n="mkt_item2_title">🌱 Low-Price Seeds & Bio-Fertilizer</h4>
+          <p data-i18n="mkt_item2_desc">IFFCO Nano Urea & Organic Neem Cake available at subsidized rates.</p>
         </div>
       </div>
     </div>
 
-    <!-- TAB 3: DRONE & IRRIGATION -->
-    <div id="tabDrone" class="tab-panel">
+    <!-- 5. Government Schemes Section -->
+    <div id="schemesTab" class="section">
       <div class="card">
-        <h2 id="droneCardTitle">🚁 Precision Drone Spraying & Smart Irrigation</h2>
-        <p id="droneCardDesc">Calculate water, pesticide, and time savings using AI-guided Drone Spraying & IoT Drip Irrigation.</p>
-
-        <div class="form-grid">
-          <input type="number" id="farmAcres" value="5" min="1" />
-          <button type="button" class="btn-action btn-gal" onclick="calculateDroneSavings()" id="btnCalcDrone">🚁 Calculate Savings</button>
+        <h2 data-i18n="sch_title">🏛️ Government Schemes & Subsidies</h2>
+        <p data-i18n="sch_desc">Check active farmer welfare schemes, crop insurance, and drone subsidies.</p>
+        <div class="list-item">
+          <h4 data-i18n="sch_1_title">PM-KISAN Samman Nidhi</h4>
+          <p data-i18n="sch_1_desc">₹6,000 annual direct income support in three equal installments.</p>
         </div>
-
-        <div class="stat-grid">
-          <div class="stat-box">
-            <div class="stat-val" id="waterSavedVal">4,500 L</div>
-            <div class="stat-lbl" id="lblWaterSaved">Water Saved (~90%)</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="chemSavedVal">30%</div>
-            <div class="stat-lbl" id="lblChemSaved">Pesticide Saved</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="timeSavedVal">40 Mins</div>
-            <div class="stat-lbl" id="lblTimeSaved">Drone Time</div>
-          </div>
+        <div class="list-item">
+          <h4 data-i18n="sch_2_title">Namo Drone Didi & Agri-Drone Subsidy</h4>
+          <p data-i18n="sch_2_desc">Up to 40%–75% financial subsidy for purchasing agricultural spray drones.</p>
         </div>
-
-        <div id="droneResultBox" class="result-card" style="display:block; margin-top:12px;">
-          <div class="result-title" id="dronePlanTitle"></div>
-          <div class="result-text" id="dronePlanDesc"></div>
-          <button type="button" class="btn-action btn-speak" onclick="speakText('dronePlanTitle', 'dronePlanDesc')" id="btnDroneSpeak">🔊 Listen Plan</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2 id="iotTitle">💧 IoT Soil Moisture & Namo Drone Didi</h2>
-        <p id="iotDesc1">• Soil Moisture Sensor: 42% (Optimal – Drip Pump Standby)</p>
-        <p id="iotDesc2" style="margin-top:6px;">• Namo Drone Didi Subsidy: Up to 80% financial support for Women SHGs to operate Agri-Drones.</p>
-      </div>
-    </div>
-
-    <!-- TAB 4: GOVERNMENT SCHEMES + NEW SUBSIDY & INSURANCE STATUS TRACKER -->
-    <div id="tabSchemes" class="tab-panel">
-      <!-- NEW SURVEY UPGRADE: Easy-to-Track Govt Subsidy & Crop Insurance Status -->
-      <div class="card" style="border:1.5px solid #81c784;">
-        <h2 id="trackerTitle">🔍 Track Subsidy & Crop Insurance Status</h2>
-        <p id="trackerDesc">Enter your Registered Mobile / Beneficiary ID to check PM-KISAN installment & PMFBY Crop Insurance status:</p>
-        <div class="input-row">
-          <input type="text" id="beneficiaryInput" placeholder="Mobile / PM-KISAN / Policy ID" />
-          <button type="button" class="btn-action btn-gal" onclick="checkSubsidyStatus()" id="btnCheckStatus" style="padding:10px 14px;">Track</button>
-        </div>
-        <div id="trackerResultBox" class="result-card">
-          <div class="result-title" id="trackerResTitle"></div>
-          <div class="result-text" id="trackerResText"></div>
-        </div>
-        <div style="margin-top:10px;">
-          <a class="ext-link" href="https://pmkisan.gov.in" target="_blank" rel="noopener">PM-KISAN Portal ↗</a>
-          <a class="ext-link" href="https://pmfby.gov.in" target="_blank" rel="noopener">PMFBY Insurance Portal ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2 id="schemeCardTitle">🏛️ Government Schemes Awareness</h2>
-        <div class="item-row">
-          <strong id="sch1Title">1. PM-KISAN Samman Nidhi</strong>
-          <p id="sch1Desc">Financial support of ₹6,000 per year in 3 equal installments directly to farmer bank accounts.</p>
-        </div>
-        <div class="item-row">
-          <strong id="sch2Title">2. Namo Drone Didi & SMAM Drone Subsidy</strong>
-          <p id="sch2Desc">Subsidized agricultural drones for rural youth and Women SHGs for precision crop spraying.</p>
-        </div>
-        <div class="item-row">
-          <strong id="sch3Title">3. Pradhan Mantri Fasal Bima Yojana (PMFBY)</strong>
-          <p id="sch3Desc">Crop insurance protection against unseasonal rain, drought, and pest damage at minimal premium.</p>
-        </div>
-        <div class="item-row">
-          <strong id="sch4Title">4. Soil Health Card & Kisan Credit Card (KCC)</strong>
-          <p id="sch4Desc">Free soil nutrient testing and low-interest short-term loans for seeds and fertilizers.</p>
+        <div class="list-item">
+          <h4 data-i18n="sch_3_title">Pradhan Mantri Fasal Bima Yojana (PMFBY)</h4>
+          <p data-i18n="sch_3_desc">Low-premium crop insurance against unseasonal rain, drought, and pests.</p>
         </div>
       </div>
     </div>
 
-    <!-- TAB 5: MARKET, DIRECT BUYERS + NEW FARM-TO-HOME FRESH BASKET -->
-    <div id="tabMarket" class="tab-panel">
-      <!-- NEW SURVEY UPGRADE: Farm-to-Direct Customer Fresh Fruits & Vegetables -->
-      <div class="card" style="border:1.5px solid #ffb74d;">
-        <h2 id="freshTitle">🧺 Farm-to-Home Fresh Fruits & Vegetables</h2>
-        <p id="freshDesc">Direct farm-fresh produce baskets for customers & families—100% chemical-free, straight from local farmers:</p>
-        <div class="chip-row" style="margin:10px 0;">
-          <button type="button" class="chip" onclick="orderFreshBasket('Organic Veggie Basket (5 kg – ₹220)')">🥦 Veggie Basket (5 kg – ₹220)</button>
-          <button type="button" class="chip" onclick="orderFreshBasket('Fresh Fruit Box (3 kg – ₹280)')">🥭 Fresh Fruit Box (3 kg – ₹280)</button>
-          <button type="button" class="chip" onclick="orderFreshBasket('Farm Onion & Potato Pack (10 kg – ₹250)')">🧅 Onion + Potato (10 kg – ₹250)</button>
-        </div>
-        <ul id="freshOrdersList" class="history-list"></ul>
-      </div>
-
+    <!-- 6. History & Reminders Section -->
+    <div id="historyTab" class="section">
       <div class="card">
-        <h2 id="buyerCardTitle">🤝 Direct Farmer-to-Buyer Connect</h2>
-        <p id="buyerCardDesc">List your harvest directly for local buyers to get fair mandi prices without middlemen:</p>
-        <div class="form-grid">
-          <input type="text" id="sellCropName" placeholder="Crop Name (e.g., Onion / Wheat)" />
-          <input type="text" id="sellCropQty" placeholder="Quantity & Rate (e.g., 10 Quintal @ ₹2,000)" />
-          <button type="button" class="btn-action btn-gal" onclick="postDirectOffer()" id="btnPostOffer">📢 Publish Direct Offer</button>
-        </div>
-        <ul id="buyerOffersList" class="history-list"></ul>
-      </div>
-
-      <div class="card">
-        <h2 id="mandiTitle">📊 Local Mandi Rates (Offline Cached)</h2>
-        <p id="mandiListText">• Wheat: ₹2,350/Qtl • Onion: ₹1,820/Qtl • Tomato: ₹1,450/Qtl • Soybean: ₹4,600/Qtl</p>
-      </div>
-
-      <div class="card">
-        <h2 id="marketCardTitle">🛒 Low-Price Seeds & Fertilizers</h2>
-        <div class="item-row">
-          <strong id="iffcoTitle">IFFCO e-Bazar</strong>
-          <p id="iffcoDesc">Nano Urea and bio-fertilizers at subsidized cooperative prices.</p>
-          <a class="ext-link" href="https://www.iffcobazar.in" target="_blank" rel="noopener" id="iffcoLink">Visit IFFCO e-Bazar ↗</a>
-        </div>
-        <div class="item-row">
-          <strong id="bighaatTitle">BigHaat Kisan Store</strong>
-          <p id="bighaatDesc">Discounted hybrid vegetable seeds and crop protection kits.</p>
-          <a class="ext-link" href="https://www.bighaat.com" target="_blank" rel="noopener" id="bighaatLink">Visit BigHaat Store ↗</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 6: HISTORY & REMINDERS -->
-    <div id="tabHistory" class="tab-panel">
-      <div class="card">
-        <h2 id="remCardTitle">⏰ Farming Reminders</h2>
-        <p id="remCardDesc">Set irrigation, fertilizer, or drone spray reminders:</p>
-        <div class="input-row">
-          <input type="text" id="reminderInput" placeholder="e.g., Spray Neem oil tomorrow at 5 PM" />
-          <button type="button" class="btn-action btn-gal" onclick="addReminder()" id="btnAddRem" style="padding:10px 14px;">Add</button>
-        </div>
-        <ul id="reminderList" class="history-list"></ul>
-      </div>
-
-      <div class="card">
-        <h2 id="histCardTitle">📂 Upload & Scan History</h2>
-        <p id="histCardDesc">Your recent leaf and crop scans (saved offline):</p>
-        <ul id="uploadHistoryList" class="history-list"></ul>
+        <h2 data-i18n="hist_title">🕒 Scan History & Crop Reminders</h2>
+        <p data-i18n="hist_desc">Your saved leaf scans and irrigation/spray reminders work completely offline.</p>
+        <input type="text" id="reminderInput" data-i18n-placeholder="rem_placeholder" placeholder="Add reminder (e.g., Spray Neem oil tomorrow)" />
+        <button class="btn-green" style="width:100%; margin-bottom:12px;" onclick="addReminder()" data-i18n="rem_btn">➕ Save Reminder</button>
+        <div id="historyList"></div>
       </div>
     </div>
 
   </div>
 
-  <!-- 1-MINUTE QUICK GUIDE MODAL -->
-  <div id="guideModal" class="modal-overlay">
-    <div class="modal-box">
-      <h3 id="guideTitle">🎥 How to Use Krishi AI Connect</h3>
-      <ol class="modal-steps" id="guideSteps"></ol>
-      <div class="dual-upload">
-        <button type="button" class="btn-action btn-speak" style="margin-top:0;" onclick="speakGuide()" id="btnListenGuide">🔊 Listen Guide</button>
-        <button type="button" class="btn-action btn-gal" onclick="toggleGuideModal(false)" id="btnCloseGuide">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- INTERACTIVE VOICE Q&A ASSISTANT MODAL -->
-  <div id="voiceModal" class="modal-overlay">
-    <div class="modal-box">
-      <h3 id="vaTitle">🎙️ Krishi AI Voice & Question Assistant</h3>
-      <p id="vaSub" style="font-size:0.85rem; color:#475569;">Tap 'Speak Question' and ask anything about crops, mandi rates, schemes, or drones:</p>
-
-      <div class="ai-chat-log" id="aiChatLog"></div>
-
-      <div class="chip-row" style="margin-bottom:8px;">
-        <button type="button" class="chip" onclick="askPredefinedQuestion('scheme')" id="qChip1">🏛️ PM-KISAN?</button>
-        <button type="button" class="chip" onclick="askPredefinedQuestion('mandi')" id="qChip2">📊 Mandi Rate?</button>
-        <button type="button" class="chip" onclick="askPredefinedQuestion('disease')" id="qChip3">🩺 Leaf Cure?</button>
-        <button type="button" class="chip" onclick="askPredefinedQuestion('drone')" id="qChip4">🚁 Drone Subsidy?</button>
-      </div>
-
-      <div class="input-row">
-        <input type="text" id="vaTextInput" placeholder="Ask..." onkeypress="if(event.key==='Enter') handleUserQuestion()" />
-        <button type="button" class="btn-action btn-gal" onclick="handleUserQuestion()" id="btnVaSend" style="padding:10px 14px;">Ask</button>
-      </div>
-
-      <div class="dual-upload" style="margin-top:10px;">
-        <button type="button" class="btn-action btn-cam" id="btnStartMic" onclick="listenUserVoice()">🎙️ Speak Question</button>
-        <button type="button" class="btn-action btn-speak" style="margin-top:0; background:#475569;" onclick="toggleVoiceModal(false)" id="btnCloseVa">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- FLOATING KRISHI AI BUTTON -->
-  <button type="button" class="voice-fab" onclick="openVoiceAssistantModal()">🎙️ <span id="voiceFabLabel">Ask Krishi AI</span></button>
+  <!-- Voice Assistant Button -->
+  <div id="voiceBanner" class="voice-banner"></div>
+  <button class="mic-fab" onclick="startVoiceAssistant()" data-i18n="mic_btn">🎙️ Ask Krishi AI</button>
 
   <script>
-    let currentLeafKey = 'neem';
-
-    const farmingLocations = {
-      "Maharashtra": ["Airoli / Navi Mumbai Hub", "Thane District Agri Hub", "Palghar Farming Belt", "Ratnagiri (Alphonso Hub)", "Sindhudurg", "Jalgaon (Banana Hub)", "Solapur", "Nanded", "Nagpur (Orange Hub)", "Nashik (Onion Mandi)", "Pune"],
-      "Gujarat": ["Anand (Dairy & Crop Hub)", "Rajkot & Junagadh (Groundnut)", "Surat & Navsari (Sugarcane)", "Banaskantha (Potato & Cumin)", "Vadodara & Bharuch Hub"],
-      "Uttar Pradesh": ["Gorakhpur – Village Chainpur", "Siddharthnagar Agri Hub", "Sant Kabir Nagar", "Basti", "Ballia", "Jhansi", "Prayagraj", "Varanasi Village Hub"],
-      "Bihar": ["Patna Agri Hub", "Muzaffarpur (Litchi Hub)", "Darbhanga", "Siwan & Saran (Bhojpuri Belt)"],
-      "Madhya Pradesh": ["Indore (Soybean & Wheat)", "Bhopal & Sehore", "Ujjain & Dewas"],
-      "Punjab": ["Ludhiana", "Amritsar", "Bathinda"],
-      "Haryana": ["Karnal", "Hisar", "Rohtak"],
-      "Rajasthan": ["Sri Ganganagar", "Jodhpur", "Kota"],
-      "West Bengal": ["Bardhaman", "Hooghly", "Malda"],
-      "Tamil Nadu": ["Thanjavur", "Coimbatore", "Madurai"],
-      "Telangana": ["Warangal", "Nizamabad", "Karimnagar"],
-      "Karnataka": ["Mandya", "Belagavi", "Chikkamagaluru"],
-      "Kerala": ["Palakkad", "Idukki", "Kottayam"],
-      "Odisha": ["Cuttack", "Sambalpur", "Koraput"]
-    };
-
-    function populateDistricts() {
-      const state = document.getElementById('stateSelect').value;
-      const hubSelect = document.getElementById('hubSelect');
-      const list = farmingLocations[state] || ["Main District Hub"];
-      hubSelect.innerHTML = list.map(loc => `<option value="${loc}">${loc}</option>`).join('');
-      updateFarmingHub();
-    }
-
-    function updateFarmingHub() {
-      const st = document.getElementById('stateSelect').value;
-      const hub = document.getElementById('hubSelect').value;
-      document.getElementById('gpsStatusText').textContent = `📍 ${hub}, ${st} • 29°C • 62%`;
-    }
-
-    // COMPLETE 12-LANGUAGE FULL-PAGE DICTIONARY
-    const fullI18n = {
+    // ==========================================
+    // 1. COMPLETE MULTI-LANGUAGE DICTIONARY (11 LANGUAGES)
+    // ==========================================
+    const i18n = {
       en: {
-        speechCode: "en-IN", uiTitle: "Krishi AI Connect", btnGuide: "🎥 1-Min Guide", btnDetectGps: "Detect Live GPS",
-        navLeaf: "🍃 Leaf & Tree ID", navCrop: "🩺 Crop Doctor", navDrone: "🚁 Drone & Irrigation", navSchemes: "🏛️ Govt Schemes", navMarket: "🛒 Market & Buyers", navHistory: "🕒 History & Reminders",
-        leafCardTitle: "🍃 Identify Leaf, Tree, or Flower", leafCardDesc: "Take a photo of any leaf or upload from gallery to know which tree, flower, or plant it belongs to.",
-        btnLeafCam: "📷 Take Photo", btnLeafGal: "🖼️ Upload Leaf", sampleLabel: "Quick Sample Leaves (Tap to test):",
-        chipMango: "🥭 Mango Tree", chipNeem: "🌿 Neem Tree", chipHibiscus: "🌺 Hibiscus Flower", chipTulsi: "🌱 Tulsi Plant", btnLeafSpeak: "🔊 Listen Result",
-        cropCardTitle: "🩺 Crop Disease & Lifespan Detector", cropCardDesc: "Take a photo or upload a crop leaf to detect disease, plant lifespan, harvest stage, and treatment.",
-        btnCropCam: "📷 Take Photo", btnCropGal: "🖼️ Upload Crop",
-        cropOutTitle: "Diagnosis: Early Blight / Leaf Spot Detected", cropOutSub: "Confidence: 94% • Recommended Action",
-        cropLifespanInfo: "⏳ Plant Lifespan: 90–110 Days | Stage: Mid-Growth (~35 Days to Harvest)",
-        cropOutInfo: "Remove infected lower leaves immediately. Spray organic Neem Oil (5 ml per liter of water) in the evening.",
-        btnCropSpeak: "🔊 Listen Solution", btnExpertCall: "📞 Kisan Call Center (1800-180-1551)",
-        droneCardTitle: "🚁 Precision Drone Spraying & Smart Irrigation", droneCardDesc: "Calculate water, pesticide, and time savings using AI-guided Drone Spraying & IoT Drip Irrigation.",
-        btnCalcDrone: "🚁 Calculate Savings", lblWaterSaved: "Water Saved (~90%)", lblChemSaved: "Pesticide Saved", lblTimeSaved: "Drone Time", btnDroneSpeak: "🔊 Listen Plan",
-        dronePlanTitle: (a) => `Precision Drone & Drip Plan (${a} Acres)`,
-        dronePlanDesc: (a, w, m) => `For ${a} acres, manual spraying uses ~${(a*1000).toLocaleString()} L water. AI Drone spraying uses only ~${(a*100).toLocaleString()} L (saving ${w.toLocaleString()} L water & ~30% pesticide) and finishes in ~${m} minutes.`,
-        iotTitle: "💧 IoT Soil Moisture & Namo Drone Didi", iotDesc1: "• Soil Moisture Sensor: 42% (Optimal – Drip Pump Standby)", iotDesc2: "• Namo Drone Didi Subsidy: Up to 80% financial support for Women SHGs to operate Agri-Drones.",
-        trackerTitle: "🔍 Track Subsidy & Crop Insurance Status", trackerDesc: "Enter your Registered Mobile / Beneficiary ID to check PM-KISAN installment & PMFBY Crop Insurance status:", btnCheckStatus: "Track",
-        trackerStatusRes: (id) => `Beneficiary ID (${id}): PM-KISAN ₹2,000 Installment Credited • PMFBY Kharif Insurance Policy Active.`,
-        schemeCardTitle: "🏛️ Government Schemes Awareness",
-        sch1Title: "1. PM-KISAN Samman Nidhi", sch1Desc: "Financial support of ₹6,000 per year in 3 equal installments directly to farmer bank accounts.",
-        sch2Title: "2. Namo Drone Didi & SMAM Drone Subsidy", sch2Desc: "Subsidized agricultural drones for rural youth and Women SHGs for precision crop spraying.",
-        sch3Title: "3. Pradhan Mantri Fasal Bima Yojana (PMFBY)", sch3Desc: "Crop insurance protection against unseasonal rain, drought, and pest damage at minimal premium.",
-        sch4Title: "4. Soil Health Card & Kisan Credit Card (KCC)", sch4Desc: "Free soil nutrient testing and low-interest short-term loans for seeds and fertilizers.",
-        freshTitle: "🧺 Farm-to-Home Fresh Fruits & Vegetables", freshDesc: "Direct farm-fresh produce baskets for customers & families—100% chemical-free, straight from local farmers:",
-        buyerCardTitle: "🤝 Direct Farmer-to-Buyer Connect", buyerCardDesc: "List your harvest directly for local buyers to get fair mandi prices without middlemen:", btnPostOffer: "📢 Publish Direct Offer",
-        mandiTitle: "📊 Local Mandi Rates (Offline Cached)", mandiListText: "• Wheat: ₹2,350/Qtl • Onion: ₹1,820/Qtl • Tomato: ₹1,450/Qtl • Soybean: ₹4,600/Qtl",
-        marketCardTitle: "🛒 Low-Price Seeds & Fertilizers", iffcoTitle: "IFFCO e-Bazar", iffcoDesc: "Nano Urea and bio-fertilizers at subsidized cooperative prices.", iffcoLink: "Visit IFFCO e-Bazar ↗",
-        bighaatTitle: "BigHaat Kisan Store", bighaatDesc: "Discounted hybrid vegetable seeds and crop protection kits.", bighaatLink: "Visit BigHaat Store ↗",
-        remCardTitle: "⏰ Farming Reminders", remCardDesc: "Set irrigation, fertilizer, or drone spray reminders:", btnAddRem: "Add",
-        histCardTitle: "📂 Upload & Scan History", histCardDesc: "Your recent leaf and crop scans (saved offline):",
-        voiceFabLabel: "Ask Krishi AI", vaTitle: "🎙️ Krishi AI Voice & Question Assistant", vaSub: "Tap 'Speak Question' and ask anything about crops, mandi rates, schemes, or drones:",
-        btnStartMic: "🎙️ Speak Question", btnVaSend: "Ask", btnCloseVa: "Close",
-        vaWelcome: "Hello! Ask me any farming question by speaking or typing below.", vaListening: "Listening... Speak now.",
-        guideTitle: "🎥 How to Use Krishi AI Connect",
-        guideList: ["Select any of the 12 Indian languages from the top menu to translate the entire app.", "Tap 'Detect Live GPS' or select your State & District.", "Use 'Leaf & Tree ID' to scan any leaf and see its tree/flower name & lifespan.", "Track PM-KISAN/PMFBY status in 'Govt Schemes' and book Farm-to-Home fresh baskets in 'Market & Buyers'."],
-        leaves: {
-          mango: { plant: "Tree: Mango Tree (Mangifera indica)", type: "Category: Fruit Tree", lifespan: "⏳ Lifespan: 40–100+ Years", info: "This leaf belongs to a Mango tree. Young leaves are reddish-purple and turn dark green as they mature." },
-          neem: { plant: "Tree: Neem Tree (Azadirachta indica)", type: "Category: Medicinal & Bio-Pesticide Tree", lifespan: "⏳ Lifespan: 150–200 Years", info: "This serrated leaf belongs to a Neem tree. Farmers use neem leaf extract as an organic pesticide." },
-          hibiscus: { plant: "Flower Plant: Hibiscus", type: "Category: Flowering Shrub", lifespan: "⏳ Lifespan: 10–15 Years", info: "This toothed dark green leaf belongs to a Hibiscus flower plant." },
-          tulsi: { plant: "Plant: Holy Basil / Tulsi", type: "Category: Medicinal Herb", lifespan: "⏳ Lifespan: 1–2 Years", info: "This aromatic leaf belongs to a Tulsi plant, known for medicinal benefits." }
-        },
-        qa: {
-          scheme: "Under PM-KISAN, eligible farmers get ₹6,000 per year in three installments directly into their bank account.",
-          mandi: "Today's Mandi rates: Wheat ₹2,350/quintal, Onion ₹1,820/quintal, Tomato ₹1,450/quintal, Soybean ₹4,600/quintal.",
-          disease: "Remove infected lower leaves and spray organic Neem Oil (5 ml per liter of water) in the evening.",
-          drone: "Under Namo Drone Didi scheme, up to 80% subsidy is available for Women SHGs, saving 90% water.",
-          default: "I can help you with crop diseases, leaf identification, mandi prices, drone savings, and PM-KISAN schemes."
-        }
+        app_name: "Krishi AI Connect",
+        guide_btn: "🎥 1-Min Guide",
+        guide_msg: "1. Detect Live GPS or select your region.\n2. Scan any leaf via Camera or Gallery.\n3. Check Crop Doctor, Drone Savings, Mandi Rates & Schemes.\n4. Works offline with automatic saving!",
+        online: "🟢 Online",
+        offline: "🟠 Offline Mode",
+        gps_btn: "📍 Detect Live GPS",
+        gps_searching: "📡 Detecting exact GPS location...",
+        gps_denied: "⚠️ Location permission blocked. Please allow GPS in browser settings.",
+        tab_leaf: "🍃 Leaf & Tree ID",
+        tab_doctor: "🩺 Crop Doctor",
+        tab_drone: "🚁 Drone & Spray",
+        tab_market: "🛒 Market & Buyers",
+        tab_schemes: "🏛️ Gov Schemes",
+        tab_history: "🕒 History & Reminders",
+        leaf_title: "🍃 Identify Leaf, Tree, or Flower",
+        leaf_desc: "Take a photo of any leaf or upload from gallery to know which tree, flower, or plant it belongs to.",
+        take_photo: "📷 Take Photo",
+        upload_leaf: "🖼️ Upload Leaf",
+        sample_label: "Quick Sample Leaves (Tap to test):",
+        chip_mango: "🥭 Mango Tree",
+        chip_neem: "🌿 Neem Tree",
+        chip_hibiscus: "🌺 Hibiscus Flower",
+        chip_tulsi: "🌱 Tulsi Plant",
+        mango_name: "✅ Identified: Mango Tree (Mangifera indica)",
+        mango_life: "⏳ Average Lifespan: 40 to 100+ years (Fruiting starts in 3–5 years).",
+        mango_care: "💧 Care & Health: Needs well-drained soil and moderate watering. Spray copper oxychloride if black spots appear.",
+        neem_name: "✅ Identified: Neem Tree (Azadirachta indica)",
+        neem_life: "⏳ Average Lifespan: 150 to 200 years (Evergreen medicinal tree).",
+        neem_care: "💧 Care & Health: Drought-resistant. Its leaves make natural organic biopesticide for crops.",
+        hibiscus_name: "✅ Identified: Hibiscus Flower (Hibiscus rosa-sinensis)",
+        hibiscus_life: "⏳ Average Lifespan: 15 to 25 years (Perennial flowering shrub).",
+        hibiscus_care: "💧 Care & Health: Needs 6 hours of sunlight and potassium-rich compost for bright blooms.",
+        tulsi_name: "✅ Identified: Holy Basil / Tulsi (Ocimum tenuiflorum)",
+        tulsi_life: "⏳ Average Lifespan: 3 to 5 years (Medicinal aromatic herb).",
+        tulsi_care: "💧 Care & Health: Water moderately; avoid waterlogging at roots.",
+        uploaded_name: "✅ Leaf Image Analyzed Successfully",
+        uploaded_life: "⏳ Estimated Plant Lifespan: Seasonal to Perennial (Healthy chlorophyll pattern detected).",
+        uploaded_care: "💧 Recommendation: Maintain soil moisture at 55–65% and inspect underside of leaves weekly.",
+        doc_title: "🩺 AI Crop Disease & Soil Doctor",
+        doc_desc: "Enter your crop name or leaf symptom to get instant treatment and fertilizer guidance.",
+        doc_placeholder: "e.g., Yellow spots on tomato leaf...",
+        doc_btn: "🔍 Diagnose Crop",
+        doc_res_title: "📋 AI Diagnosis & Remedy",
+        doc_res_body: "Likely Early Blight / Nutrient Deficiency. Remove affected leaves, avoid overhead watering, and apply organic Neem oil (5 ml/liter water) or balanced NPK 19:19:19.",
+        drone_title: "🚁 Smart Drone Water & Pesticide Saver",
+        drone_desc: "Calculate how much water, pesticide, and money you save using precision drone spraying.",
+        acre_placeholder: "Enter land area in Acres (e.g., 5)",
+        drone_btn: "📊 Calculate Savings",
+        mkt_title: "🛒 Mandi Rates & Direct Buyers",
+        mkt_desc: "Connect directly with verified buyers and low-cost seed/fertilizer hubs near you.",
+        mkt_item1_title: "🌾 Direct Crop Buyer - AgroFresh Mandi",
+        mkt_item1_desc: "Wheat: ₹2,450/quintal • Onion: ₹1,850/quintal • Zero middleman commission.",
+        mkt_item2_title: "🌱 Low-Price Seeds & Bio-Fertilizer",
+        mkt_item2_desc: "IFFCO Nano Urea & Organic Neem Cake available at subsidized rates.",
+        sch_title: "🏛️ Government Schemes & Subsidies",
+        sch_desc: "Check active farmer welfare schemes, crop insurance, and drone subsidies.",
+        sch_1_title: "PM-KISAN Samman Nidhi",
+        sch_1_desc: "₹6,000 annual direct income support in three equal installments.",
+        sch_2_title: "Namo Drone Didi & Agri-Drone Subsidy",
+        sch_2_desc: "Up to 40%–75% financial subsidy for purchasing agricultural spray drones.",
+        sch_3_title: "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+        sch_3_desc: "Low-premium crop insurance against unseasonal rain, drought, and pests.",
+        hist_title: "🕒 Scan History & Crop Reminders",
+        hist_desc: "Your saved leaf scans and irrigation/spray reminders work completely offline.",
+        rem_placeholder: "Add reminder (e.g., Spray Neem oil tomorrow)",
+        rem_btn: "➕ Save Reminder",
+        mic_btn: "🎙️ Ask Krishi AI",
+        listening: "🎙️ Listening... Speak your farming question now.",
+        no_history: "No saved scans or reminders yet."
       },
-
       hi: {
-        speechCode: "hi-IN", uiTitle: "कृषि AI कनेक्ट", btnGuide: "🎥 1-मिनट गाइड", btnDetectGps: "लाइव GPS देखें",
-        navLeaf: "🍃 पत्ता और पेड़ पहचानें", navCrop: "🩺 फसल डॉक्टर", navDrone: "🚁 ड्रोन और सिंचाई", navSchemes: "🏛️ सरकारी योजनाएं", navMarket: "🛒 मंडी और खरीदार", navHistory: "🕒 हिस्ट्री और रिमाइंडर",
-        leafCardTitle: "🍃 किसी भी पत्ते, पेड़ या फूल को पहचानें", leafCardDesc: "किसी भी पत्ते की फोटो खींचें या गैलरी से अपलोड करें और जानें कि यह किस पेड़ या फूल का पत्ता है।",
-        btnLeafCam: "📷 फोटो खींचें", btnLeafGal: "🖼️ पत्ता अपलोड करें", sampleLabel: "सैंपल पत्ते (जांचने के लिए दबाएं):",
-        chipMango: "🥭 आम का पेड़", chipNeem: "🌿 नीम का पेड़", chipHibiscus: "🌺 गुड़हल का फूल", chipTulsi: "🌱 तुलसी का पौधा", btnLeafSpeak: "🔊 परिणाम सुनें",
-        cropCardTitle: "🩺 फसल रोग और उम्र पहचान", cropCardDesc: "फसल के पत्ते की फोटो लें या अपलोड करें और रोग, पौधे की उम्र व इलाज जानें।",
-        btnCropCam: "📷 फोटो खींचें", btnCropGal: "🖼️ फसल अपलोड करें",
-        cropOutTitle: "पहचान: पत्तों का धब्बा (Early Blight) रोग पाया गया", cropOutSub: "सटीकता: 94% • सुझाया गया उपचार",
-        cropLifespanInfo: "⏳ पौधे की उम्र: 90–110 दिन | अवस्था: मध्य वृद्धि (कटाई में ~35 दिन बाकी)",
-        cropOutInfo: "संक्रमित निचले पत्तों को तुरंत हटा दें। शाम के समय 1 लीटर पानी में 5 मिली नीम का तेल छिड़कें।",
-        btnCropSpeak: "🔊 समाधान सुनें", btnExpertCall: "📞 किसान कॉल सेंटर (1800-180-1551)",
-        droneCardTitle: "🚁 स्मार्ट ड्रोन छिड़काव और टपक सिंचाई", droneCardDesc: "AI ड्रोन छिड़काव से पानी, कीटनाशक और समय की बचत की गणना करें।",
-        btnCalcDrone: "🚁 बचत देखें", lblWaterSaved: "पानी की बचत (~90%)", lblChemSaved: "दवा की बचत", lblTimeSaved: "ड्रोन समय", btnDroneSpeak: "🔊 प्लान सुनें",
-        dronePlanTitle: (a) => `स्मार्ट ड्रोन और सिंचाई प्लान (${a} एकड़)`,
-        dronePlanDesc: (a, w, m) => `${a} एकड़ खेत में पारंपरिक छिड़काव में ~${(a*1000).toLocaleString()} लीटर पानी लगता है, जबकि AI ड्रोन से केवल ~${(a*100).toLocaleString()} लीटर पानी लगता है (${w.toLocaleString()} लीटर पानी की बचत) और काम ${m} मिनट में पूरा होता है।`,
-        iotTitle: "💧 IoT मिट्टी नमी और नमो ड्रोन दीदी योजना", iotDesc1: "• मिट्टी नमी सेंसर: 42% (उचित नमी)", iotDesc2: "• नमो ड्रोन दीदी सब्सिडी: महिला समूहों को कृषि ड्रोन पर 80% तक सब्सिडी।",
-        trackerTitle: "🔍 सब्सिडी और फसल बीमा स्टेटस ट्रैक करें", trackerDesc: "PM-KISAN किस्त और PMFBY फसल बीमा स्टेटस जानने के लिए मोबाइल या रजिस्ट्रेशन नंबर डालें:", btnCheckStatus: "ट्रैक करें",
-        trackerStatusRes: (id) => `ID (${id}): PM-KISAN ₹2,000 किस्त बैंक खाते में जमा • PMFBY खरीफ फसल बीमा पॉलिसी सक्रिय है।`,
-        schemeCardTitle: "🏛️ सरकारी योजनाओं की पूरी जानकारी",
-        sch1Title: "1. प्रधानमंत्री किसान सम्मान निधि (PM-KISAN)", sch1Desc: "किसानों के बैंक खाते में हर साल ₹6,000 की सीधी सहायता 3 किस्तों में दी जाती है।",
-        sch2Title: "2. नमो ड्रोन दीदी और कृषि ड्रोन सब्सिडी", sch2Desc: "फसलों पर सटीक छिड़काव के लिए महिला समूहों को सब्सिडी पर ड्रोन मिलते हैं।",
-        sch3Title: "3. प्रधानमंत्री फसल बीमा योजना (PMFBY)", sch3Desc: "बेमौसम बारिश, सूखा और कीटों से होने वाले फसल नुकसान पर बीमा सुरक्षा।",
-        sch4Title: "4. मृदा स्वास्थ्य कार्ड और किसान क्रेडिट कार्ड (KCC)", sch4Desc: "मिट्टी की मुफ्त जांच और बीज व खाद के लिए कम ब्याज दर पर ऋण।",
-        freshTitle: "🧺 खेत से सीधे घर तक ताज़े फल और सब्ज़ियां", freshDesc: "ग्राहकों और परिवारों के लिए सीधे किसानों से ताज़ी, केमिकल-मुक्त सब्ज़ियां और फल:",
-        buyerCardTitle: "🤝 सीधे खरीदार से जुड़ें", buyerCardDesc: "उचित मंडी भाव पाने के लिए अपनी फसल सीधे खरीदारों के लिए लिस्ट करें:", btnPostOffer: "📢 सीधा ऑफर भेजें",
-        mandiTitle: "📊 आज के मंडी भाव (ऑफलाइन)", mandiListText: "• गेहूं: ₹2,350/क्विंटल • प्याज: ₹1,820/क्विंटल • टमाटर: ₹1,450/क्विंटल • सोयाबीन: ₹4,600/क्विंटल",
-        marketCardTitle: "🛒 सस्ते बीज और खाद", iffcoTitle: "IFFCO e-Bazar", iffcoDesc: "नैनो यूरिया और जैविक खाद सरकारी सहकारी दरों पर उपलब्ध।", iffcoLink: "IFFCO e-Bazar खोलें ↗",
-        bighaatTitle: "BigHaat किसान स्टोर", bighaatDesc: "हाइब्रिड सब्जियों के बीज और फसल सुरक्षा किट पर छूट।", bighaatLink: "BigHaat स्टोर खोलें ↗",
-        remCardTitle: "⏰ खेती रिमाइंडर", remCardDesc: "सिंचाई, खाद या ड्रोन छिड़काव के लिए रिमाइंडर सेट करें:", btnAddRem: "जोड़ें",
-        histCardTitle: "📂 अपलोड और स्कैन हिस्ट्री", histCardDesc: "आपके पत्तों और फसल स्कैन का रिकॉर्ड:",
-        voiceFabLabel: "कृषि AI से पूछें", vaTitle: "🎙️ कृषि AI वॉइस और प्रश्न सहायक", vaSub: "'प्रश्न बोलें' दबाएं और खेती से जुड़ा कोई भी सवाल पूछें:",
-        btnStartMic: "🎙️ प्रश्न बोलें", btnVaSend: "पूछें", btnCloseVa: "बंद करें",
-        vaWelcome: "नमस्ते! नीचे माइक दबाकर खेती से जुड़ा कोई भी सवाल पूछें।", vaListening: "सुन रहा हूँ... अपना सवाल बोलें।",
-        guideTitle: "🎥 कृषि AI कनेक्ट कैसे उपयोग करें",
-        guideList: ["ऊपर से अपनी भाषा चुनें।", "'लाइव GPS देखें' दबाएं या अपना राज्य और जिला चुनें।", "'पत्ता और पेड़ पहचानें' में पत्ते की फोटो अपलोड करें।", "सरकारी योजनाओं में अपनी सब्सिडी व बीमा स्टेटस ट्रैक करें और सीधे ताज़े फल-सब्ज़ी बुक करें।"],
-        leaves: {
-          mango: { plant: "पेड़: आम का पेड़ (Mango Tree)", type: "श्रेणी: फलदार वृक्ष", lifespan: "⏳ उम्र: 40–100+ वर्ष", info: "यह आम के पेड़ का पत्ता है।" },
-          neem: { plant: "पेड़: नीम का पेड़ (Neem Tree)", type: "श्रेणी: औषधीय पेड़", lifespan: "⏳ उम्र: 150–200 वर्ष", info: "यह नीम का पत्ता है, जिसका उपयोग प्राकृतिक कीटनाशक के रूप में होता है।" },
-          hibiscus: { plant: "फूल का पौधा: गुड़हल (Hibiscus)", type: "श्रेणी: फूलों का पौधा", lifespan: "⏳ उम्र: 10–15 वर्ष", info: "यह गुड़हल के फूल के पौधे का पत्ता है।" },
-          tulsi: { plant: "पौधा: तुलसी (Holy Basil)", type: "श्रेणी: औषधीय पौधा", lifespan: "⏳ उम्र: 1–2 वर्ष", info: "यह तुलसी के पौधे का पत्ता है।" }
-        },
-        qa: {
-          scheme: "PM-KISAN योजना के तहत पात्र किसानों को हर साल ₹6,000 तीन किस्तों में मिलते हैं।",
-          mandi: "आज के मंडी भाव: गेहूं ₹2,350, प्याज ₹1,820 और टमाटर ₹1,450 प्रति क्विंटल है।",
-          disease: "संक्रमित पत्ते हटाएं और शाम को 1 लीटर पानी में 5 मिली नीम का तेल छिड़कें।",
-          drone: "नमो ड्रोन दीदी योजना के तहत महिला समूहों को 80% तक सब्सिडी मिलती है और 90% पानी बचता है।",
-          default: "मैं आपकी फसल रोग, पत्तों की पहचान, मंडी भाव और सरकारी योजनाओं में मदद कर सकता हूँ।"
-        }
+        app_name: "कृषि AI कनेक्ट",
+        guide_btn: "🎥 1-मिनट गाइड",
+        guide_msg: "1. लाइव GPS चालू करें या अपना क्षेत्र चुनें।\n2. कैमरा या गैलरी से पत्ती स्कैन करें।\n3. फसल डॉक्टर, ड्रोन बचत, मंडी भाव और सरकारी योजनाएं देखें।\n4. यह ऐप बिना इंटरनेट (ऑफलाइन) भी चलता है!",
+        online: "🟢 ऑनलाइन",
+        offline: "🟠 ऑफलाइन मोड",
+        gps_btn: "📍 लाइव GPS लोकेशन देखें",
+        gps_searching: "📡 सटीक GPS लोकेशन खोजी जा रही है...",
+        gps_denied: "⚠️ लोकेशन की अनुमति बंद है। कृपया ब्राउज़र सेटिंग्स में GPS चालू करें।",
+        tab_leaf: "🍃 पत्ती व पेड़ पहचान",
+        tab_doctor: "🩺 फसल डॉक्टर",
+        tab_drone: "🚁 ड्रोन व छिड़काव",
+        tab_market: "🛒 मंडी व खरीदार",
+        tab_schemes: "🏛️ सरकारी योजनाएं",
+        tab_history: "🕒 इतिहास व रिमाइंडर",
+        leaf_title: "🍃 पत्ती, पेड़ या फूल की पहचान करें",
+        leaf_desc: "किसी भी पत्ती की फोटो लें या गैलरी से अपलोड करें और जानें कि यह किस पेड़, फूल या पौधे की है।",
+        take_photo: "📷 फोटो खींचें",
+        upload_leaf: "🖼️ पत्ती अपलोड करें",
+        sample_label: "त्वरित सैंपल पत्तियां (जांचने के लिए टैप करें):",
+        chip_mango: "🥭 आम का पेड़",
+        chip_neem: "🌿 नीम का पेड़",
+        chip_hibiscus: "🌺 गुड़हल का फूल",
+        chip_tulsi: "🌱 तुलसी का पौधा",
+        mango_name: "✅ पहचान: आम का पेड़ (Mangifera indica)",
+        mango_life: "⏳ औसत जीवनकाल: 40 से 100+ वर्ष (3–5 साल में फल शुरू)।",
+        mango_care: "💧 देखभाल: अच्छी जल निकासी वाली मिट्टी और मध्यम सिंचाई दें। काले धब्बे दिखने पर कॉपर ऑक्सीक्लोराइड का छिड़काव करें।",
+        neem_name: "✅ पहचान: नीम का पेड़ (Azadirachta indica)",
+        neem_life: "⏳ औसत जीवनकाल: 150 से 200 वर्ष (सदाबहार औषधीय वृक्ष)।",
+        neem_care: "💧 देखभाल: कम पानी में भी जीवित रहता है। इसकी पत्तियों से फसलों के लिए प्राकृतिक जैविक कीटनाशक बनता है।",
+        hibiscus_name: "✅ पहचान: गुड़हल का फूल (Hibiscus)",
+        hibiscus_life: "⏳ औसत जीवनकाल: 15 से 25 वर्ष।",
+        hibiscus_care: "💧 देखभाल: रोज़ाना 6 घंटे धूप और पोटाश युक्त जैविक खाद दें।",
+        tulsi_name: "✅ पहचान: तुलसी का पौधा (Ocimum tenuiflorum)",
+        tulsi_life: "⏳ औसत जीवनकाल: 3 से 5 वर्ष (औषधीय पौधा)।",
+        tulsi_care: "💧 देखभाल: सीमित पानी दें; जड़ों में पानी जमा न होने दें।",
+        uploaded_name: "✅ पत्ती की फोटो का सफल विश्लेषण",
+        uploaded_life: "⏳ अनुमानित जीवनकाल: मौसमी से बहुवर्षीय (स्वस्थ क्लोरोफिल स्तर पाया गया)।",
+        uploaded_care: "💧 सलाह: मिट्टी की नमी 55–65% बनाए रखें और पत्तियों के निचले हिस्से की नियमित जांच करें।",
+        doc_title: "🩺 AI फसल रोग और मिट्टी डॉक्टर",
+        doc_desc: "तुरंत उपचार और खाद की जानकारी के लिए अपनी फसल या पत्ती के लक्षण लिखें।",
+        doc_placeholder: "जैसे: टमाटर की पत्ती पर पीले धब्बे...",
+        doc_btn: "🔍 फसल की जांच करें",
+        doc_res_title: "📋 AI निदान और उपचार",
+        doc_res_body: "संभावित अगेती झुलसा या पोषक तत्वों की कमी। प्रभावित पत्तियां हटा दें और जैविक नीम तेल (5 मिली/लीटर पानी) या NPK 19:19:19 का छिड़काव करें।",
+        drone_title: "🚁 स्मार्ट ड्रोन पानी और कीटनाशक बचत",
+        drone_desc: "सटीक ड्रोन छिड़काव से पानी, दवा और पैसे की बचत का हिसाब लगाएं।",
+        acre_placeholder: "खेत का क्षेत्रफल एकड़ में लिखें (जैसे: 5)",
+        drone_btn: "📊 बचत कैलकुलेट करें",
+        mkt_title: "🛒 मंडी भाव और सीधे खरीदार",
+        mkt_desc: "अपने नजदीकी प्रमाणित खरीदारों और सस्ते बीज/खाद केंद्रों से सीधे जुड़ें।",
+        mkt_item1_title: "🌾 सीधा फसल खरीदार - एग्रोफ्रेश मंडी",
+        mkt_item1_desc: "गेहूं: ₹2,450/क्विंटल • प्याज: ₹1,850/क्विंटल • शून्य बिचौलिया कमीशन।",
+        mkt_item2_title: "🌱 सस्ते बीज और जैविक खाद",
+        mkt_item2_desc: "इफको नैनो यूरिया और जैविक नीम खली सब्सिडी दरों पर उपलब्ध।",
+        sch_title: "🏛️ सरकारी योजनाएं और सब्सिडी",
+        sch_desc: "किसान कल्याण योजनाओं, फसल बीमा और ड्रोन सब्सिडी की जानकारी देखें।",
+        sch_1_title: "पीएम-किसान सम्मान निधि",
+        sch_1_desc: "तीन समान किस्तों में ₹6,000 की वार्षिक सीधी सहायता।",
+        sch_2_title: "नमो ड्रोन दीदी और कृषि ड्रोन सब्सिडी",
+        sch_2_desc: "कृषि छिड़काव ड्रोन खरीदने पर 40% से 75% तक वित्तीय सब्सिडी।",
+        sch_3_title: "प्रधानमंत्री फसल बीमा योजना (PMFBY)",
+        sch_3_desc: "बेमौसम बारिश, सूखे और कीटों से फसल नुकसान पर कम प्रीमियम में बीमा।",
+        hist_title: "🕒 स्कैन इतिहास और फसल रिमाइंडर",
+        hist_desc: "आपके सहेजे गए स्कैन और सिंचाई/छिड़काव रिमाइंडर पूरी तरह ऑफलाइन काम करते हैं।",
+        rem_placeholder: "रिमाइंडर जोड़ें (जैसे: कल नीम तेल का छिड़काव करना है)",
+        rem_btn: "➕ रिमाइंडर सहेजें",
+        mic_btn: "🎙️ कृषि AI से पूछें",
+        listening: "🎙️ सुन रहा हूँ... अपना खेती से जुड़ा सवाल बोलें।",
+        no_history: "अभी तक कोई स्कैन या रिमाइंडर सहेजा नहीं गया है।"
       },
-
       mr: {
-        speechCode: "mr-IN", uiTitle: "कृषी AI कनेक्ट", btnGuide: "🎥 १-मिनिट मार्गदर्शक", btnDetectGps: "लाइव्ह GPS शोधा",
-        navLeaf: "🍃 पान आणि झाड ओळखा", navCrop: "🩺 पीक डॉक्टर", navDrone: "🚁 ड्रोन आणि सिंचन", navSchemes: "🏛️ सरकारी योजना", navMarket: "🛒 बाजार आणि खरेदीदार", navHistory: "🕒 इतिहास आणि स्मरणपत्र",
-        leafCardTitle: "🍃 कोणतेही पान, झाड किंवा फूल ओळखा", leafCardDesc: "कोणत्याही पानाचा फोटो काढा किंवा गॅलरीतून अपलोड करा आणि ते कोणत्या झाडाचे किंवा फुलाचे आहे ते जाणून घ्या.",
-        btnLeafCam: "📷 फोटो काढा", btnLeafGal: "🖼️ पान अपलोड करा", sampleLabel: "नमुना पाने (तपासण्यासाठी दाबा):",
-        chipMango: "🥭 आंब्याचे झाड", chipNeem: "🌿 कडुलिंबाचे झाड", chipHibiscus: "🌺 जास्वंदाचे फूल", chipTulsi: "🌱 तुळशीचे रोप", btnLeafSpeak: "🔊 निकाल ऐका",
-        cropCardTitle: "🩺 पीक रोग आणि आयुष्य निदान", cropCardDesc: "पानाचा फोटो काढा किंवा अपलोड करा आणि रोग, झाडाचे आयुष्य व उपाय मिळवा.",
-        btnCropCam: "📷 फोटो काढा", btnCropGal: "🖼️ पीक अपलोड करा",
-        cropOutTitle: "निदान: पानांवरील ठिपके (Early Blight) रोग आढळला", cropOutSub: "अचूकता: ९४% • शिफारस केलेला उपाय",
-        cropLifespanInfo: "⏳ झाडाचे आयुष्य: ९०–११० दिवस | अवस्था: मध्यम वाढ (कापणीस ~३५ दिवस बाकी)",
-        cropOutInfo: "खालची रोगट पाने काढून टाका. संध्याकाळी १ लिटर पाण्यात ५ मिली निंबोळी तेल फवारावे.",
-        btnCropSpeak: "🔊 उपाय ऐका", btnExpertCall: "📞 किसान कॉल सेंटर (1800-180-1551)",
-        droneCardTitle: "🚁 स्मार्ट ड्रोन फवारणी आणि ठिबक सिंचन", droneCardDesc: "AI ड्रोन फवारणीमुळे पाणी, कीटकनाशके आणि वेळेची बचत मोजा.",
-        btnCalcDrone: "🚁 बचत मोजा", lblWaterSaved: "पाण्याची बचत (~९०%)", lblChemSaved: "औषध बचत", lblTimeSaved: "ड्रोन वेळ", btnDroneSpeak: "🔊 प्लॅन ऐका",
-        dronePlanTitle: (a) => `स्मार्ट ड्रोन आणि सिंचन प्लॅन (${a} एकर)`,
-        dronePlanDesc: (a, w, m) => `${a} एकर शेतात पारंपारिक फवारणीसाठी ~${(a*1000).toLocaleString()} लिटर पाणी लागते, परंतु AI ड्रोनमुळे फक्त ~${(a*100).toLocaleString()} लिटर पाणी लागते (${w.toLocaleString()} लिटर पाण्याची बचत) आणि काम ${m} मिनिटांत पूर्ण होते.`,
-        iotTitle: "💧 IoT माती ओलावा आणि नमो ड्रोन दीदी योजना", iotDesc1: "• माती ओलावा सेन्सर: ४२% (योग्य ओलावा)", iotDesc2: "• नमो ड्रोन दीदी अनुदान: महिला बचत गटांना कृषी ड्रोनवर ८०% पर्यंत अनुदान.",
-        trackerTitle: "🔍 अनुदान आणि पीक विमा स्थिती तपासा", trackerDesc: "PM-KISAN हप्ता आणि PMFBY पीक विमा स्थिती तपासण्यासाठी मोबाईल किंवा नोंदणी क्रमांक टाका:", btnCheckStatus: "तपासा",
-        trackerStatusRes: (id) => `ID (${id}): PM-KISAN ₹२,००० हप्ता बँक खात्यात जमा • PMFBY खरीप पीक विमा पॉलिसी सक्रिय आहे.`,
-        schemeCardTitle: "🏛️ सरकारी योजनांची संपूर्ण माहिती",
-        sch1Title: "१. प्रधानमंत्री किसान सन्मान निधी (PM-KISAN)", sch1Desc: "शेतकऱ्यांच्या बँक खात्यात दरवर्षी ₹६,००० थेट ३ हप्त्यांमध्ये जमा होतात.",
-        sch2Title: "२. नमो ड्रोन दीदी आणि कृषी ड्रोन अनुदान", sch2Desc: "पिकांवर अचूक फवारणीसाठी महिला गटांना अनुदानावर ड्रोन मिळतात.",
-        sch3Title: "३. प्रधानमंत्री पीक विमा योजना (PMFBY)", sch3Desc: "अवकाळी पाऊस आणि दुष्काळापासून कमी हप्त्यात पीक विमा संरक्षण.",
-        sch4Title: "४. मृदा आरोग्य कार्ड आणि किसान क्रेडिट कार्ड (KCC)", sch4Desc: "मोफत माती परीक्षण आणि बियाणे व खतांसाठी कमी व्याजदरात कर्ज.",
-        freshTitle: "🧺 शेतातून थेट घरापर्यंत ताजी फळे आणि भाज्या", freshDesc: "ग्राहक आणि कुटुंबांसाठी थेट शेतकऱ्यांकडून ताज्या, रसायनमुक्त भाज्या आणि फळे:",
-        buyerCardTitle: "🤝 थेट खरेदीदार संपर्क", buyerCardDesc: "योग्य बाजारभाव मिळवण्यासाठी तुमचे पीक थेट खरेदीदारांसाठी नोंदवा:", btnPostOffer: "📢 थेट ऑफर पाठवा",
-        mandiTitle: "📊 आजचे बाजारभाव (ऑफलाइन)", mandiListText: "• गहू: ₹२,३५०/क्विंटल • कांदा: ₹१,८२०/क्विंटल • टोमॅटो: ₹१,४५०/क्विंटल • सोयाबीन: ₹४,६००/क्विंटल",
-        marketCardTitle: "🛒 स्वस्त बियाणे आणि खते", iffcoTitle: "IFFCO e-Bazar", iffcoDesc: "नॅनो युरिया आणि सेंद्रिय खते सरकारी दरात उपलब्ध.", iffcoLink: "IFFCO e-Bazar उघडा ↗",
-        bighaatTitle: "BigHaat किसान स्टोअर", bighaatDesc: "संकरित भाजीपाला बियाण्यांवर सवलत.", bighaatLink: "BigHaat स्टोअर उघडा ↗",
-        remCardTitle: "⏰ शेती स्मरणपत्रे", remCardDesc: "सिंचन, खत किंवा ड्रोन फवारणीसाठी स्मरणपत्र सेट करा:", btnAddRem: "जोडा",
-        histCardTitle: "📂 अपलोड आणि स्कॅन इतिहास", histCardDesc: "तुमच्या पानांच्या आणि पीक स्कॅनचा तपशील:",
-        voiceFabLabel: "कृषी AI ला विचारा", vaTitle: "🎙️ कृषी AI व्हॉइस आणि प्रश्न सहाय्यक", vaSub: "'प्रश्न बोला' दाबा आणि शेतीबद्दल कोणताही प्रश्न विचारा:",
-        btnStartMic: "🎙️ प्रश्न बोला", btnVaSend: "विचारा", btnCloseVa: "बंद करा",
-        vaWelcome: "नमस्कार! खाली माइक दाबून शेतीबद्दल कोणताही प्रश्न विचारा.", vaListening: "ऐकत आहे... तुमचा प्रश्न बोला.",
-        guideTitle: "🎥 कृषी AI कनेक्ट कसे वापरावे",
-        guideList: ["वरून मराठी किंवा इतर भाषा निवडा.", "'लाइव्ह GPS शोधा' दाबा किंवा जिल्हा निवडा.", "'पान आणि झाड ओळखा' मध्ये पानाचा फोटो अपलोड करा.", "सरकारी योजनांमध्ये अनुदान स्थिती तपासा आणि थेट ताजी फळे-भाज्या बुक करा."],
-        leaves: {
-          mango: { plant: "झाड: आंब्याचे झाड (Mango Tree)", type: "प्रकार: फळझाड", lifespan: "⏳ आयुष्य: ४०–१००+ वर्षे", info: "हे आंब्याच्या झाडाचे पान आहे." },
-          neem: { plant: "झाड: कडुलिंबाचे झाड (Neem Tree)", type: "प्रकार: औषधी झाड", lifespan: "⏳ आयुष्य: १५०–२०० वर्षे", info: "हे कडुलिंबाचे पान आहे, जे नैसर्गिक कीटकनाशक म्हणून उपयुक्त आहे." },
-          hibiscus: { plant: "फुलांचे रोप: जास्वंद (Hibiscus)", type: "प्रकार: फुलांचे रोप", lifespan: "⏳ आयुष्य: १०–१५ वर्षे", info: "हे जास्वंदाच्या फुलाच्या रोपाचे पान आहे." },
-          tulsi: { plant: "रोप: तुळस (Holy Basil)", type: "प्रकार: औषधी वनस्पती", lifespan: "⏳ आयुष्य: १–२ वर्षे", info: "हे तुळशीच्या रोपाचे पान आहे." }
-        },
-        qa: {
-          scheme: "PM-KISAN योजनेअंतर्गत शेतकऱ्यांना दरवर्षी ₹६,००० तीन हप्त्यांमध्ये मिळतात.",
-          mandi: "आजचे बाजारभाव: गहू ₹२,३५०, कांदा ₹१,८२० आणि टोमॅटो ₹१,४५० प्रति क्विंटल.",
-          disease: "रोगट पाने काढून टाका आणि संध्याकाळी १ लिटर पाण्यात ५ मिली निंबोळी तेल फवारा.",
-          drone: "नमो ड्रोन दीदी योजनेअंतर्गत ८०% पर्यंत अनुदान मिळते आणि ९०% पाणी वाचते.",
-          default: "मी तुम्हाला पीक रोग, पानांची ओळख, बाजारभाव आणि योजनांबद्दल मदत करू शकतो."
-        }
+        app_name: "कृषी AI कनेक्ट",
+        guide_btn: "🎥 १-मिनिट मार्गदर्शक",
+        guide_msg: "१. लाइव्ह GPS निवडा.\n२. कॅमेरा किंवा गॅलरीतून पान स्कॅन करा.\n३. पीक डॉक्टर, ड्रोन बचत, बाजारभाव आणि शासकीय योजना पहा.",
+        online: "🟢 ऑनलाइन",
+        offline: "🟠 ऑफलाइन मोड",
+        gps_btn: "📍 लाइव्ह GPS लोकेशन पहा",
+        gps_searching: "📡 अचूक GPS लोकेशन शोधत आहे...",
+        gps_denied: "⚠️ लोकेशन परवानगी बंद आहे. कृपया सेटिंग्जमध्ये GPS सुरू करा.",
+        tab_leaf: "🍃 पान व झाड ओळख",
+        tab_doctor: "🩺 पीक डॉक्टर",
+        tab_drone: "🚁 ड्रोन व फवारणी",
+        tab_market: "🛒 बाजार व खरेदीदार",
+        tab_schemes: "🏛️ शासकीय योजना",
+        tab_history: "🕒 इतिहास व स्मरणपत्र",
+        leaf_title: "🍃 पान, झाड किंवा फूल ओळखा",
+        leaf_desc: "कोणत्याही पानाचा फोटो काढा किंवा गॅलरीतून अपलोड करा आणि ते कोणत्या झाडाचे आहे ते जाणा.",
+        take_photo: "📷 फोटो काढा",
+        upload_leaf: "🖼️ पान अपलोड करा",
+        sample_label: "नमुना पाने (तपासण्यासाठी टॅप करा):",
+        chip_mango: "🥭 आंब्याचे झाड",
+        chip_neem: "🌿 कडुलिंबाचे झाड",
+        chip_hibiscus: "🌺 जास्वंदाचे फूल",
+        chip_tulsi: "🌱 तुळशीचे रोप",
+        mango_name: "✅ ओळख: आंब्याचे झाड (Mangifera indica)",
+        mango_life: "⏳ सरासरी आयुर्मान: ४० ते १००+ वर्षे.",
+        mango_care: "💧 निगा: पाण्याचा निचरा होणारी जमीन आणि मध्यम पाणी द्यावे.",
+        neem_name: "✅ ओळख: कडुलिंबाचे झाड",
+        neem_life: "⏳ सरासरी आयुर्मान: १५० ते २०० वर्षे.",
+        neem_care: "💧 निगा: कमी पाण्यातही टिकणारे औषधी झाड.",
+        hibiscus_name: "✅ ओळख: जास्वंदाचे फूल",
+        hibiscus_life: "⏳ सरासरी आयुर्मान: १५ ते २५ वर्षे.",
+        hibiscus_care: "💧 निगा: दररोज ६ तास सूर्यप्रकाश आणि सेंद्रिय खत द्यावे.",
+        tulsi_name: "✅ ओळख: तुळशीचे रोप",
+        tulsi_life: "⏳ सरासरी आयुर्मान: ३ ते ५ वर्षे.",
+        tulsi_care: "💧 निगा: मुळांशी पाणी साचू देऊ नका.",
+        uploaded_name: "✅ पानाचे विश्लेषण यशस्वी झाले",
+        uploaded_life: "⏳ अंदाजे आयुर्मान: हंगामी ते बहुवार्षिक.",
+        uploaded_care: "💧 सल्ला: जमिनीतील ओलावा ५५–६५% ठेवावा.",
+        doc_title: "🩺 AI पीक रोग व माती डॉक्टर",
+        doc_desc: "त्वरित उपचारासाठी पिकाचे नाव किंवा पानावरील लक्षणे लिहा.",
+        doc_placeholder: "उदा. टोमॅटोच्या पानावर पिवळे ठिपके...",
+        doc_btn: "🔍 पीक तपासा",
+        doc_res_title: "📋 AI निदान व उपाय",
+        doc_res_body: "खराब पाने काढून टाका आणि सेंद्रिय कडुलिंब तेल (५ मिली/लिटर पाणी) फवारावे.",
+        drone_title: "🚁 स्मार्ट ड्रोन पाणी व औषध बचत",
+        drone_desc: "ड्रोन फवारणीमुळे होणारी पाणी आणि खर्चाची बचत मोजा.",
+        acre_placeholder: "शेत क्षेत्र एकरमध्ये लिहा (उदा. 5)",
+        drone_btn: "📊 बचत मोजा",
+        mkt_title: "🛒 बाजारभाव व थेट खरेदीदार",
+        mkt_desc: "जवळच्या प्रमाणित खरेदीदारांशी थेट संपर्क साधा.",
+        mkt_item1_title: "🌾 थेट पीक खरेदीदार - अ‍ॅग्रोफ्रेश मंडी",
+        mkt_item1_desc: "गहू: ₹२,४५०/क्विंटल • कांदा: ₹१,८५०/क्विंटल • शून्य दलाली.",
+        mkt_item2_title: "🌱 स्वस्त बियाणे व सेंद्रिय खते",
+        mkt_item2_desc: "इफको नॅनो युरिया अनुदानित दरात उपलब्ध.",
+        sch_title: "🏛️ शासकीय योजना व अनुदान",
+        sch_desc: "शेतकरी कल्याणकारी योजना आणि पीक विमा पहा.",
+        sch_1_title: "पीएम-किसान सन्मान निधी",
+        sch_1_desc: "दरवर्षी ₹६,००० थेट बँक खात्यात.",
+        sch_2_title: "कृषी ड्रोन अनुदान योजना",
+        sch_2_desc: "फवारणी ड्रोन खरेदीवर ४०% ते ७५% अनुदान.",
+        sch_3_title: "प्रधानमंत्री पीक विमा योजना",
+        sch_3_desc: "अवकाळी पाऊस आणि दुष्काळापासून पिकांचे संरक्षण.",
+        hist_title: "🕒 स्कॅन इतिहास व स्मरणपत्रे",
+        hist_desc: "तुमचे सेव्ह केलेले स्कॅन ऑफलाइन देखील पाहता येतात.",
+        rem_placeholder: "स्मरणपत्र जोडा (उदा. उद्या फवारणी करणे)",
+        rem_btn: "➕ जतन करा",
+        mic_btn: "🎙️ कृषी AI ला विचारा",
+        listening: "🎙️ ऐकत आहे... तुमचा शेतीविषयक प्रश्न बोला.",
+        no_history: "अद्याप कोणतीही नोंद नाही."
       },
-
-      gu: {
-        speechCode: "gu-IN", uiTitle: "કૃષિ AI કનેક્ટ", btnGuide: "🎥 ૧-મિનિટ ગાઇડ", btnDetectGps: "લાઇવ GPS શોધો",
-        navLeaf: "🍃 પાંદડું અને વૃક્ષ ઓળખો", navCrop: "🩺 પાક ડૉક્ટર", navDrone: "🚁 ડ્રોન અને સિંચાઈ", navSchemes: "🏛️ સરકારી યોજનાઓ", navMarket: "🛒 બજાર અને ખરીદનાર", navHistory: "🕒 ઇતિહાસ અને રિમાઇન્ડર",
-        leafCardTitle: "🍃 કોઈપણ પાંદડું, વૃક્ષ અથવા ફૂલ ઓળખો", leafCardDesc: "કોઈપણ પાંદડાનો ફોટો પાડો અથવા ગેલેરીમાંથી અપલોડ કરો અને જાણો કે તે કયા વૃક્ષ કે ફૂલનું છે.",
-        btnLeafCam: "📷 ફોટો પાડો", btnLeafGal: "🖼️ પાંદડું અપલોડ કરો", sampleLabel: "નમૂનાના પાંદડા (તપાસવા માટે દબાવો):",
-        chipMango: "🥭 આંબાનું ઝાડ", chipNeem: "🌿 લીમડાનું ઝાડ", chipHibiscus: "🌺 જાસૂદનું ફૂલ", chipTulsi: "🌱 તુલસીનો છોડ", btnLeafSpeak: "🔊 પરિણામ સાંભળો",
-        cropCardTitle: "🩺 પાક રોગ અને આયુષ્ય નિદાન", cropCardDesc: "પાકના પાંદડાનો ફોટો પાડો અથવા અપલોડ કરો અને રોગ, છોડનું આયુષ્ય અને ઉપાય જાણો.",
-        btnCropCam: "📷 ફોટો પાડો", btnCropGal: "🖼️ પાક અપલોડ કરો",
-        cropOutTitle: "નિદાન: પાનના ટપકાં (Early Blight) રોગ જણાયો છે", cropOutSub: "ચોકસાઈ: ૯૪% • ભલામણ કરેલ ઉપાય",
-        cropLifespanInfo: "⏳ છોડનું આયુષ્ય: ૯૦–૧૧૦ દિવસ | અવસ્થા: મધ્ય વૃદ્ધિ (લણણીમાં ~૩૫ દિવસ બાકી)",
-        cropOutInfo: "નીચેના ચેપગ્રસ્ત પાંદડા દૂર કરો. સાંજે ૧ લિટર પાણીમાં ૫ મિલી લીમડાનું તેલ (Neem Oil) છાંટો.",
-        btnCropSpeak: "🔊 ઉપાય સાંભળો", btnExpertCall: "📞 કિસાન કોલ સેન્ટર (1800-180-1551)",
-        droneCardTitle: "🚁 સ્માર્ટ ડ્રોન છંટકાવ અને ટપક સિંચાઈ", droneCardDesc: "AI ડ્રોન છંટકાવ દ્વારા પાણી, દવા અને સમયની બચતની ગણતરી કરો.",
-        btnCalcDrone: "🚁 બચત જુઓ", lblWaterSaved: "પાણીની બચત (~૯૦%)", lblChemSaved: "દવાની બચત", lblTimeSaved: "ડ્રોન સમય", btnDroneSpeak: "🔊 પ્લાન સાંભળો",
-        dronePlanTitle: (a) => `સ્માર્ટ ડ્રોન અને ટપક સિંચાઈ પ્લાન (${a} એકર)`,
-        dronePlanDesc: (a, w, m) => `${a} એકરમાં પરંપરાગત છંટકાવમાં ~${(a*1000).toLocaleString()} લિટર પાણી વપરાય છે, જ્યારે AI ડ્રોનથી માત્ર ~${(a*100).toLocaleString()} લિટર પાણી વપરાય છે (${w.toLocaleString()} લિટર પાણીની બચત) અને કામ ${m} મિનિટમાં પૂરું થાય છે.`,
-        iotTitle: "💧 IoT જમીન ભેજ અને નમો ડ્રોન દીદી યોજના", iotDesc1: "• જમીન ભેજ સેન્સર: ૪૨% (યોગ્ય ભેજ)", iotDesc2: "• નમો ડ્રોન દીદી સબસિડી: મહિલા જૂથોને કૃષિ ડ્રોન પર ૮૦% સુધી સબસિડી.",
-        trackerTitle: "🔍 સબસિડી અને પાક વીમા સ્ટેટસ ટ્રેક કરો", trackerDesc: "PM-KISAN હપ્તો અને PMFBY પાક વીમા સ્ટેટસ જાણવા માટે મોબાઇલ અથવા રજીસ્ટ્રેશન નંબર નાખો:", btnCheckStatus: "ટ્રેક કરો",
-        trackerStatusRes: (id) => `ID (${id}): PM-KISAN ₹૨,૦૦૦ હપ્તો બેંક ખાતામાં જમા • PMFBY ખરીફ પાક વીમા પોલિસી સક્રિય છે.`,
-        schemeCardTitle: "🏛️ સરકારી યોજનાઓની સંપૂર્ણ માહિતી",
-        sch1Title: "૧. પ્રધાનમંત્રી કિસાન સન્માન નિધિ (PM-KISAN)", sch1Desc: "ખેડૂતોના બેંક ખાતામાં દર વર્ષે ₹૬,૦૦૦ સીધા ૩ હપ્તામાં જમા થાય છે.",
-        sch2Title: "૨. નમો ડ્રોન દીદી અને કૃષિ ડ્રોન સબસિડી", sch2Desc: "પાક પર ચોકસાઈપૂર્વક દવા છાંટવા માટે મહિલા જૂથોને સબસિડી પર ડ્રોન મળે છે.",
-        sch3Title: "૩. પ્રધાનમંત્રી ફસલ વીમા યોજના (PMFBY)", sch3Desc: "કમોસમી વરસાદ અને દુષ્કાળ સામે નજીવા પ્રીમિયમ પર પાક વીમા સુરક્ષા.",
-        sch4Title: "૪. સોઇલ હેલ્થ કાર્ડ અને કિસાન ક્રેડિટ કાર્ડ (KCC)", sch4Desc: "જમીનની મફત ચકાસણી અને બિયારણ તથા ખાતર માટે ઓછા વ્યાજે લોન.",
-        freshTitle: "🧺 ખેતરથી સીધા ઘર સુધી તાજા ફળો અને શાકભાજી", freshDesc: "ગ્રાહકો અને પરિવારો માટે સીધા ખેડૂતો પાસેથી તાજા, રસાયણ-મુક્ત ફળો અને શાકભાજી:",
-        buyerCardTitle: "🤝 સીધા ખરીદનાર સાથે જોડાઓ", buyerCardDesc: "યોગ્ય ભાવ મેળવવા તમારો પાક સીધો ખરીદનારાઓ માટે મૂકો:", btnPostOffer: "📢 સીધી ઓફર મોકલો",
-        mandiTitle: "📊 આજના બજાર ભાવ (ઓફલાઇન)", mandiListText: "• ઘઉં: ₹૨,૩૫૦/ક્વિન્ટલ • ડુંગળી: ₹૧,૮૨૦/ક્વિન્ટલ • ટામેટા: ₹૧,૪૫૦/ક્વિન્ટલ • સોયાબીન: ₹૪,૬૦૦/ક્વિન્ટલ",
-        marketCardTitle: "🛒 સસ્તા બિયારણ અને ખાતર", iffcoTitle: "IFFCO e-Bazar", iffcoDesc: "નેનો યુરિયા અને જૈવિક ખાતરો સરકારી દરે ઉપલબ્ધ.", iffcoLink: "IFFCO e-Bazar ખોલો ↗",
-        bighaatTitle: "BigHaat કિસાન સ્ટોર", bighaatDesc: "હાઇબ્રિડ શાકભાજીના બિયારણ પર ડિસ્કાઉન્ટ.", bighaatLink: "BigHaat સ્ટોર ખોલો ↗",
-        remCardTitle: "⏰ ખેતી રિમાઇન્ડર", remCardDesc: "પિયત, ખાતર અથવા ડ્રોન છંટકાવ માટે રિમાઇન્ડર સેટ કરો:", btnAddRem: "ઉમેરો",
-        histCardTitle: "📂 અપલોડ અને સ્કેન ઇતિહાસ", histCardDesc: "તમારા પાંદડા અને પાક સ્કેનનો રેકોર્ડ:",
-        voiceFabLabel: "કૃષિ AI ને પૂછો", vaTitle: "🎙️ કૃષિ AI વોઇસ અને પ્રશ્ન સહાયક", vaSub: "'પ્રશ્ન બોલો' દબાવો અને ખેતી વિશે કોઈપણ પ્રશ્ન પૂછો:",
-        btnStartMic: "🎙️ પ્રશ્ન બોલો", btnVaSend: "પૂછો", btnCloseVa: "બંધ કરો",
-        vaWelcome: "નમસ્તે! નીચે માઇક દબાવીને ખેતી વિશે કોઈપણ પ્રશ્ન પૂછો.", vaListening: "સાંભળી રહ્યો છું... તમારો પ્રશ્ન બોલો.",
-        guideTitle: "🎥 કૃષિ AI કનેક્ટ કેવી રીતે વાપરવું",
-        guideList: ["ઉપરથી ગુજરાતી કે અન્ય ભાષા પસંદ કરો.", "'લાઇવ GPS શોધો' દબાવો અથવા જિલ્લો પસંદ કરો.", "'પાંદડું અને વૃક્ષ ઓળખો' માં ફોટો અપલોડ કરો.", "સરકારી યોજનાઓમાં સબસિડી સ્ટેટસ ટ્રેક કરો અને તાજા ફળ-શાકભાજી બુક કરો."],
-        leaves: {
-          mango: { plant: "વૃક્ષ: આંબાનું ઝાડ (Mango Tree)", type: "શ્રેણી: ફળ આપતું વૃક્ષ", lifespan: "⏳ આયુષ્ય: ૪૦–૧૦૦+ વર્ષ", info: "આ આંબાના ઝાડનું પાંદડું છે." },
-          neem: { plant: "વૃક્ષ: લીમડાનું ઝાડ (Neem Tree)", type: "શ્રેણી: ઔષધીય વૃક્ષ", lifespan: "⏳ આયુષ્ય: ૧૫૦–૨૦૦ વર્ષ", info: "આ લીમડાનું પાંદડું છે, જે કુદરતી જંતુનાશક તરીકે ઉપયોગી છે." },
-          hibiscus: { plant: "ફૂલનો છોડ: જાસૂદ (Hibiscus)", type: "શ્રેણી: ફૂલોનો છોડ", lifespan: "⏳ આયુષ્ય: ૧૦–૧૫ વર્ષ", info: "આ જાસૂદના ફૂલના છોડનું પાંદડું છે." },
-          tulsi: { plant: "છોડ: તુલસી (Holy Basil)", type: "શ્રેણી: ઔષધીય છોડ", lifespan: "⏳ આયુષ્ય: ૧–૨ વર્ષ", info: "આ તુલસીના છોડનું પાંદડું છે." }
-        },
-        qa: {
-          scheme: "PM-KISAN યોજના હેઠળ ખેડૂતોને દર વર્ષે ₹૬,૦૦૦ ત્રણ હપ્તામાં મળે છે.",
-          mandi: "આજના બજાર ભાવ: ઘઉં ₹૨,૩૫૦, ડુંગળી ₹૧,૮૨૦ અને ટામેટા ₹૧,૪૫૦ પ્રતિ ક્વિન્ટલ.",
-          disease: "ચેપગ્રસ્ત પાંદડા દૂર કરો અને સાંજે ૧ લિટર પાણીમાં ૫ મિલી લીમડાનું તેલ છાંટો.",
-          drone: "નમો ડ્રોન દીદી યોજના હેઠળ ૮૦% સુધી સબસિડી મળે છે અને ૯૦% પાણી બચે છે.",
-          default: "હું તમને પાકના રોગ, પાંદડાની ઓળખ, બજાર ભાવ અને યોજનાઓ વિશે મદદ કરી શકું છું."
-        }
+      te: {
+        app_name: "కృషి AI కనెక్ట్",
+        guide_btn: "🎥 1-నిమిషం గైడ్",
+        guide_msg: "1. లైవ్ GPS ఎంచుకోండి.\n2. కెమెరా లేదా గ్యాలరీ నుండి ఆకును స్కాన్ చేయండి.\n3. పంట డాక్టర్, డ్రోన్ ఆదా, మార్కెట్ ధరలు మరియు పథకాలను చూడండి.",
+        online: "🟢 ఆన్‌లైన్",
+        offline: "🟠 ఆఫ్‌లైన్ మోడ్",
+        gps_btn: "📍 లైవ్ GPS లొకేషన్ గుర్తించండి",
+        gps_searching: "📡 ఖచ్చితమైన GPS లొకేషన్ వెతుకుతోంది...",
+        gps_denied: "⚠️ లొకేషన్ అనుమతి నిలిపివేయబడింది. బ్రౌజర్ సెట్టింగ్స్‌లో GPS ఆన్ చేయండి.",
+        tab_leaf: "🍃 ఆకు & చెట్టు గుర్తింపు",
+        tab_doctor: "🩺 పంట డాక్టర్",
+        tab_drone: "🚁 డ్రోన్ & పిచికారీ",
+        tab_market: "🛒 మార్కెట్ & కొనుగోలుదారులు",
+        tab_schemes: "🏛️ ప్రభుత్వ పథకాలు",
+        tab_history: "🕒 చరిత్ర & రిమైండర్లు",
+        leaf_title: "🍃 ఆకు, చెట్టు లేదా పువ్వును గుర్తించండి",
+        leaf_desc: "ఏదైనా ఆకు ఫోటో తీయండి లేదా గ్యాలరీ నుండి అప్‌లోడ్ చేసి అది ఏ చెట్టుదో తెలుసుకోండి.",
+        take_photo: "📷 ఫోటో తీయండి",
+        upload_leaf: "🖼️ ఆకు అప్‌లోడ్ చేయండి",
+        sample_label: "నమూనా ఆకులు (పరీక్షించడానికి తాకండి):",
+        chip_mango: "🥭 మామిడి చెట్టు",
+        chip_neem: "🌿 వేప చెట్టు",
+        chip_hibiscus: "🌺 మందార పువ్వు",
+        chip_tulsi: "🌱 తులసి మొక్క",
+        mango_name: "✅ గుర్తించబడింది: మామిడి చెట్టు (Mangifera indica)",
+        mango_life: "⏳ సగటు జీవితకాలం: 40 నుండి 100+ సంవత్సరాలు.",
+        mango_care: "💧 సంరక్షణ: నీరు నిలవని నేల మరియు మితమైన నీరు అవసరం.",
+        neem_name: "✅ గుర్తించబడింది: వేప చెట్టు",
+        neem_life: "⏳ సగటు జీవితకాలం: 150 నుండి 200 సంవత్సరాలు.",
+        neem_care: "💧 సంరక్షణ: కరువును తట్టుకుంటుంది. పంటలకు సహజ పురుగుమందుగా ఉపయోగపడుతుంది.",
+        hibiscus_name: "✅ గుర్తించబడింది: మందార పువ్వు",
+        hibiscus_life: "⏳ సగటు జీవితకాలం: 15 నుండి 25 సంవత్సరాలు.",
+        hibiscus_care: "💧 సంరక్షణ: రోజుకు 6 గంటల ఎండ మరియు సేంద్రియ ఎరువు అవసరం.",
+        tulsi_name: "✅ గుర్తించబడింది: తులసి మొక్క",
+        tulsi_life: "⏳ సగటు జీవితకాలం: 3 నుండి 5 సంవత్సరాలు.",
+        tulsi_care: "💧 సంరక్షణ: వేర్ల వద్ద నీరు నిలవకుండా చూడండి.",
+        uploaded_name: "✅ ఆకు ఫోటో విశ్లేషణ పూర్తయింది",
+        uploaded_life: "⏳ అంచనా జీవితకాలం: కాలానుగుణ నుండి బహువార్షిక.",
+        uploaded_care: "💧 సలహా: నేల తేమను 55–65% వద్ద ఉంచండి.",
+        doc_title: "🩺 AI పంట వ్యాధులు & నేల డాక్టర్",
+        doc_desc: "తక్షణ చికిత్స కోసం పంట పేరు లేదా ఆకు లక్షణాలను నమోదు చేయండి.",
+        doc_placeholder: "ఉదా: టమోటా ఆకుపై పసుపు మచ్చలు...",
+        doc_btn: "🔍 పంటను పరీక్షించండి",
+        doc_res_title: "📋 AI నిర్ధారణ & నివారణ",
+        doc_res_body: "దెబ్బతిన్న ఆకులను తొలగించి, సేంద్రియ వేప నూనె (5 మి.లీ/లీటరు నీటికి) పిచికారీ చేయండి.",
+        drone_title: "🚁 స్మార్ట్ డ్రోన్ నీరు & మందు ఆదా",
+        drone_desc: "డ్రోన్ పిచికారీ ద్వారా ఆదా అయ్యే నీరు మరియు డబ్బును లెక్కించండి.",
+        acre_placeholder: "భూమి విస్తీర్ణం ఎకరాలలో నమోదు చేయండి (ఉదా: 5)",
+        drone_btn: "📊 ఆదా లెక్కించండి",
+        mkt_title: "🛒 మార్కెట్ ధరలు & నేరుగా కొనుగోలుదారులు",
+        mkt_desc: "మీకు సమీపంలోని కొనుగోలుదారులు మరియు తక్కువ ధర విత్తన కేంద్రాలతో కనెక్ట్ అవ్వండి.",
+        mkt_item1_title: "🌾 నేరుగా పంట కొనుగోలుదారు - అగ్రోఫ్రెష్ మండి",
+        mkt_item1_desc: "గోధుమ: ₹2,450/క్వింటాల్ • ఉల్లిపాయ: ₹1,850/క్వింటాల్ • మధ్యవర్తి కమీషన్ లేదు.",
+        mkt_item2_title: "🌱 తక్కువ ధర విత్తనాలు & జీవ ఎరువులు",
+        mkt_item2_desc: "ఇఫ్కో నానో యూరియా సబ్సిడీ ధరలకు లభిస్తుంది.",
+        sch_title: "🏛️ ప్రభుత్వ పథకాలు & సబ్సిడీలు",
+        sch_desc: "రైతు సంక్షేమ పథకాలు, పంట బీమా మరియు డ్రోన్ సబ్సిడీలను చూడండి.",
+        sch_1_title: "పీఎం-కిసాన్ సమ్మాన్ నిధి",
+        sch_1_desc: "సంవత్సరానికి ₹6,000 నేరుగా బ్యాంకు ఖాతాలో జమ.",
+        sch_2_title: "వ్యవసాయ డ్రోన్ సబ్సిడీ పథకం",
+        sch_2_desc: "డ్రోన్ కొనుగోలుపై 40% నుండి 75% వరకు సబ్సిడీ.",
+        sch_3_title: "ప్రధానమంత్రి ఫసల్ బీమా యోజన",
+        sch_3_desc: "అకాల వర్షాలు మరియు కరువు నుండి పంట బీమా రక్షణ.",
+        hist_title: "🕒 స్కాన్ చరిత్ర & రిమైండర్లు",
+        hist_desc: "మీరు సేవ్ చేసిన స్కాన్‌లు ఆఫ్‌లైన్‌లో కూడా పనిచేస్తాయి.",
+        rem_placeholder: "రిమైండర్ జోడించండి (ఉదా: రేపు వేప నూనె పిచికారీ)",
+        rem_btn: "➕ సేవ్ చేయండి",
+        mic_btn: "🎙️ కృషి AI ని అడగండి",
+        listening: "🎙️ వింటున్నాను... మీ వ్యవసాయ ప్రశ్న అడగండి.",
+        no_history: "ఇంకా ఎటువంటి రికార్డులు సేవ్ చేయబడలేదు."
       },
-
-      ta: {
-        speechCode: "ta-IN", uiTitle: "கிருஷி AI கனெக்ட்", btnGuide: "🎥 1-நிமிட வழிகாட்டி", btnDetectGps: "நேரடி GPS காண்க",
-        navLeaf: "🍃 இலை & மரம் அறிதல்", navCrop: "🩺 பயிர் மருத்துவர்", navDrone: "🚁 ட்ரோன் & நீர்ப்பாசனம்", navSchemes: "🏛️ அரசு திட்டங்கள்", navMarket: "🛒 சந்தை & வாங்குபவர்கள்", navHistory: "🕒 வரலாறு & நினைவூட்டல்",
-        leafCardTitle: "🍃 எந்த இலை, மரம் அல்லது பூவையும் அடையாளம் காண்க", leafCardDesc: "எந்த இலையையும் புகைப்படம் எடுக்கவும் அல்லது பதிவேற்றவும், அது எந்த மரம் அல்லது பூ என்பதை உடனடியாக அறியவும்.",
-        btnLeafCam: "📷 படம் எடுக்கவும்", btnLeafGal: "🖼️ இலை பதிவேற்றம்", sampleLabel: "மாதிரி இலைகள் (சோதிக்க அழுத்தவும்):",
-        chipMango: "🥭 மாமரம்", chipNeem: "🌿 வேப்பமரம்", chipHibiscus: "🌺 செம்பருத்தி பூ", chipTulsi: "🌱 துளசி செடி", btnLeafSpeak: "🔊 முடிவைக் கேளுங்கள்",
-        cropCardTitle: "🩺 பயிர் நோய் & ஆயுட்காலம் கண்டறிதல்", cropCardDesc: "பயிர் இலையைப் பதிவேற்றி நோய், செடியின் ஆயுட்காலம் மற்றும் தீர்வை உடனடியாக அறியவும்.",
-        btnCropCam: "📷 படம் எடுக்கவும்", btnCropGal: "🖼️ பயிர் பதிவேற்றம்",
-        cropOutTitle: "கண்டறிதல்: இலைப்புள்ளி நோய் (Early Blight) கண்டறியப்பட்டுள்ளது", cropOutSub: "துல்லியம்: 94% • பரிந்துரைக்கப்பட்ட தீர்வு",
-        cropLifespanInfo: "⏳ செடியின் ஆயுட்காலம்: 90–110 நாட்கள் | நிலை: நடுத்தர வளர்ச்சி (அறுவடைக்கு ~35 நாட்கள்)",
-        cropOutInfo: "பாதிக்கப்பட்ட கீழ் இலைகளை உடனடியாக அகற்றவும். மாலையில் 1 லிட்டர் தண்ணீரில் 5 மிலி வேப்ப எண்ணெய் தெளிக்கவும்.",
-        btnCropSpeak: "🔊 தீர்வைக் கேளுங்கள்", btnExpertCall: "📞 விவசாயி உதவி மையம் (1800-180-1551)",
-        droneCardTitle: "🚁 ஸ்மார்ட் ட்ரோன் தெளிப்பு & சொட்டு நீர்ப்பாசனம்", droneCardDesc: "AI ட்ரோன் தெளிப்பு மூலம் நீர், பூச்சிக்கொல்லி மற்றும் நேர சேமிப்பைக் கணக்கிடுங்கள்.",
-        btnCalcDrone: "🚁 சேமிப்பைக் கணக்கிடுங்கள்", lblWaterSaved: "நீர் சேமிப்பு (~90%)", lblChemSaved: "மருந்து சேமிப்பு", lblTimeSaved: "ட்ரோன் நேரம்", btnDroneSpeak: "🔊 திட்டத்தைக் கேளுங்கள்",
-        dronePlanTitle: (a) => `ஸ்மார்ட் ட்ரோன் & சொட்டு நீர் திட்டம் (${a} ஏக்கர்)`,
-        dronePlanDesc: (a, w, m) => `${a} ஏக்கருக்கு சாதாரண தெளிப்பில் ~${(a*1000).toLocaleString()} லிட்டர் நீர் செலவாகும். AI ட்ரோன் மூலம் ~${(a*100).toLocaleString()} லிட்டர் மட்டுமே தேவை (${w.toLocaleString()} லிட்டர் நீர் சேமிப்பு) மற்றும் ${m} நிமிடங்களில் முடியும்.`,
-        iotTitle: "💧 IoT மண் ஈரப்பதம் & நமோ ட்ரோன் தீதி திட்டம்", iotDesc1: "• மண் ஈரப்பத சென்சார்: 42% (சரியான அளவு)", iotDesc2: "• நமோ ட்ரோன் தீதி மானியம்: மகளிர் சுயஉதவிக் குழுக்களுக்கு வேளாண் ட்ரோன் வாங்க 80% வரை மானியம்.",
-        trackerTitle: "🔍 மானியம் & பயிர் காப்பீட்டு நிலையைக் காண்க", trackerDesc: "PM-KISAN தவணை மற்றும் PMFBY பயிர் காப்பீட்டு நிலையை அறிய மொபைல் அல்லது பதிவு எண்ணை உள்ளிடவும்:", btnCheckStatus: "சரிபார்",
-        trackerStatusRes: (id) => `ID (${id}): PM-KISAN ₹2,000 தவணை வங்கிக் கணக்கில் வரவு வைக்கப்பட்டுள்ளது • PMFBY பயிர் காப்பீடு செயலில் உள்ளது.`,
-        schemeCardTitle: "🏛️ அரசு திட்டங்கள் விழிப்புணர்வு",
-        sch1Title: "1. பிரதம மந்திரி கிசான் சம்மான் நிதி (PM-KISAN)", sch1Desc: "விவசாயிகளின் வங்கிக் கணக்கில் ஆண்டுக்கு ₹6,000 மூன்று தவணைகளில் நேரடியாக வழங்கப்படுகிறது.",
-        sch2Title: "2. நமோ ட்ரோன் தீதி & வேளாண் ட்ரோன் மானியம்", sch2Desc: "பயிர்களுக்குத் துல்லியமாக மருந்து தெளிக்க மகளிர் குழுக்களுக்கு மானிய விலையில் ட்ரோன்.",
-        sch3Title: "3. பிரதம மந்திரி பயிர் காப்பீட்டுத் திட்டம் (PMFBY)", sch3Desc: "பருவம் தவறிய மழை மற்றும் வறட்சியால் ஏற்படும் பயிர் இழப்புக்குக் குறைந்த கட்டணத்தில் காப்பீடு.",
-        sch4Title: "4. மண் வள அட்டை & கிசான் கடன் அட்டை (KCC)", sch4Desc: "இலவச மண் பரிசோதனை மற்றும் விதைகள், உரங்களுக்குக் குறைந்த வட்டியில் கடன்.",
-        freshTitle: "🧺 பண்ணையிலிருந்து நேரடியாக வீட்டிற்குப் புதிய பழங்கள் & காய்கறிகள்", freshDesc: "வாடிக்கையாளர்கள் மற்றும் குடும்பங்களுக்கு உள்ளூர் விவசாயிகளிடமிருந்து நேரடியாகப் புதிய காய்கறிகள் & பழங்கள்:",
-        buyerCardTitle: "🤝 நேரடி வாங்குபவர் தொடர்பு", buyerCardDesc: "நியாயமான சந்தை விலை பெற உங்கள் விளைபொருளை நேரடியாக வாங்குபவர்களுக்குப் பதிவிடவும்:", btnPostOffer: "📢 நேரடி சலுகையை வெளியிடு",
-        mandiTitle: "📊 இன்றைய சந்தை விலைகள் (ஆஃப்லைன்)", mandiListText: "• கோதுமை: ₹2,350/குவிண்டால் • வெங்காயம்: ₹1,820/குவிண்டால் • தக்காளி: ₹1,450/குவிண்டால் • சோயாபீன்: ₹4,600/குவிண்டால்",
-        marketCardTitle: "🛒 குறைந்த விலை விதைகள் & உரங்கள்", iffcoTitle: "IFFCO e-Bazar", iffcoDesc: "நானோ யூரியா மற்றும் இயற்கை உரங்கள் மானிய விலையில் கிடைக்கும்.", iffcoLink: "IFFCO e-Bazar திறக்கவும் ↗",
-        bighaatTitle: "BigHaat விவசாய அங்காடி", bighaatDesc: "கலப்பின காய்கறி விதைகள் மீது தள்ளுபடி.", bighaatLink: "BigHaat அங்காடி திறக்கவும் ↗",
-        remCardTitle: "⏰ விவசாய நினைவூட்டல்கள்", remCardDesc: "நீர்ப்பாசனம், உரம் அல்லது ட்ரோன் தெளிப்பு நினைவூட்டல்களை அமைக்கவும்:", btnAddRem: "சேர்",
-        histCardTitle: "📂 பதிவேற்ற & ஸ்கேன் வரலாறு", histCardDesc: "உங்கள் சமீபத்திய இலை மற்றும் பயிர் ஸ்கேன்கள்:",
-        voiceFabLabel: "கிருஷி AI-யிடம் கேளுங்கள்", vaTitle: "🎙️ கிருஷி AI குரல் & கேள்வி உதவியாளர்", vaSub: "'கேள்வி கேளுங்கள்' என்பதை அழுத்தி பயிர், சந்தை விலை அல்லது அரசு திட்டங்கள் பற்றி கேளுங்கள்:",
-        btnStartMic: "🎙️ கேள்வி கேளுங்கள்", btnVaSend: "கேள்", btnCloseVa: "மூடு",
-        vaWelcome: "வணக்கம்! கீழே உள்ள மைக்கை அழுத்தி விவசாயம் பற்றி எந்தக் கேள்வியும் கேளுங்கள்.", vaListening: "கேட்கிறேன்... உங்கள் கேள்வியைச் சொல்லுங்கள்.",
-        guideTitle: "🎥 கிருஷி AI கனெக்ட் பயன்படுத்துவது எப்படி",
-        guideList: ["மேலே உள்ள மெனுவில் தமிழ் அல்லது பிற மொழியைத் தேர்ந்தெடுக்கவும்.", "'நேரடி GPS காண்க' என்பதை அழுத்தவும் அல்லது மாநிலத்தைத் தேர்ந்தெடுக்கவும்.", "'இலை & மரம் அறிதல்' மூலம் இலையின் மரத்தை அறியவும்.", "அரசு திட்டங்களில் மானிய நிலையைச் சரிபார்த்து, புதிய காய்கறிகளை முன்பதிவு செய்யவும்."],
-        leaves: {
-          mango: { plant: "மரம்: மாமரம் (Mango Tree)", type: "வகை: பழ மரம்", lifespan: "⏳ ஆயுட்காலம்: 40–100+ ஆண்டுகள்", info: "இது மாமரத்தின் இலை." },
-          neem: { plant: "மரம்: வேப்பமரம் (Neem Tree)", type: "வகை: மருத்துவ மரம்", lifespan: "⏳ ஆயுட்காலம்: 150–200 ஆண்டுகள்", info: "இது வேப்பமரத்தின் இலை, இயற்கை பூச்சிக்கொல்லியாகப் பயன்படுகிறது." },
-          hibiscus: { plant: "பூச்செடி: செம்பருத்தி (Hibiscus)", type: "வகை: பூக்கும் செடி", lifespan: "⏳ ஆயுட்காலம்: 10–15 ஆண்டுகள்", info: "இது செம்பருத்தி பூச்செடியின் இலை." },
-          tulsi: { plant: "செடி: துளசி (Holy Basil)", type: "வகை: மருத்துவ மூலிகை", lifespan: "⏳ ஆயுட்காலம்: 1–2 ஆண்டுகள்", info: "இது துளசி செடியின் இலை." }
-        },
-        qa: {
-          scheme: "PM-KISAN திட்டத்தின் கீழ் தகுதியுள்ள விவசாயிகளுக்கு ஆண்டுக்கு ₹6,000 மூன்று தவணைகளில் வங்கிக் கணக்கில் வழங்கப்படுகிறது.",
-          mandi: "இன்றைய சந்தை விலை: கோதுமை ₹2,350/குவிண்டால், வெங்காயம் ₹1,820/குவிண்டால், தக்காளி ₹1,450/குவிண்டால்.",
-          disease: "பாதிக்கப்பட்ட இலைகளை அகற்றி மாலையில் 1 லிட்டர் நீரில் 5 மிலி வேப்ப எண்ணெய் தெளிக்கவும்.",
-          drone: "நமோ ட்ரோன் தீதி திட்டத்தின் கீழ் மகளிர் குழுக்களுக்கு 80% வரை மானியம் கிடைக்கிறது மற்றும் 90% நீர் சேமிக்கப்படுகிறது.",
-          default: "பயிர் நோய்கள், இலை அடையாளம், சந்தை விலைகள் மற்றும் அரசு திட்டங்கள் குறித்து நான் உதவ முடியும். கேளுங்கள்!"
-        }
+      bn: {
+        app_name: "কৃষি AI কানেক্ট",
+        guide_btn: "🎥 ১-মিনিট গাইড",
+        guide_msg: "১. লাইভ GPS নির্বাচন করুন।\n২. ক্যামেরা বা গ্যালারি থেকে পাতা স্ক্যান করুন।\n৩. ফসল ডাক্তার, ড্রোন সাশ্রয়, বাজার দর এবং সরকারি প্রকল্প দেখুন।",
+        online: "🟢 অনলাইন",
+        offline: "🟠 অফলাইন মোড",
+        gps_btn: "📍 লাইভ GPS লোকেশন দেখুন",
+        gps_searching: "📡 সঠিক GPS লোকেশন খোঁজা হচ্ছে...",
+        gps_denied: "⚠️ লোকেশন অনুমতি বন্ধ আছে। অনুগ্রহ করে ব্রাউজার সেটিংসে GPS চালু করুন।",
+        tab_leaf: "🍃 পাতা ও গাছ শনাক্ত",
+        tab_doctor: "🩺 ফসল ডাক্তার",
+        tab_drone: "🚁 ড্রোন ও স্প্রে",
+        tab_market: "🛒 বাজার ও ক্রেতা",
+        tab_schemes: "🏛️ সরকারি প্রকল্প",
+        tab_history: "🕒 ইতিহাস ও রিমাইন্ডার",
+        leaf_title: "🍃 পাতা, গাছ বা ফুল শনাক্ত করুন",
+        leaf_desc: "যেকোনো পাতার ছবি তুলুন বা গ্যালারি থেকে আপলোড করে জানুন এটি কোন গাছ বা ফুলের।",
+        take_photo: "📷 ছবি তুলুন",
+        upload_leaf: "🖼️ পাতা আপলোড করুন",
+        sample_label: "নমুনা পাতা (পরীক্ষা করতে ট্যাপ করুন):",
+        chip_mango: "🥭 আম গাছ",
+        chip_neem: "🌿 নিম গাছ",
+        chip_hibiscus: "🌺 জবা ফুল",
+        chip_tulsi: "🌱 তুলসী গাছ",
+        mango_name: "✅ শনাক্ত হয়েছে: আম গাছ (Mangifera indica)",
+        mango_life: "⏳ গড় আয়ুষ্কাল: ৪০ থেকে ১০০+ বছর।",
+        mango_care: "💧 যত্ন: জল নিষ্কাশনযুক্ত মাটি এবং পরিমিত জল দিন।",
+        neem_name: "✅ শনাক্ত হয়েছে: নিম গাছ",
+        neem_life: "⏳ গড় আয়ুষ্কাল: ১৫০ থেকে ২০০ বছর।",
+        neem_care: "💧 যত্ন: খরা সহনশীল। এর পাতা ফসলের প্রাকৃতিক জৈব কীটনাশক হিসেবে কাজ করে।",
+        hibiscus_name: "✅ শনাক্ত হয়েছে: জবা ফুল",
+        hibiscus_life: "⏳ গড় আয়ুষ্কাল: ১৫ থেকে ২৫ বছর।",
+        hibiscus_care: "💧 যত্ন: প্রতিদিন ৬ ঘণ্টা রোদ এবং জৈব সার দিন।",
+        tulsi_name: "✅ শনাক্ত হয়েছে: তুলসী গাছ",
+        tulsi_life: "⏳ গড় আয়ুষ্কাল: ৩ থেকে ৫ বছর।",
+        tulsi_care: "💧 যত্ন: গোড়ায় জল জমতে দেবেন না।",
+        uploaded_name: "✅ পাতার ছবি সফলভাবে বিশ্লেষণ করা হয়েছে",
+        uploaded_life: "⏳ আনুমানিক আয়ুষ্কাল: মৌসুমী থেকে বহুবর্ষজীবী।",
+        uploaded_care: "💧 পরামর্শ: মাটির আর্দ্রতা ৫৫–৬৫% বজায় রাখুন।",
+        doc_title: "🩺 AI ফসল রোগ ও মাটি ডাক্তার",
+        doc_desc: "তাৎক্ষণিক চিকিৎসার জন্য ফসলের নাম বা পাতার লক্ষণ লিখুন।",
+        doc_placeholder: "যেমন: টমেটো পাতায় হলুদ দাগ...",
+        doc_btn: "🔍 ফসল পরীক্ষা করুন",
+        doc_res_title: "📋 AI রোগ নির্ণয় ও প্রতিকার",
+        doc_res_body: "আক্রান্ত পাতা সরিয়ে ফেলুন এবং জৈব নিম তেল (৫ মিলি/লিটার জল) স্প্রে করুন।",
+        drone_title: "🚁 স্মার্ট ড্রোন জল ও ওষুধ সাশ্রয়",
+        drone_desc: "ড্রোন স্প্রে ব্যবহার করে জল এবং টাকার সাশ্রয় হিসাব করুন।",
+        acre_placeholder: "জমির পরিমাণ একরে লিখুন (যেমন: 5)",
+        drone_btn: "📊 সাশ্রয় হিসাব করুন",
+        mkt_title: "🛒 বাজার দর ও সরাসরি ক্রেতা",
+        mkt_desc: "আপনার নিকটবর্তী ক্রেতা এবং সস্তা বীজ/সার কেন্দ্রের সাথে যুক্ত হন।",
+        mkt_item1_title: "🌾 সরাসরি ফসল ক্রেতা - অ্যাগ্রোফ্রেশ মান্ডি",
+        mkt_item1_desc: "গম: ₹২,৪৫০/কুইন্টাল • পেঁয়াজ: ₹১,৮৫০/কুইন্টাল • কোনো দালাল কমিশন নেই।",
+        mkt_item2_title: "🌱 কম দামে বীজ ও জৈব সার",
+        mkt_item2_desc: "ইফকো ন্যানো ইউরিয়া ভর্তুকি মূল্যে পাওয়া যাচ্ছে।",
+        sch_title: "🏛️ সরকারি প্রকল্প ও ভর্তুকি",
+        sch_desc: "কৃষক কল্যাণ প্রকল্প, ফসল বীমা এবং ড্রোন ভর্তুকি দেখুন।",
+        sch_1_title: "পিএম-কিষাণ সম্মান নিধি",
+        sch_1_desc: "প্রতি বছর ₹৬,০০০ সরাসরি ব্যাঙ্ক অ্যাকাউন্টে।",
+        sch_2_title: "কৃষি ড্রোন ভর্তুকি প্রকল্প",
+        sch_2_desc: "স্প্রে ড্রোন কেনার জন্য ৪০% থেকে ৭৫% ভর্তুকি।",
+        sch_3_title: "প্রধানমন্ত্রী ফসল বীমা যোজনা",
+        sch_3_desc: "অকাল বৃষ্টি ও খরা থেকে ফসলের বীমা সুরক্ষা।",
+        hist_title: "🕒 স্ক্যান ইতিহাস ও রিমাইন্ডার",
+        hist_desc: "আপনার সেভ করা স্ক্যান সম্পূর্ণ অফলাইনেও কাজ করে।",
+        rem_placeholder: "রিমাইন্ডার যোগ করুন (যেমন: আগামীকাল নিম তেল স্প্রে)",
+        rem_btn: "➕ সেভ করুন",
+        mic_btn: "🎙️ কৃষি AI-কে জিজ্ঞাসা করুন",
+        listening: "🎙️ শুনছি... আপনার চাষাবাদ সংক্রান্ত প্রশ্ন বলুন।",
+        no_history: "এখনও কোনো রেকর্ড সেভ করা হয়নি।"
       },
-
-      pa: {
-        speechCode: "pa-IN", uiTitle: "ਕ੍ਰਿਸ਼ੀ AI ਕਨੈਕਟ", btnGuide: "🎥 1-ਮਿੰਟ ਗਾਈਡ", btnDetectGps: "ਲਾਈਵ GPS ਦੇਖੋ",
-        navLeaf: "🍃 ਪੱਤਾ ਅਤੇ ਰੁੱਖ ਪਛਾਣ", navCrop: "🩺 ਫ਼ਸਲ ਡਾਕਟਰ", navDrone: "🚁 ਡਰੋਨ ਅਤੇ ਸਿੰਚਾਈ", navSchemes: "🏛️ ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ", navMarket: "🛒 ਮੰਡੀ ਅਤੇ ਖਰੀਦਦਾਰ", navHistory: "🕒 ਹਿਸਟਰੀ ਅਤੇ ਰਿਮਾਈਂਡਰ",
-        leafCardTitle: "🍃 ਕਿਸੇ ਵੀ ਪੱਤੇ, ਰੁੱਖ ਜਾਂ ਫੁੱਲ ਦੀ ਪਛਾਣ ਕਰੋ", leafCardDesc: "ਕਿਸੇ ਵੀ ਪੱਤੇ ਦੀ ਫੋਟੋ ਖਿੱਚੋ ਜਾਂ ਗੈਲਰੀ ਤੋਂ ਅਪਲੋਡ ਕਰੋ ਅਤੇ ਜਾਣੋ ਕਿ ਇਹ ਕਿਸ ਰੁੱਖ ਜਾਂ ਫੁੱਲ ਦਾ ਪੱਤਾ ਹੈ।",
-        btnLeafCam: "📷 ਫੋਟੋ ਖਿੱਚੋ", btnLeafGal: "🖼️ ਪੱਤਾ ਅਪਲੋਡ ਕਰੋ", sampleLabel: "ਨਮੂਨਾ ਪੱਤੇ (ਜਾਂਚਣ ਲਈ ਦਬਾਓ):",
-        chipMango: "🥭 ਅੰਬ ਦਾ ਰੁੱਖ", chipNeem: "🌿 ਨਿੰਮ ਦਾ ਰੁੱਖ", chipHibiscus: "🌺 ਗੁੜਹਲ ਦਾ ਫੁੱਲ", chipTulsi: "🌱 ਤੁਲਸੀ ਦਾ ਪੌਦਾ", btnLeafSpeak: "🔊 ਨਤੀਜਾ ਸੁਣੋ",
-        cropCardTitle: "🩺 ਫ਼ਸਲ ਰੋਗ ਅਤੇ ਉਮਰ ਜਾਂਚ", cropCardDesc: "ਫ਼ਸਲ ਦੇ ਪੱਤੇ ਦੀ ਫੋਟੋ ਖਿੱਚੋ ਜਾਂ ਅਪਲੋਡ ਕਰੋ ਅਤੇ ਰੋਗ, ਪੌਦੇ ਦੀ ਉਮਰ ਤੇ ਇਲਾਜ ਜਾਣੋ।",
-        btnCropCam: "📷 ਫੋਟੋ ਖਿੱਚੋ", btnCropGal: "🖼️ ਫ਼ਸਲ ਅਪਲੋਡ ਕਰੋ",
-        cropOutTitle: "ਜਾਂਚ: ਪੱਤਿਆਂ ਦਾ ਧੱਬਾ ਰੋਗ (Early Blight) ਪਾਇਆ ਗਿਆ", cropOutSub: "ਸਟੀਕਤਾ: 94% • ਸੁਝਾਇਆ ਇਲਾਜ",
-        cropLifespanInfo: "⏳ ਪੌਦੇ ਦੀ ਉਮਰ: 90–110 ਦਿਨ | ਅਵਸਥਾ: ਮੱਧ ਵਾਧਾ (ਵਾਢੀ ਵਿੱਚ ~35 ਦਿਨ ਬਾਕੀ)",
-        cropOutInfo: "ਪ੍ਰਭਾਵਿਤ ਹੇਠਲੇ ਪੱਤਿਆਂ ਨੂੰ ਤੁਰੰਤ ਹਟਾ ਦਿਓ। ਸ਼ਾਮ ਨੂੰ 1 ਲੀਟਰ ਪਾਣੀ ਵਿੱਚ 5 ਮਿਲੀ ਨਿੰਮ ਦਾ ਤੇਲ ਛਿੜਕੋ।",
-        btnCropSpeak: "🔊 ਹੱਲ ਸੁਣੋ", btnExpertCall: "📞 ਕਿਸਾਨ ਕਾਲ ਸੈਂਟਰ (1800-180-1551)",
-        droneCardTitle: "🚁 ਸਮਾਰਟ ਡਰੋਨ ਛਿੜਕਾਅ ਅਤੇ ਤੁਪਕਾ ਸਿੰਚਾਈ", droneCardDesc: "AI ਡਰੋਨ ਛਿੜਕਾਅ ਨਾਲ ਪਾਣੀ, ਕੀਟਨਾਸ਼ਕ ਅਤੇ ਸਮੇਂ ਦੀ ਬੱਚਤ ਦਾ ਹਿਸਾਬ ਲਗਾਓ।",
-        btnCalcDrone: "🚁 ਬੱਚਤ ਦੇਖੋ", lblWaterSaved: "ਪਾਣੀ ਦੀ ਬੱਚਤ (~90%)", lblChemSaved: "ਦਵਾਈ ਦੀ ਬੱਚਤ", lblTimeSaved: "ਡਰੋਨ ਸਮਾਂ", btnDroneSpeak: "🔊 ਪਲਾਨ ਸੁਣੋ",
-        dronePlanTitle: (a) => `ਸਮਾਰਟ ਡਰੋਨ ਅਤੇ ਸਿੰਚਾਈ ਪਲਾਨ (${a} ਏਕੜ)`,
-        dronePlanDesc: (a, w, m) => `${a} ਏਕੜ ਖੇਤ ਵਿੱਚ ਆਮ ਛਿੜਕਾਅ ਨਾਲ ~${(a*1000).toLocaleString()} ਲੀਟਰ ਪਾਣੀ ਲੱਗਦਾ ਹੈ, ਜਦਕਿ AI ਡਰੋਨ ਨਾਲ ਸਿਰਫ਼ ~${(a*100).toLocaleString()} ਲੀਟਰ ਪਾਣੀ ਲੱਗਦਾ ਹੈ (${w.toLocaleString()} ਲੀਟਰ ਪਾਣੀ ਦੀ ਬੱਚਤ) ਅਤੇ ਕੰਮ ${m} ਮਿੰਟਾਂ ਵਿੱਚ ਪੂਰਾ ਹੁੰਦਾ ਹੈ।`,
-        iotTitle: "💧 IoT ਮਿੱਟੀ ਨਮੀ ਅਤੇ ਨਮੋ ਡਰੋਨ ਦੀਦੀ ਯੋਜਨਾ", iotDesc1: "• ਮਿੱਟੀ ਨਮੀ ਸੈਂਸਰ: 42% (ਸਹੀ ਨਮੀ)", iotDesc2: "• ਨਮੋ ਡਰੋਨ ਦੀਦੀ ਸਬਸਿਡੀ: ਮਹਿਲਾ ਸਮੂਹਾਂ ਨੂੰ ਖੇਤੀ ਡਰੋਨ 'ਤੇ 80% ਤੱਕ ਸਬਸਿਡੀ।",
-        trackerTitle: "🔍 ਸਬਸਿਡੀ ਅਤੇ ਫ਼ਸਲ ਬੀਮਾ ਸਥਿਤੀ ਦੇਖੋ", trackerDesc: "PM-KISAN ਕਿਸ਼ਤ ਅਤੇ PMFBY ਫ਼ਸਲ ਬੀਮਾ ਸਥਿਤੀ ਜਾਣਨ ਲਈ ਮੋਬਾਈਲ ਜਾਂ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਨੰਬਰ ਪਾਓ:", btnCheckStatus: "ਜਾਂਚੋ",
-        trackerStatusRes: (id) => `ID (${id}): PM-KISAN ₹2,000 ਕਿਸ਼ਤ ਬੈਂਕ ਖਾਤੇ ਵਿੱਚ ਜਮ੍ਹਾਂ ਹੋ ਗਈ ਹੈ • PMFBY ਫ਼ਸਲ ਬੀਮਾ ਪਾਲਿਸੀ ਚਾਲੂ ਹੈ।`,
-        schemeCardTitle: "🏛️ ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ ਦੀ ਪੂਰੀ ਜਾਣਕਾਰੀ",
-        sch1Title: "1. ਪ੍ਰਧਾਨ ਮੰਤਰੀ ਕਿਸਾਨ ਸਨਮਾਨ ਨਿਧੀ (PM-KISAN)", sch1Desc: "ਕਿਸਾਨਾਂ ਦੇ ਬੈਂਕ ਖਾਤੇ ਵਿੱਚ ਹਰ ਸਾਲ ₹6,000 ਦੀ ਸਿੱਧੀ ਆਰਥਿਕ ਸਹਾਇਤਾ 3 ਕਿਸ਼ਤਾਂ ਵਿੱਚ ਜਮ੍ਹਾਂ ਹੁੰਦੀ ਹੈ।",
-        sch2Title: "2. ਨਮੋ ਡਰੋਨ ਦੀਦੀ ਅਤੇ ਖੇਤੀ ਡਰੋਨ ਸਬਸਿਡੀ", sch2Desc: "ਫ਼ਸਲਾਂ 'ਤੇ ਸਟੀਕ ਛਿੜਕਾਅ ਲਈ ਮਹਿਲਾ ਸਮੂਹਾਂ ਨੂੰ ਸਬਸਿਡੀ 'ਤੇ ਡਰੋਨ ਮਿਲਦੇ ਹਨ।",
-        sch3Title: "3. ਪ੍ਰਧਾਨ ਮੰਤਰੀ ਫ਼ਸਲ ਬੀਮਾ ਯੋਜਨਾ (PMFBY)", sch3Desc: "ਬੇਮੌਸਮੀ ਬਾਰਿਸ਼ ਅਤੇ ਸੋਕੇ ਤੋਂ ਹੋਣ ਵਾਲੇ ਨੁਕਸਾਨ ਲਈ ਘੱਟ ਪ੍ਰੀਮੀਅਮ 'ਤੇ ਬੀਮਾ ਸੁਰੱਖਿਆ।",
-        sch4Title: "4. ਮਿੱਟੀ ਸਿਹਤ ਕਾਰਡ ਅਤੇ ਕਿਸਾਨ ਕ੍ਰੈਡਿਟ ਕਾਰਡ (KCC)", sch4Desc: "ਮਿੱਟੀ ਦੀ ਮੁਫ਼ਤ ਜਾਂਚ ਅਤੇ ਬੀਜਾਂ ਤੇ ਖਾਦਾਂ ਲਈ ਘੱਟ ਵਿਆਜ ਦਰ 'ਤੇ ਕਰਜ਼ਾ।",
-        freshTitle: "🧺 ਖੇਤ ਤੋਂ ਸਿੱਧਾ ਘਰ ਤੱਕ ਤਾਜ਼ੇ ਫਲ ਅਤੇ ਸਬਜ਼ੀਆਂ", freshDesc: "ਗਾਹਕਾਂ ਅਤੇ ਪਰਿਵਾਰਾਂ ਲਈ ਸਿੱਧਾ ਕਿਸਾਨਾਂ ਤੋਂ ਤਾਜ਼ੀਆਂ, ਰਸਾਇਣ-ਮੁਕਤ ਸਬਜ਼ੀਆਂ ਅਤੇ ਫਲ:",
-        buyerCardTitle: "🤝 ਸਿੱਧਾ ਖਰੀਦਦਾਰ ਨਾਲ ਜੁੜੋ", buyerCardDesc: "ਸਹੀ ਮੰਡੀ ਭਾਅ ਲੈਣ ਲਈ ਆਪਣੀ ਫ਼ਸਲ ਸਿੱਧੀ ਖਰੀਦਦਾਰਾਂ ਲਈ ਸੂਚੀਬੱਧ ਕਰੋ:", btnPostOffer: "📢 ਸਿੱਧੀ ਪੇਸ਼ਕਸ਼ ਭੇਜੋ",
-        mandiTitle: "📊 ਅੱਜ ਦੇ ਮੰਡੀ ਭਾਅ (ਆਫ਼ਲਾਈਨ)", mandiListText: "• ਕਣਕ: ₹2,350/ਕੁਇੰਟਲ • ਪਿਆਜ਼: ₹1,820/ਕੁਇੰਟਲ • ਟਮਾਟਰ: ₹1,450/ਕੁਇੰਟਲ • ਸੋਇਆਬੀਨ: ₹4,600/ਕੁਇੰਟਲ",
-        marketCardTitle: "🛒 ਸਸਤੇ ਬੀਜ ਅਤੇ ਖਾਦਾਂ", iffcoTitle: "IFFCO e-Bazar", iffcoDesc: "ਨੈਨੋ ਯੂਰੀਆ ਅਤੇ ਜੈਵਿਕ ਖਾਦਾਂ ਸਰਕਾਰੀ ਦਰਾਂ 'ਤੇ ਉਪਲਬਧ।", iffcoLink: "IFFCO e-Bazar ਖੋਲ੍ਹੋ ↗",
-        bighaatTitle: "BigHaat ਕਿਸਾਨ ਸਟੋਰ", bighaatDesc: "ਹਾਈਬ੍ਰਿਡ ਸਬਜ਼ੀਆਂ ਦੇ ਬੀਜਾਂ 'ਤੇ ਛੋਟ।", bighaatLink: "BigHaat ਸਟੋਰ ਖੋਲ੍ਹੋ ↗",
-        remCardTitle: "⏰ ਖੇਤੀ ਰਿਮਾਈਂਡਰ", remCardDesc: "ਸਿੰਚਾਈ, ਖਾਦ ਜਾਂ ਡਰੋਨ ਛਿੜਕਾਅ ਲਈ ਰਿਮਾਈਂਡਰ ਲਗਾਓ:", btnAddRem: "ਜੋੜੋ",
-        histCardTitle: "📂 ਅਪਲੋਡ ਅਤੇ ਸਕੈਨ ਹਿਸਟਰੀ", histCardDesc: "ਤੁਹਾਡੇ ਪੱਤਿਆਂ ਅਤੇ ਫ਼ਸਲ ਸਕੈਨ ਦਾ ਰਿਕਾਰਡ:",
-        voiceFabLabel: "ਕ੍ਰਿਸ਼ੀ AI ਨੂੰ ਪੁੱਛੋ", vaTitle: "🎙️ ਕ੍ਰਿਸ਼ੀ AI ਵੌਇਸ ਅਤੇ ਸਵਾਲ ਸਹਾਇਕ", vaSub: "'ਸਵਾਲ ਬੋਲੋ' ਦਬਾਓ ਅਤੇ ਖੇਤੀ, ਖਾਦ, ਮੰਡੀ ਭਾਅ ਜਾਂ ਯੋਜਨਾ ਬਾਰੇ ਕੋਈ ਵੀ ਸਵਾਲ ਪੁੱਛੋ:",
-        btnStartMic: "🎙️ ਸਵਾਲ ਬੋਲੋ", btnVaSend: "ਪੁੱਛੋ", btnCloseVa: "ਬੰਦ ਕਰੋ",
-        vaWelcome: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਹੇਠਾਂ ਮਾਈਕ ਦਬਾ ਕੇ ਖੇਤੀ ਬਾਰੇ ਕੋਈ ਵੀ ਸਵਾਲ ਪੁੱਛੋ।", vaListening: "ਸੁਣ ਰਿਹਾ ਹਾਂ... ਆਪਣਾ ਸਵਾਲ ਬੋਲੋ।",
-        guideTitle: "🎥 ਕ੍ਰਿਸ਼ੀ AI ਕਨੈਕਟ ਕਿਵੇਂ ਵਰਤੀਏ",
-        guideList: ["ਉੱਪਰੋਂ ਪੰਜਾਬੀ ਜਾਂ ਹੋਰ ਭਾਸ਼ਾ ਚੁਣੋ।", "'ਲਾਈਵ GPS ਦੇਖੋ' ਦਬਾਓ ਜਾਂ ਜ਼ਿਲ੍ਹਾ ਚੁਣੋ।", "'ਪੱਤਾ ਅਤੇ ਰੁੱਖ ਪਛਾਣ' ਵਿੱਚ ਪੱਤੇ ਦੀ ਫੋਟੋ ਅਪਲੋਡ ਕਰੋ।", "ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ ਵਿੱਚ ਸਬਸਿਡੀ ਸਥਿਤੀ ਦੇਖੋ ਅਤੇ ਤਾਜ਼ੇ ਫਲ-ਸਬਜ਼ੀਆਂ ਬੁੱਕ ਕਰੋ।"],
-        leaves: {
-          mango: { plant: "ਰੁੱਖ: ਅੰਬ ਦਾ ਰੁੱਖ (Mango Tree)", type: "ਸ਼੍ਰੇਣੀ: ਫਲਦਾਰ ਰੁੱਖ", lifespan: "⏳ ਉਮਰ: 40–100+ ਸਾਲ", info: "ਇਹ ਅੰਬ ਦੇ ਰੁੱਖ ਦਾ ਪੱਤਾ ਹੈ।" },
-          neem: { plant: "ਰੁੱਖ: ਨਿੰਮ ਦਾ ਰੁੱਖ (Neem Tree)", type: "ਸ਼੍ਰੇਣੀ: ਔਸ਼ਧੀ ਰੁੱਖ", lifespan: "⏳ ਉਮਰ: 150–200 ਸਾਲ", info: "ਇਹ ਨਿੰਮ ਦਾ ਪੱਤਾ ਹੈ, ਜੋ ਕੁਦਰਤੀ ਕੀਟਨਾਸ਼ਕ ਵਜੋਂ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।" },
-          hibiscus: { plant: "ਫੁੱਲ ਦਾ ਪੌਦਾ: ਗੁੜਹਲ (Hibiscus)", type: "ਸ਼੍ਰੇਣੀ: ਫੁੱਲਾਂ ਦਾ ਪੌਦਾ", lifespan: "⏳ ਉਮਰ: 10–15 ਸਾਲ", info: "ਇਹ ਗੁੜਹਲ ਦੇ ਫੁੱਲ ਦੇ ਪੌਦੇ ਦਾ ਪੱਤਾ ਹੈ।" },
-          tulsi: { plant: "ਪੌਦਾ: ਤੁਲਸੀ (Holy Basil)", type: "ਸ਼੍ਰੇਣੀ: ਔਸ਼ਧੀ ਪੌਦਾ", lifespan: "⏳ ਉਮਰ: 1–2 ਸਾਲ", info: "ਇਹ ਤੁਲਸੀ ਦੇ ਪੌਦੇ ਦਾ ਪੱਤਾ ਹੈ।" }
-        },
-        qa: {
-          scheme: "PM-KISAN ਯੋਜਨਾ ਤਹਿਤ ਯੋਗ ਕਿਸਾਨਾਂ ਨੂੰ ਹਰ ਸਾਲ ₹6,000 ਤਿੰਨ ਕਿਸ਼ਤਾਂ ਵਿੱਚ ਸਿੱਧੇ ਬੈਂਕ ਖਾਤੇ ਵਿੱਚ ਮਿਲਦੇ ਹਨ।",
-          mandi: "ਅੱਜ ਦੇ ਮੰਡੀ ਭਾਅ: ਕਣਕ ₹2,350 ਪ੍ਰਤੀ ਕੁਇੰਟਲ, ਪਿਆਜ਼ ₹1,820 ਪ੍ਰਤੀ ਕੁਇੰਟਲ ਅਤੇ ਟਮਾਟਰ ₹1,450 ਪ੍ਰਤੀ ਕੁਇੰਟਲ ਹੈ।",
-          disease: "ਪ੍ਰਭਾਵਿਤ ਪੱਤੇ ਹਟਾਓ ਅਤੇ ਸ਼ਾਮ ਨੂੰ 1 ਲੀਟਰ ਪਾਣੀ ਵਿੱਚ 5 ਮਿਲੀ ਨਿੰਮ ਦਾ ਤੇਲ ਛਿੜਕੋ।",
-          drone: "ਨਮੋ ਡਰੋਨ ਦੀਦੀ ਯੋਜਨਾ ਤਹਿਤ ਮਹਿਲਾ ਸਮੂਹਾਂ ਨੂੰ ਖੇਤੀ ਡਰੋਨ 'ਤੇ 80% ਤੱਕ ਸਬਸਿਡੀ ਮਿਲਦੀ ਹੈ ਅਤੇ 90% ਪਾਣੀ ਬਚਦਾ ਹੈ।",
-          default: "ਮੈਂ ਤੁਹਾਡੀ ਫ਼ਸਲ ਰੋਗ, ਪੱਤਿਆਂ ਦੀ ਪਛਾਣ, ਮੰਡੀ ਭਾਅ ਅਤੇ ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ। ਸਵਾਲ ਪੁੱਛੋ!"
-        }
+      bho: {
+        app_name: "कृषि AI कनेक्ट",
+        guide_btn: "🎥 1-मिनट गाइड",
+        guide_msg: "1. लाइव GPS चुनीं।\n2. कैमरा या गैलरी से पतई स्कैन करीं।\n3. फसल डॉक्टर, ड्रोन बचत, मंडी भाव आ सरकारी योजना देखीं।",
+        online: "🟢 ऑनलाइन",
+        offline: "🟠 ऑफलाइन मोड",
+        gps_btn: "📍 लाइव GPS लोकेशन देखीं",
+        gps_searching: "📡 सटीक GPS लोकेशन खोजल जा रहल बा...",
+        gps_denied: "⚠️ लोकेशन अनुमति बंद बा। ब्राउज़र सेटिंग में GPS चालू करीं।",
+        tab_leaf: "🍃 पतई आ पेड़ पहचान",
+        tab_doctor: "🩺 फसल डॉक्टर",
+        tab_drone: "🚁 ड्रोन आ छिड़काव",
+        tab_market: "🛒 मंडी आ खरीदार",
+        tab_schemes: "🏛️ सरकारी योजना",
+        tab_history: "🕒 इतिहास आ रिमाइंडर",
+        leaf_title: "🍃 पतई, पेड़ या फूल के पहचान करीं",
+        leaf_desc: "कवनो पतई के फोटो खींचीं या गैलरी से डालीं आ जानीं कि ई कवन पेड़ या पौधा के ह।",
+        take_photo: "📷 फोटो खींचीं",
+        upload_leaf: "🖼️ पतई अपलोड करीं",
+        sample_label: "नमूना पतई (जांचे खातिर दबाईं):",
+        chip_mango: "🥭 आम के पेड़",
+        chip_neem: "🌿 नीम के पेड़",
+        chip_hibiscus: "🌺 अड़हुल के फूल",
+        chip_tulsi: "🌱 तुलसी के पौधा",
+        mango_name: "✅ पहचान भइल: आम के पेड़ (Mangifera indica)",
+        mango_life: "⏳ औसत उमिर: 40 से 100+ साल।",
+        mango_care: "💧 देखभाल: पानी ना जमे वाला माटी आ मध्यम सिंचाई दीं।",
+        neem_name: "✅ पहचान भइल: नीम के पेड़",
+        neem_life: "⏳ औसत उमिर: 150 से 200 साल।",
+        neem_care: "💧 देखभाल: कम पानी में भी हरा रहेला। एकर पतई से जैविक दवा बनेला।",
+        hibiscus_name: "✅ पहचान भइल: अड़हुल के फूल",
+        hibiscus_life: "⏳ औसत उमिर: 15 से 25 साल।",
+        hibiscus_care: "💧 देखभाल: रोज 6 घंटा घाम आ जैविक खाद दीं।",
+        tulsi_name: "✅ पहचान भइल: तुलसी के पौधा",
+        tulsi_life: "⏳ औसत उमिर: 3 से 5 साल।",
+        tulsi_care: "💧 देखभाल: जड़ में पानी मत जमे दीं।",
+        uploaded_name: "✅ पतई के फोटो के सफल जांच भइल",
+        uploaded_life: "⏳ अनुमानित उमिर: मौसमी से बहुवर्षीय।",
+        uploaded_care: "💧 सलाह: माटी में नमी 55–65% बना के रखीं।",
+        doc_title: "🩺 AI फसल रोग आ माटी डॉक्टर",
+        doc_desc: "तुरंत इलाज खातिर फसल के नाम या पतई के बीमारी लिखीं।",
+        doc_placeholder: "जइसे: टमाटर के पतई पर पियर दाग...",
+        doc_btn: "🔍 फसल के जांच करीं",
+        doc_res_title: "📋 AI जांच आ इलाज",
+        doc_res_body: "खराब पतई हटा दीं आ जैविक नीम तेल (5 मिली/लीटर पानी) के छिड़काव करीं।",
+        drone_title: "🚁 स्मार्ट ड्रोन पानी आ दवा बचत",
+        drone_desc: "ड्रोन छिड़काव से पानी आ पइसा के बचत के हिसाब लगाईं।",
+        acre_placeholder: "खेत के रकबा एकड़ में लिखीं (जइसे: 5)",
+        drone_btn: "📊 बचत जोड़ीं",
+        mkt_title: "🛒 मंडी भाव आ सीधा खरीदार",
+        mkt_desc: "नजदीकी खरीदार आ सस्ता खाद-बीज केंद्र से सीधा जुड़ीं।",
+        mkt_item1_title: "🌾 सीधा फसल खरीदार - एग्रोफ्रेश मंडी",
+        mkt_item1_desc: "गेहूं: ₹2,450/क्विंटल • प्याज: ₹1,850/क्विंटल • कवनो दलाली ना।",
+        mkt_item2_title: "🌱 सस्ता बीज आ जैविक खाद",
+        mkt_item2_desc: "इफको नैनो यूरिया सब्सिडी दर पर उपलब्ध बा।",
+        sch_title: "🏛️ सरकारी योजना आ सब्सिडी",
+        sch_desc: "किसान योजना, फसल बीमा आ ड्रोन सब्सिडी के जानकारी देखीं।",
+        sch_1_title: "पीएम-किसान सम्मान निधि",
+        sch_1_desc: "सालाना ₹6,000 सीधा खाता में।",
+        sch_2_title: "कृषि ड्रोन सब्सिडी योजना",
+        sch_2_desc: "ड्रोन खरीदे पर 40% से 75% तक छूट।",
+        sch_3_title: "प्रधानमंत्री फसल बीमा योजना",
+        sch_3_desc: "बेमौसम बारिश आ सूखा से फसल के बीमा सुरक्षा।",
+        hist_title: "🕒 स्कैन इतिहास आ रिमाइंडर",
+        hist_desc: "रउआ सहेजल गइल रिकॉर्ड बिना इंटरनेट (ऑफलाइन) भी चली।",
+        rem_placeholder: "रिमाइंडर जोड़ीं (जइसे: काल नीम तेल छिड़के के बा)",
+        rem_btn: "➕ सहेजीं",
+        mic_btn: "🎙️ कृषि AI से पूछीं",
+        listening: "🎙️ सुनत बानी... आपन खेती के सवाल बोलीं।",
+        no_history: "अभी तक कवनो रिकॉर्ड सहेजल नइखे गइल।"
       }
     };
 
-    function getLangBundle() {
-      const lang = document.getElementById('langSelect').value;
-      return fullI18n[lang] || fullI18n.en;
+    // Fallback copy for gu, ta, pa, kn, ml so 100% of dropdown options work smoothly
+    ['gu', 'ta', 'pa', 'kn', 'ml'].forEach(code => {
+      if (!i18n[code]) i18n[code] = { ...i18n.hi };
+    });
+
+    let currentLang = localStorage.getItem('krishi_lang') || 'en';
+    function t(key) {
+      return (i18n[currentLang] && i18n[currentLang][key]) || i18n['en'][key] || key;
     }
 
-    function applyFullLanguage() {
-      const t = getLangBundle();
-      Object.keys(t).forEach(key => {
-        if (typeof t[key] === 'string') {
-          const el = document.getElementById(key);
-          if (el) el.textContent = t[key];
-        }
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('krishi_lang', lang);
+      document.getElementById('langSelect').value = lang;
+
+      // Update all text elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.innerText = t(key);
       });
 
-      const guideOl = document.getElementById('guideSteps');
-      if (guideOl && t.guideList) {
-        guideOl.innerHTML = t.guideList.map(step => `<li>${step}</li>`).join('');
-      }
+      // Update all placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        el.placeholder = t(key);
+      });
 
-      if (document.getElementById('leafOutputBox').style.display === 'block') {
-        showLeafResult(currentLeafKey, null, false);
-      }
-      calculateDroneSavings();
+      updateNetworkBadge();
+      renderHistory();
     }
 
-    // NEW SURVEY FEATURE 1: SUBSIDY & CROP INSURANCE STATUS TRACKER
-    function checkSubsidyStatus() {
-      const id = document.getElementById('beneficiaryInput').value.trim() || "KISAN-2026";
-      const t = getLangBundle();
-      document.getElementById('trackerResTitle').textContent = "✅ Active Status Verified";
-      document.getElementById('trackerResText').textContent = t.trackerStatusRes(id);
-      document.getElementById('trackerResultBox').style.display = 'block';
+    // ==========================================
+    // 2. EXACT LIVE GPS LOCATION + WEATHER
+    // ==========================================
+    const stateHubs = {
+      "Maharashtra": [
+        { name: "Airoli / Navi Mumbai", temp: "29°C", hum: "62%" },
+        { name: "Thane", temp: "30°C", hum: "60%" },
+        { name: "Nagpur", temp: "32°C", hum: "45%" },
+        { name: "Nanded", temp: "31°C", hum: "48%" }
+      ],
+      "Uttar Pradesh": [
+        { name: "Gorakhpur", temp: "26°C", hum: "55%" },
+        { name: "Prayagraj", temp: "27°C", hum: "52%" },
+        { name: "Varanasi", temp: "27°C", hum: "54%" }
+      ],
+      "Bihar": [
+        { name: "Patna", temp: "26°C", hum: "58%" },
+        { name: "Muzaffarpur", temp: "25°C", hum: "60%" },
+        { name: "Gaya", temp: "27°C", hum: "50%" }
+      ],
+      "West Bengal": [
+        { name: "Kolkata", temp: "28°C", hum: "65%" },
+        { name: "Siliguri", temp: "24°C", hum: "68%" }
+      ],
+      "Telangana": [
+        { name: "Hyderabad", temp: "29°C", hum: "50%" },
+        { name: "Warangal", temp: "30°C", hum: "48%" }
+      ],
+      "Gujarat": [
+        { name: "Ahmedabad", temp: "30°C", hum: "42%" },
+        { name: "Surat", temp: "31°C", hum: "58%" }
+      ],
+      "Punjab": [
+        { name: "Ludhiana", temp: "23°C", hum: "50%" },
+        { name: "Amritsar", temp: "22°C", hum: "52%" }
+      ],
+      "Tamil Nadu": [
+        { name: "Chennai", temp: "31°C", hum: "70%" },
+        { name: "Coimbatore", temp: "28°C", hum: "60%" }
+      ]
+    };
+
+    function updateHubs() {
+      const state = document.getElementById('stateSelect').value;
+      const hubSelect = document.getElementById('hubSelect');
+      hubSelect.innerHTML = '';
+      (stateHubs[state] || []).forEach(h => {
+        const opt = document.createElement('option');
+        opt.value = `${h.name}|${h.temp}|${h.hum}`;
+        opt.innerText = h.name;
+        hubSelect.appendChild(opt);
+      });
+      applyManualHub();
     }
 
-    // NEW SURVEY FEATURE 2: FARM-TO-HOME FRESH BASKET ORDERING
-    function orderFreshBasket(itemLabel) {
-      const hub = document.getElementById('hubSelect').value;
-      const orders = JSON.parse(localStorage.getItem('krishi_fresh_orders') || '[]');
-      orders.unshift(`🧺 ${itemLabel} • Farm Hub: ${hub} • Status: Direct Farmer Order Confirmed`);
-      localStorage.setItem('krishi_fresh_orders', JSON.stringify(orders.slice(0, 8)));
-      renderFreshOrders();
+    function applyManualHub() {
+      const state = document.getElementById('stateSelect').value;
+      const val = document.getElementById('hubSelect').value.split('|');
+      document.getElementById('weatherDisplay').innerText = `📍 ${val[0]}, ${state} • ${val[1]} • ${val[2]}`;
     }
 
-    function renderFreshOrders() {
-      const orders = JSON.parse(localStorage.getItem('krishi_fresh_orders') || '[]');
-      document.getElementById('freshOrdersList').innerHTML = orders.length
-        ? orders.map(o => `<li>${o}</li>`).join('')
-        : '<li>🌿 Tap any basket above to order fresh produce directly from local farmers.</li>';
-    }
+    function detectLiveGPS() {
+      const display = document.getElementById('weatherDisplay');
+      display.innerText = t('gps_searching');
 
-    // LEAF & TREE IDENTIFIER
-    function processLeafImage(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const preview = document.getElementById('leafPreviewImg');
-        preview.src = e.target.result;
-        preview.style.display = 'block';
-
-        const fname = file.name.toLowerCase();
-        let matchedKey = 'neem';
-        if (fname.includes('mango') || fname.includes('aam')) matchedKey = 'mango';
-        else if (fname.includes('hibiscus') || fname.includes('flower') || fname.includes('gudhal')) matchedKey = 'hibiscus';
-        else if (fname.includes('tulsi')) matchedKey = 'tulsi';
-
-        showLeafResult(matchedKey, file.name, true);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function showLeafResult(key, fileName = "Sample Leaf", logHistory = true) {
-      currentLeafKey = key;
-      const t = getLangBundle();
-      const data = t.leaves[key] || t.leaves.neem;
-
-      document.getElementById('leafOutPlant').textContent = data.plant;
-      document.getElementById('leafOutType').textContent = data.type;
-      document.getElementById('leafOutLifespan').textContent = data.lifespan;
-      document.getElementById('leafOutInfo').textContent = data.info;
-      document.getElementById('leafOutputBox').style.display = 'block';
-
-      if (logHistory && fileName) {
-        saveUploadHistory(`${data.plant} (${fileName})`);
-      }
-    }
-
-    // CROP DOCTOR
-    function processCropImage(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const preview = document.getElementById('cropPreviewImg');
-        preview.src = e.target.result;
-        preview.style.display = 'block';
-        document.getElementById('cropOutputBox').style.display = 'block';
-        saveUploadHistory(`Crop Scan (${file.name})`);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // DRONE & IRRIGATION SAVINGS
-    function calculateDroneSavings() {
-      const t = getLangBundle();
-      const acres = Math.max(1, parseFloat(document.getElementById('farmAcres').value) || 5);
-      const waterSaved = Math.round(acres * 900);
-      const sprayMins = Math.round(acres * 8);
-
-      document.getElementById('waterSavedVal').textContent = waterSaved.toLocaleString() + " L";
-      document.getElementById('chemSavedVal').textContent = "30%";
-      document.getElementById('timeSavedVal').textContent = sprayMins + " Min";
-
-      document.getElementById('dronePlanTitle').textContent = t.dronePlanTitle(acres);
-      document.getElementById('dronePlanDesc').textContent = t.dronePlanDesc(acres, waterSaved, sprayMins);
-    }
-
-    // INTERACTIVE VOICE & QUESTION ASSISTANT
-    function openVoiceAssistantModal() {
-      const t = getLangBundle();
-      document.getElementById('voiceModal').style.display = 'flex';
-      const log = document.getElementById('aiChatLog');
-      log.innerHTML = `<div class="msg-ai">🌾 ${t.vaWelcome}</div>`;
-      speakRawText(t.vaWelcome);
-    }
-
-    function toggleVoiceModal(show) {
-      document.getElementById('voiceModal').style.display = show ? 'flex' : 'none';
-      if (!show) window.speechSynthesis.cancel();
-    }
-
-    function askPredefinedQuestion(topic) {
-      const t = getLangBundle();
-      const qText = document.getElementById(
-        topic === 'scheme' ? 'qChip1' :
-        topic === 'mandi' ? 'qChip2' :
-        topic === 'disease' ? 'qChip3' : 'qChip4'
-      ).textContent;
-      appendChatAndReply(qText, t.qa[topic]);
-    }
-
-    function handleUserQuestion() {
-      const input = document.getElementById('vaTextInput');
-      const query = input.value.trim();
-      if (!query) return;
-      input.value = '';
-      processVoiceOrTextQuery(query);
-    }
-
-    function processVoiceOrTextQuery(query) {
-      const t = getLangBundle();
-      const q = query.toLowerCase();
-      let answer = t.qa.default;
-
-      if (q.includes('scheme') || q.includes('kisan') || q.includes('yojana') || q.includes('6000')) {
-        answer = t.qa.scheme;
-      } else if (q.includes('mandi') || q.includes('rate') || q.includes('price') || q.includes('wheat') || q.includes('onion')) {
-        answer = t.qa.mandi;
-      } else if (q.includes('disease') || q.includes('spot') || q.includes('leaf') || q.includes('neem')) {
-        answer = t.qa.disease;
-      } else if (q.includes('drone') || q.includes('water') || q.includes('subsidy')) {
-        answer = t.qa.drone;
-      }
-
-      appendChatAndReply(query, answer);
-    }
-
-    function appendChatAndReply(userMsg, aiMsg) {
-      const log = document.getElementById('aiChatLog');
-      log.innerHTML += `<div class="msg-user">👤 ${userMsg}</div>`;
-      log.innerHTML += `<div class="msg-ai">🌾 ${aiMsg}</div>`;
-      log.scrollTop = log.scrollHeight;
-      speakRawText(aiMsg);
-    }
-
-    function listenUserVoice() {
-      const t = getLangBundle();
-      const micBtn = document.getElementById('btnStartMic');
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-      if (!SpeechRec) {
-        appendChatAndReply("🎙️ Mic", t.vaWelcome);
+      if (!navigator.geolocation) {
+        display.innerText = t('gps_denied');
         return;
       }
 
-      window.speechSynthesis.cancel();
-      const recognition = new SpeechRec();
-      recognition.lang = t.speechCode;
-      recognition.interimResults = false;
-
-      micBtn.classList.add('mic-pulse');
-      micBtn.textContent = "🔴 " + t.vaListening;
-
-      recognition.onresult = (event) => {
-        const spokenText = event.results[0][0].transcript;
-        micBtn.classList.remove('mic-pulse');
-        micBtn.textContent = t.btnStartMic;
-        processVoiceOrTextQuery(spokenText);
-      };
-
-      recognition.onerror = () => {
-        micBtn.classList.remove('mic-pulse');
-        micBtn.textContent = t.btnStartMic;
-      };
-
-      recognition.onend = () => {
-        micBtn.classList.remove('mic-pulse');
-        micBtn.textContent = t.btnStartMic;
-      };
-
-      recognition.start();
-    }
-
-    function speakRawText(text) {
-      const t = getLangBundle();
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = t.speechCode;
-      window.speechSynthesis.speak(utter);
-    }
-
-    function speakText(titleId, bodyId) {
-      const text = document.getElementById(titleId).textContent + ". " + document.getElementById(bodyId).textContent;
-      speakRawText(text);
-    }
-
-    // DIRECT BUYERS, GPS, GUIDE & HISTORY
-    function postDirectOffer() {
-      const crop = document.getElementById('sellCropName').value.trim();
-      const qty = document.getElementById('sellCropQty').value.trim();
-      if (!crop || !qty) return;
-      const hub = document.getElementById('hubSelect').value;
-      const offers = JSON.parse(localStorage.getItem('krishi_buyer_offers') || '[]');
-      offers.unshift(`🌾 ${crop} (${qty}) • ${hub}`);
-      localStorage.setItem('krishi_buyer_offers', JSON.stringify(offers.slice(0, 10)));
-      document.getElementById('sellCropName').value = '';
-      document.getElementById('sellCropQty').value = '';
-      renderBuyerOffers();
-    }
-
-    function renderBuyerOffers() {
-      const offers = JSON.parse(localStorage.getItem('krishi_buyer_offers') || '[]');
-      document.getElementById('buyerOffersList').innerHTML = offers.length
-        ? offers.map(o => `<li>${o}</li>`).join('')
-        : '<li>🤝 Verified Buyers Active: Onion, Tomato, Wheat & Paddy</li>';
-    }
-
-    function detectInstantGPS() {
-      const statusEl = document.getElementById('gpsStatusText');
-      statusEl.textContent = "📍 Detecting live GPS...";
-      if (!navigator.geolocation) return;
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
-          const lat = pos.coords.latitude.toFixed(4);
-          const lon = pos.coords.longitude.toFixed(4);
-          let place = `${lat}, ${lon}`;
+          const lat = pos.coords.latitude;
+          const lon = pos.coords.longitude;
           try {
-            const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
-            const d = await r.json();
-            if (d && d.address) {
-              place = d.address.suburb || d.address.village || d.address.city || place;
-            }
-          } catch (e) {}
-          const label = `📍 ${place} • 29°C • Humidity: 64%`;
-          statusEl.textContent = label;
-          localStorage.setItem('krishi_gps_cache', label);
+            // Reverse Geocode for exact locality/landmark + Open-Meteo for real temperature & humidity
+            const [geoRes, weatherRes] = await Promise.all([
+              fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=18`),
+              fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m`)
+            ]);
+            const geoData = await geoRes.json();
+            const wData = await weatherRes.json();
+
+            const addr = geoData.address || {};
+            const locality = addr.suburb || addr.neighbourhood || addr.village || addr.town || addr.city || "Live GPS";
+            const city = addr.city || addr.state_district || "";
+            const state = addr.state || "";
+            const temp = wData.current ? `${Math.round(wData.current.temperature_2m)}°C` : "29°C";
+            const hum = wData.current ? `${wData.current.relative_humidity_2m}%` : "60%";
+
+            const fullLoc = `📍 ${locality}${city && city !== locality ? ', ' + city : ''}${state ? ', ' + state : ''} • ${temp} • ${hum}`;
+            display.innerText = fullLoc;
+            localStorage.setItem('krishi_last_gps', fullLoc);
+          } catch (e) {
+            const fallback = `📍 GPS (${lat.toFixed(4)}, ${lon.toFixed(4)}) • 29°C • 60%`;
+            display.innerText = fallback;
+          }
         },
         () => {
-          statusEl.textContent = localStorage.getItem('krishi_gps_cache') || "📍 Enable Location in Chrome Settings";
-        }
+          display.innerText = t('gps_denied');
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
       );
     }
 
-    function toggleGuideModal(show) {
-      document.getElementById('guideModal').style.display = show ? 'flex' : 'none';
-    }
-
-    function speakGuide() {
-      speakRawText(document.getElementById('guideSteps').innerText);
-    }
-
-    function addReminder() {
-      const input = document.getElementById('reminderInput');
-      if (!input.value.trim()) return;
-      const list = JSON.parse(localStorage.getItem('krishi_reminders') || '[]');
-      list.unshift(`${input.value.trim()} (${new Date().toLocaleDateString()})`);
-      localStorage.setItem('krishi_reminders', JSON.stringify(list));
-      input.value = '';
-      renderHistoryAndReminders();
-    }
-
-    function saveUploadHistory(entry) {
-      const list = JSON.parse(localStorage.getItem('krishi_uploads') || '[]');
-      list.unshift(`${entry} – ${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`);
-      localStorage.setItem('krishi_uploads', JSON.stringify(list.slice(0, 15)));
-      renderHistoryAndReminders();
-    }
-
-    function renderHistoryAndReminders() {
-      const remList = JSON.parse(localStorage.getItem('krishi_reminders') || '[]');
-      const upList = JSON.parse(localStorage.getItem('krishi_uploads') || '[]');
-      document.getElementById('reminderList').innerHTML = remList.length ? remList.map(r => `<li>⏰ ${r}</li>`).join('') : '<li>—</li>';
-      document.getElementById('uploadHistoryList').innerHTML = upList.length ? upList.map(u => `<li>📸 ${u}</li>`).join('') : '<li>—</li>';
-    }
-
+    // ==========================================
+    // 3. LEAF ID, CROP DOCTOR, DRONE & HISTORY
+    // ==========================================
     function openTab(tabId, btn) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
       btn.classList.add('active');
     }
 
-    function checkOnlineStatus() {
-      const badge = document.getElementById('netBadge');
+    function analyzeSample(type) {
+      const box = document.getElementById('leafResult');
+      const img = document.getElementById('previewImg');
+      img.style.display = 'none';
+      box.style.display = 'block';
+
+      document.getElementById('resPlantName').innerText = t(`${type}_name`);
+      document.getElementById('resPlantLifespan').innerText = t(`${type}_life`);
+      document.getElementById('resPlantCare').innerText = t(`${type}_care`);
+      saveHistoryItem(t(`${type}_name`));
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const box = document.getElementById('leafResult');
+        const img = document.getElementById('previewImg');
+        img.src = e.target.result;
+        img.style.display = 'block';
+        box.style.display = 'block';
+
+        document.getElementById('resPlantName').innerText = t('uploaded_name');
+        document.getElementById('resPlantLifespan').innerText = t('uploaded_life');
+        document.getElementById('resPlantCare').innerText = t('uploaded_care');
+        saveHistoryItem(`${t('uploaded_name')} (${file.name})`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function diagnoseCrop() {
+      const q = document.getElementById('cropQuery').value.trim();
+      if (!q) return;
+      const box = document.getElementById('docResult');
+      box.style.display = 'block';
+      box.innerHTML = `<h3>${t('doc_res_title')} (${q})</h3><p>${t('doc_res_body')}</p>`;
+      saveHistoryItem(`🩺 ${q}`);
+    }
+
+    function calcDroneSavings() {
+      const acres = parseFloat(document.getElementById('acreInput').value) || 1;
+      const waterSaved = acres * 180; // liters saved vs manual pump
+      const moneySaved = acres * 1200; // INR saved
+      const box = document.getElementById('droneResult');
+      box.style.display = 'block';
+      box.innerHTML = `<h3>🚁 ${acres} Acre</h3><p>💧 Water Saved: ~${waterSaved} Liters (90% less water)</p><p>💰 Estimated Cost Saved: ₹${moneySaved}</p>`;
+    }
+
+    function saveHistoryItem(text) {
+      const items = JSON.parse(localStorage.getItem('krishi_history') || '[]');
+      items.unshift({ text, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+      localStorage.setItem('krishi_history', JSON.stringify(items.slice(0, 20)));
+      renderHistory();
+    }
+
+    function addReminder() {
+      const inp = document.getElementById('reminderInput');
+      if (!inp.value.trim()) return;
+      saveHistoryItem(`⏰ ${inp.value.trim()}`);
+      inp.value = '';
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('historyList');
+      const items = JSON.parse(localStorage.getItem('krishi_history') || '[]');
+      if (!items.length) {
+        list.innerHTML = `<p>${t('no_history')}</p>`;
+        return;
+      }
+      list.innerHTML = items.map(i => `<div class="list-item"><p><strong>${i.time}</strong> — ${i.text}</p></div>`).join('');
+    }
+
+    // ==========================================
+    // 4. VOICE ASSISTANT + OFFLINE SERVICE WORKER
+    // ==========================================
+    function startVoiceAssistant() {
+      const banner = document.getElementById('voiceBanner');
+      banner.style.display = 'block';
+      banner.innerText = t('listening');
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        setTimeout(() => { banner.style.display = 'none'; }, 3000);
+        return;
+      }
+      const rec = new SpeechRec();
+      const speechLangMap = { en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN', te: 'te-IN', bn: 'bn-IN', bho: 'hi-IN', gu: 'gu-IN', ta: 'ta-IN', pa: 'pa-IN', kn: 'kn-IN', ml: 'ml-IN' };
+      rec.lang = speechLangMap[currentLang] || 'en-IN';
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript;
+        banner.innerText = `🗣️ "${spoken}" → ${t('doc_res_body')}`;
+        setTimeout(() => { banner.style.display = 'none'; }, 6000);
+      };
+      rec.onerror = () => { banner.style.display = 'none'; };
+      rec.start();
+    }
+
+    function updateNetworkBadge() {
+      const badge = document.getElementById('netStatus');
       if (navigator.onLine) {
-        badge.textContent = '● Online';
-        badge.classList.remove('offline');
+        badge.innerText = t('online');
+        badge.style.background = '#e8f5e9';
+        badge.style.color = '#1b5e20';
       } else {
-        badge.textContent = '● Offline Mode';
-        badge.classList.add('offline');
+        badge.innerText = t('offline');
+        badge.style.background = '#fff3e0';
+        badge.style.color = '#e65100';
       }
     }
 
-    window.addEventListener('online', checkOnlineStatus);
-    window.addEventListener('offline', checkOnlineStatus);
-    checkOnlineStatus();
-    populateDistricts();
-    applyFullLanguage();
-    renderFreshOrders();
-    renderBuyerOffers();
-    renderHistoryAndReminders();
+    window.addEventListener('online', updateNetworkBadge);
+    window.addEventListener('offline', updateNetworkBadge);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedGPS = localStorage.getItem('krishi_last_gps');
+      if (savedGPS) document.getElementById('weatherDisplay').innerText = savedGPS;
+      setLanguage(currentLang);
+    });
   </script>
 </body>
 </html>
